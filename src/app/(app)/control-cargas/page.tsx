@@ -21,9 +21,10 @@ const tdClass = "py-3 pr-4 align-middle";
 
 export default function ControlCargasPage() {
   const { user, effectiveRole, tenants, tenantId } = useSession();
-  const { locale, t } = useLocale();
+  const { locale, t, dato } = useLocale();
   const allowed = Boolean(effectiveRole && INGEST_HISTORY_ROLES.includes(effectiveRole));
-  const empresa = tenants.find((item) => item.id === tenantId)?.name ?? user?.tenant.name ?? "—";
+  const name = tenants.find((item) => item.id === tenantId)?.name ?? user?.tenant.name;
+  const empresa = name ? dato(name) : "—";
 
   const [view, setView] = useState<LoadHistoryView | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);

@@ -5,7 +5,7 @@ import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { ChartInsightCopy } from "@/components/charts/ChartInsightCopy";
 import { ComposedCashChart } from "@/components/charts/ComposedCashChart";
 import { useLocale } from "@/context/LocaleContext";
-import { useSession } from "@/context/SessionContext";
+import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
 import { cn } from "@/lib/utils";
 import { buildFlujoTendencia, type FlujoMensual } from "@/services/flujoTransformer";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
@@ -14,14 +14,10 @@ import { useMemo, useRef } from "react";
 export function FlujoTendenciaChart({
   periodo, units, rows,
 }: { periodo: string; units: DisplayUnits; rows: FlujoMensual[] }) {
-  const { tenantId, tenants, user } = useSession();
   const { t } = useLocale();
   const chartRef = useRef<HTMLDivElement>(null);
   const model = useMemo(() => buildFlujoTendencia(rows, periodo, units), [rows, periodo, units]);
-  const tenantName =
-    tenants.find((tenant) => tenant.id === tenantId)?.name ??
-    (user?.tenant.id === tenantId ? user.tenant.name : undefined) ??
-    t("resultados.companyFallback");
+  const tenantName = useEmpresaNombre();
   const insightText = model.insight ? t(model.insight.messageKey, model.insight.values) : "";
 
   return (

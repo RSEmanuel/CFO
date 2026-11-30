@@ -820,6 +820,7 @@
       "totalIngresos": "Total de ingresos",
       "categorias": {
         "cobranza": "Cobranza",
+        "compraEquipo": "Compra de equipo",
         "diversos": "Diversos",
         "prestamos": "Préstamos",
         "reembolsos": "Reembolsos",
@@ -987,6 +988,11 @@
       "d90_plus": "90+ días"
     },
     "cartera": {
+      "tipoPoliza": {
+        "Dr": "Dr",
+        "Ig": "Ig",
+        "Eg": "Eg"
+      },
       "tabCxc": "Cuentas por Cobrar (Clientes)",
       "tabCxp": "Cuentas por Pagar (Proveedores)",
       "totalPendienteCxc": "Total Cartera Pendiente",
@@ -1313,6 +1319,8 @@
     },
     "assumptionsTitle": "Convenciones de la línea base",
     "export": {
+      "workbookTitle": "Simulador What-If",
+      "fileSlug": "simulador-whatif",
       "driversSheet": "Drivers",
       "pnlSheet": "P&L",
       "cashSheet": "Caja y capital de trabajo",
@@ -1815,6 +1823,8 @@
     }
   },
   "charts": {
+    "balance": "Saldo",
+    "favoriteCharts": "Gráficos favoritos",
     "expand": "Ampliar gráfica",
     "collapse": "Cerrar",
     "copyInsight": "Copiar insight",

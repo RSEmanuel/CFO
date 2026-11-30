@@ -5,7 +5,7 @@ import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { HeroBarChart } from "@/components/charts/HeroBarChart";
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
 import { useLocale } from "@/context/LocaleContext";
-import { useSession } from "@/context/SessionContext";
+import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
 import { useCobranza } from "@/hooks/use-cobranza";
 import { CHART } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
@@ -20,9 +20,9 @@ import { useRef } from "react";
  */
 export function CobranzaAgingChart() {
   const { t } = useLocale();
-  const { tenantId, tenants, user } = useSession();
   const { data, loading } = useCobranza();
   const agingRef = useRef<HTMLDivElement>(null);
+  const empresa = useEmpresaNombre();
 
   if (loading) {
     return <div className="h-64 animate-pulse rounded-card bg-secondary" />;
@@ -33,11 +33,6 @@ export function CobranzaAgingChart() {
   if (!antiguedad || !asOf) {
     return null;
   }
-
-  const empresa =
-    tenants.find((tenant) => tenant.id === tenantId)?.name ??
-    (user?.tenant.id === tenantId ? user.tenant.name : undefined) ??
-    t("resultados.companyFallback");
 
   return (
     <ExpandableShell className="p-5">

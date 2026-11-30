@@ -21,7 +21,7 @@ const tdClass = "py-3 pr-4 align-middle";
 /** Escritorio de clientes: todas las empresas, aunque haya una sola. */
 export default function ClientesPage() {
   const { effectiveRole } = useSession();
-  const { locale, t } = useLocale();
+  const { locale, t, dato } = useLocale();
   const canManage = Boolean(effectiveRole && USER_ADMIN_ROLES.includes(effectiveRole));
   const [clients, setClients] = useState<ClientRow[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -100,7 +100,7 @@ export default function ClientesPage() {
                       <tr key={client.id} className="border-b border-border last:border-0 hover:bg-secondary/60">
                         <td className={tdClass}>
                           <Link href={href} className="font-medium text-foreground hover:text-clay">
-                            {client.name}
+                            {dato(client.name)}
                           </Link>
                         </td>
                         <td className={`${tdClass} cifra-num text-muted-foreground`}>{client.rfc}</td>
@@ -123,7 +123,7 @@ export default function ClientesPage() {
                           <Link
                             href={href}
                             className="inline-flex items-center gap-1 text-sm font-medium text-clay hover:underline"
-                            aria-label={t("clients.openAria", { name: client.name })}
+                            aria-label={t("clients.openAria", { name: dato(client.name) })}
                           >
                             {t("clients.open")}
                             <ChevronRight className="h-4 w-4" aria-hidden />

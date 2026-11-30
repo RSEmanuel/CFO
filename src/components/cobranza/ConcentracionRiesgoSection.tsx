@@ -13,7 +13,7 @@ import { CHART, CHART_AXIS } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import type { ConcentracionRow, HhiNivel, RiesgoClasificacion } from "@/services/concentracionRiesgo";
 import type { ConcentracionTipo } from "@/services/concentracionRiesgoService";
-import { concentracionExportFilename, concentracionExportTable } from "@/services/cobranzaExport";
+import { cobranzaReporteSlug, concentracionExportFilename, concentracionExportTable } from "@/services/cobranzaExport";
 import { formatAxisTick, formatMxn } from "@/services/money";
 import {
   buildCsv,
@@ -230,7 +230,7 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
 }
 
 export function ConcentracionRiesgoSection() {
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const empresa = useEmpresaNombre();
   const [tipo, setTipo] = useState<ConcentracionTipo>("clientes");
   const [moneda, setMoneda] = useState("MXN");
@@ -254,8 +254,8 @@ export function ConcentracionRiesgoSection() {
   const { model } = data;
   const asOf = `${data.anio}-${String(data.periodo).padStart(2, "0")}`;
   const chartData: ParetoPoint[] = model.rows.slice(0, PARETO_MAX_BARRAS).map((row) => ({
-    name: truncateName(presentarNombre(row.entityName)),
-    entityName: presentarNombre(row.entityName),
+    name: truncateName(presentarNombre(dato(row.entityName))),
+    entityName: presentarNombre(dato(row.entityName)),
     monto: row.monto,
     pctIndividual: row.pctIndividual,
     pctAcumulado: row.pctAcumulado,
@@ -342,6 +342,7 @@ export function ConcentracionRiesgoSection() {
  * con la vista por defecto (clientes, MXN); api-cache deduplica la request.
  */
 export function ConcentracionParetoCard() {
+  const { dato } = useLocale();
   const { data, loading, error } = useConcentracionRiesgo("clientes", "MXN");
 
   if (loading) {
@@ -352,8 +353,8 @@ export function ConcentracionParetoCard() {
   }
 
   const chartData: ParetoPoint[] = data.model.rows.slice(0, PARETO_MAX_BARRAS).map((row) => ({
-    name: truncateName(presentarNombre(row.entityName)),
-    entityName: presentarNombre(row.entityName),
+    name: truncateName(presentarNombre(dato(row.entityName))),
+    entityName: presentarNombre(dato(row.entityName)),
     monto: row.monto,
     pctIndividual: row.pctIndividual,
     pctAcumulado: row.pctAcumulado,
@@ -372,23 +373,24 @@ function ConcentracionTabla({
   tipo: ConcentracionTipo;
   empresa: string;
 }) {
-  const { t } = useLocale();
+  const { t, locale, dato } = useLocale();
   const [auditTarget, setAuditTarget] = useState<PolizasAuditTarget | null>(null);
   const { model } = data;
   const asOf = `${data.anio}-${String(data.periodo).padStart(2, "0")}`;
   const riesgoLabel = (key: RiesgoClasificacion) => t(`cobranza.concentracion.riesgo.${key}`);
   const exportTabla = async ({ fileKind, columnMode }: { fileKind: FileKind; columnMode: ColumnMode }) => {
     try {
-      const { headers, rows } = concentracionExportTable(model.rows, columnMode, riesgoLabel, t);
-      const filename = concentracionExportFilename(empresa, asOf, tipo, data.moneda, fileKind);
+      const { headers, rows } = concentracionExportTable(model.rows, columnMode, riesgoLabel, t, dato);
+      const filename = concentracionExportFilename(empresa, asOf, tipo, data.moneda, fileKind, locale);
       if (fileKind === "csv") {
         downloadBlob(new Blob([buildCsv(headers, rows)], { type: "text/csv;charset=utf-8;" }), filename);
         return;
       }
       const workbook = await buildWorkbook(headers, rows, {
         tenant: empresa,
-        reporte: `concentracion-${tipo}`,
+        reporte: cobranzaReporteSlug(tipo, locale),
         generatedAt: new Date().toISOString(),
+        locale,
       });
       downloadBlob(await workbookToBlob(workbook), filename);
     } catch {
@@ -444,7 +446,7 @@ function ConcentracionTabla({
                       title={t("polizas.audit.drillHint")}
                       className="font-sans text-base text-foreground underline-offset-4 hover:text-clay hover:underline"
                     >
-                      {presentarNombre(row.entityName)}
+                      {presentarNombre(dato(row.entityName))}
                     </button>
                   </td>
                   <td className="financial-nums py-3 text-right text-foreground">

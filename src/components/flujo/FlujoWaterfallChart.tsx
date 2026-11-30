@@ -3,7 +3,7 @@
 import { ChartDownloadButton } from "@/components/charts/ChartDownloadButton";
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { useLocale } from "@/context/LocaleContext";
-import { useSession } from "@/context/SessionContext";
+import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
 import { CHART, CHART_AXIS, WATERFALL_TONE, waterfallFigureColor } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import {
@@ -94,7 +94,6 @@ function toChartRows(steps: FlujoWaterfallStep[], t: (key: string) => string) {
 export function FlujoWaterfallChart({
   periodo, units, rows,
 }: { periodo: string; units: DisplayUnits; rows: FlujoMensual[] }) {
-  const { tenantId, tenants, user } = useSession();
   const { t } = useLocale();
   const chartRef = useRef<HTMLDivElement>(null);
   const [windowMode, setWindowMode] = useState<FlujoWaterfallWindow>("month");
@@ -103,10 +102,7 @@ export function FlujoWaterfallChart({
     [rows, periodo, windowMode, units],
   );
   const data = toChartRows(model.steps, t);
-  const tenantName =
-    tenants.find((tenant) => tenant.id === tenantId)?.name ??
-    (user?.tenant.id === tenantId ? user.tenant.name : undefined) ??
-    t("resultados.companyFallback");
+  const tenantName = useEmpresaNombre();
 
   return (
     <ExpandableShell className="p-5">

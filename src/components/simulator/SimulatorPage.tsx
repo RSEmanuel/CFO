@@ -109,12 +109,12 @@ function buildCashRows(
 }
 
 function SimulatorBody({ baseline, units }: { baseline: SimulatorBaselinePayload; units: DisplayUnits }) {
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const { tenants } = useSession();
   const [deltas, setDeltas] = useState<SimulatorDeltas>(ZERO_DELTAS);
 
   const sim = useMemo(() => simulate(baseline, deltas), [baseline, deltas]);
-  const tenantName = tenants.find((tenant) => tenant.id === baseline.tenantId)?.name ?? baseline.tenantId;
+  const tenantName = dato(tenants.find((tenant) => tenant.id === baseline.tenantId)?.name ?? baseline.tenantId);
 
   const exportInput = () => {
     const daysLabel = t("simulator.units.days");
@@ -133,6 +133,8 @@ function SimulatorBody({ baseline, units }: { baseline: SimulatorBaselinePayload
       pnlRows: buildPnlRows(t, baseline, sim),
       cashRows: buildCashRows(t, baseline, sim),
       labels: {
+        workbookTitle: t("simulator.export.workbookTitle"),
+        fileSlug: t("simulator.export.fileSlug"),
         driversSheet: t("simulator.export.driversSheet"),
         pnlSheet: t("simulator.export.pnlSheet"),
         cashSheet: t("simulator.export.cashSheet"),

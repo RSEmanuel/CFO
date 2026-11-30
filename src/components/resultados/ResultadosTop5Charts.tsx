@@ -229,7 +229,7 @@ function Top5Card({
   /** "pie": el mes seleccionado como pastel (top 5 + resto). "bars": 12 meses apilados. */
   variant?: "bars" | "pie";
 }) {
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const nombreCuenta = useNombreCuenta();
   const periodLabel = useEtiquetaPeriodo();
   const narrow = useNarrowScreen();
@@ -239,10 +239,10 @@ function Top5Card({
       months: rawSeries.months.map((month) => ({ ...month, label: periodLabel(month.label) })),
       entidades: rawSeries.entidades.map((actor) => ({
         ...actor,
-        label: accountLabels ? nombreCuenta(actor.label) : presentarNombre(actor.label),
+        label: accountLabels ? nombreCuenta(actor.label) : presentarNombre(dato(actor.label)),
       })),
     }),
-    [rawSeries, accountLabels, nombreCuenta, periodLabel],
+    [rawSeries, accountLabels, nombreCuenta, periodLabel, dato],
   );
   const data = useMemo(() => toTop5StackedPoints(series), [series]);
   const stackedKeys = useMemo(() => {

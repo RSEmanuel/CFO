@@ -13,6 +13,13 @@ type UseChartDownloadOptions = {
   periodo: string;
 };
 
+/** Módulo en el nombre del archivo, en el idioma activo (las llamadas pasan el nombre en español). */
+const MODULO_EN: Record<string, string> = {
+  flujo: "cash-flow",
+  cobranza: "collections",
+  resultados: "results",
+};
+
 function slugPart(value: string): string {
   const slug = value
     .normalize("NFD")
@@ -31,16 +38,16 @@ export function useChartDownload({
   titulo,
   periodo,
 }: UseChartDownloadOptions) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [isDownloading, setIsDownloading] = useState(false);
   const downloadLock = useRef(false);
   const filename = useMemo(
     () =>
-      [empresa, modulo, titulo, periodo]
+      [empresa, locale === "en" ? (MODULO_EN[modulo] ?? modulo) : modulo, titulo, periodo]
         .map(slugPart)
         .join("-")
         .concat(".png"),
-    [empresa, modulo, titulo, periodo],
+    [empresa, modulo, titulo, periodo, locale],
   );
 
   const download = useCallback(async () => {

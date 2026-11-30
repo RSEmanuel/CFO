@@ -57,9 +57,9 @@ export function CashProjectionChart({ pack, loading }: { pack: ModulePack | null
 }
 
 export function OpexCentersChart({ pack, loading }: { pack: ModulePack | null; loading: boolean }) {
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const centros = arr(pack?.pnl?.opexPorCentro).map((row) => ({
-    name: row.centroDeCostos,
+    name: dato(row.centroDeCostos),
     monto: n(row.monto),
   }));
 
@@ -96,7 +96,7 @@ export function AgingCxcChart({ pack, loading }: { pack: ModulePack | null; load
             <XAxis dataKey="name" tick={{ fill: CHART_AXIS.tick }} />
             <YAxis tickFormatter={(value: number) => `${Math.round(value / 1000)}k`} tick={{ fill: CHART_AXIS.tick }} />
             <Tooltip formatter={chartMoney} />
-            <Bar dataKey="monto" name="Saldo" fill={CHART.slate} radius={[8, 8, 0, 0]} />
+            <Bar dataKey="monto" name={t("charts.balance")} fill={CHART.slate} radius={[8, 8, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </ChartBody>
@@ -105,11 +105,11 @@ export function AgingCxcChart({ pack, loading }: { pack: ModulePack | null; load
 }
 
 export function ClientConcentrationChart({ pack, loading }: { pack: ModulePack | null; loading: boolean }) {
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const pie = [...arr(pack?.unitEconomics?.concentracionClientes?.top5), pack?.unitEconomics?.concentracionClientes?.resto]
     .filter((item): item is ClienteConcentracion => Boolean(item && n(item.facturacion) > 0))
     .map((item) => ({
-      name: presentarNombre(item.nombreCliente),
+      name: presentarNombre(dato(item.nombreCliente)),
       value: n(item.facturacion),
     }));
 
@@ -147,6 +147,7 @@ export function FavoriteCharts({
   pack: ModulePack | null;
   loading: boolean;
 }) {
+  const { t } = useLocale();
   const known = ids.filter((id) => CHART_RENDERERS[id]);
   if (known.length === 0) {
     return null;
@@ -154,7 +155,7 @@ export function FavoriteCharts({
 
   return (
     <div className="space-y-4">
-      <h3 className="text-lg font-medium">Gráficos favoritos</h3>
+      <h3 className="text-lg font-medium">{t("charts.favoriteCharts")}</h3>
       <div className="grid gap-4 xl:grid-cols-2">
         {known.map((id) => (
           <div key={id}>{CHART_RENDERERS[id](pack, loading)}</div>

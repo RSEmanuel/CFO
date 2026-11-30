@@ -4,7 +4,7 @@ import { ChartDownloadButton } from "@/components/charts/ChartDownloadButton";
 import { ChartInsightCopy } from "@/components/charts/ChartInsightCopy";
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { HeroBarChart, TIME_COMPARE_COLORS } from "@/components/charts/HeroBarChart";
-import { useSession } from "@/context/SessionContext";
+import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 import type { MonthlyFinancials } from "@/services/financialDataTransformer";
@@ -25,7 +25,6 @@ export function CostoMixCompareChart({
   rows: MonthlyFinancials[];
 }) {
   const { t } = useLocale();
-  const { tenantId, tenants, user } = useSession();
   const chartRef = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<CostoMixMode>("mom");
   const model = useMemo(() => buildCostoMixCompare(rows, periodo, mode), [rows, periodo, mode]);
@@ -36,10 +35,7 @@ export function CostoMixCompareChart({
       })
     : null;
   const hasPrior = model.priorLabel != null;
-  const tenantName =
-    tenants.find((tenant) => tenant.id === tenantId)?.name ??
-    (user?.tenant.id === tenantId ? user.tenant.name : undefined) ??
-    t("resultados.companyFallback");
+  const tenantName = useEmpresaNombre();
 
   const chartData = model.rows.map((row) => ({
     name: row.label,

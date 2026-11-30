@@ -3,13 +3,10 @@
 import { useLocale } from "@/context/LocaleContext";
 import { useSession } from "@/context/SessionContext";
 
-/** Nombre de la empresa activa para nombrar archivos exportados. */
+/** Nombre de la empresa activa, en el idioma activo, para pantalla y archivos exportados. */
 export function useEmpresaNombre(): string {
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const { tenantId, tenants, user } = useSession();
-  return (
-    tenants.find((tenant) => tenant.id === tenantId)?.name ??
-    (user?.tenant.id === tenantId ? user.tenant.name : undefined) ??
-    t("resultados.companyFallback")
-  );
+  const name = tenants.find((tenant) => tenant.id === tenantId)?.name ?? (user?.tenant.id === tenantId ? user.tenant.name : undefined);
+  return name ? dato(name) : t("resultados.companyFallback");
 }

@@ -9,6 +9,7 @@ import type { TranslateFn } from "@/i18n/translate";
  */
 const CATEGORIA_KEY: Record<string, string> = {
   cobranza: "flujo.efectivo.categorias.cobranza",
+  "compra-equipo": "flujo.efectivo.categorias.compraEquipo",
   diversos: "flujo.efectivo.categorias.diversos",
   prestamos: "flujo.efectivo.categorias.prestamos",
   reembolsos: "flujo.efectivo.categorias.reembolsos",

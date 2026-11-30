@@ -8,6 +8,7 @@ import { ExportMenu } from "@/components/export/ExportMenu";
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { useLocale } from "@/context/LocaleContext";
+import type { Locale } from "@/i18n/config";
 import { useCobranza } from "@/hooks/use-cobranza";
 import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
 import { CHART } from "@/lib/chart-theme";
@@ -17,6 +18,7 @@ import { clienteParaRevisar } from "@/services/carteraSinCobrar";
 import { clienteParaSuspender } from "@/services/clientesQueNoPagan";
 import {
   antiguedadExportFilename,
+  cobranzaReporteSlug,
   antiguedadExportTable,
   cobranzaExportFilename,
   cobranzaExportTable,
@@ -48,7 +50,7 @@ type ExportOptions = { fileKind: FileKind; columnMode: ColumnMode };
 
 async function descargar(
   table: { headers: string[]; rows: TableRow[] },
-  options: { fileKind: FileKind; filename: string; empresa: string; reporte: string; onError: () => void },
+  options: { fileKind: FileKind; filename: string; empresa: string; reporte: string; locale: Locale; onError: () => void },
 ): Promise<void> {
   try {
     if (options.fileKind === "csv") {
@@ -59,6 +61,7 @@ async function descargar(
       tenant: options.empresa,
       reporte: options.reporte,
       generatedAt: new Date().toISOString(),
+      locale: options.locale,
     });
     downloadBlob(await workbookToBlob(workbook), options.filename);
   } catch {
@@ -119,7 +122,7 @@ export function listaDeClientes(data: CobranzaPayload | null): ListaClientes | n
 
 /** B07. Clientes que no te pagan (o sin cobrar), con exportación. */
 export function ClientesQueNoPaganCard() {
-  const { t } = useLocale();
+  const { t, locale, dato } = useLocale();
   const empresa = useEmpresaNombre();
   const { data } = useCobranza();
   const lista = listaDeClientes(data);
@@ -136,12 +139,14 @@ export function ClientesQueNoPaganCard() {
         columnMode,
         (accion) => t(`cobranza.${variant === "vencido" ? "noPagan" : "sinCobrar"}.acciones.${accion}`),
         t,
+        dato,
       ),
       {
         fileKind,
-        filename: listaClientesExportFilename(empresa, asOf, variant, fileKind),
+        filename: listaClientesExportFilename(empresa, asOf, variant, fileKind, locale),
         empresa,
-        reporte: variant === "vencido" ? "clientes-que-no-pagan" : "clientes-sin-cobrar",
+        reporte: cobranzaReporteSlug(variant, locale),
+        locale,
         onError: () => toast.error(t("cobranza.exportError")),
       },
     );
@@ -152,7 +157,7 @@ export function ClientesQueNoPaganCard() {
 
 /** Antigüedad de saldos (por cobrar o por pagar): gráfica por rango y tabla por tercero. */
 export function AntiguedadCard() {
-  const { t } = useLocale();
+  const { t, locale, dato } = useLocale();
   const empresa = useEmpresaNombre();
   const { data } = useCobranza();
   const ref = useRef<HTMLDivElement>(null);
@@ -163,11 +168,12 @@ export function AntiguedadCard() {
   const bucketLabel = (key: AntiguedadBucketKey) => t(`cobranza.agingBuckets.${key}`);
 
   const exportar = ({ fileKind, columnMode }: ExportOptions) =>
-    descargar(antiguedadExportTable(antiguedad.terceros, columnMode, bucketLabel, t), {
+    descargar(antiguedadExportTable(antiguedad.terceros, columnMode, bucketLabel, t, dato), {
       fileKind,
-      filename: antiguedadExportFilename(empresa, asOf, lado, fileKind),
+      filename: antiguedadExportFilename(empresa, asOf, lado, fileKind, locale),
       empresa,
-      reporte: `antiguedad-${lado}`,
+      reporte: cobranzaReporteSlug(lado, locale),
+      locale,
       onError: () => toast.error(t("cobranza.exportError")),
     });
 
@@ -237,7 +243,7 @@ export function AntiguedadCard() {
               <tbody>
                 {antiguedad.terceros.map((row) => (
                   <tr key={row.tercero} className="border-b border-beige-deep last:border-0">
-                    <td className="py-3 font-sans text-base text-foreground">{presentarNombre(row.tercero)}</td>
+                    <td className="py-3 font-sans text-base text-foreground">{presentarNombre(dato(row.tercero))}</td>
                     <td className="financial-nums py-3 text-right text-foreground">{formatMxn(row.saldo)}</td>
                     <td className="financial-nums py-3 text-right text-foreground">{Math.max(0, row.diasVencidos)}</td>
                     <td className="py-3 text-right text-muted-foreground">{bucketLabel(row.bucket)}</td>
@@ -254,7 +260,7 @@ export function AntiguedadCard() {
 
 /** Saldos por cliente con días vencidos y rango, con exportación. */
 export function SaldosPorClienteCard() {
-  const { t } = useLocale();
+  const { t, locale, dato } = useLocale();
   const empresa = useEmpresaNombre();
   const { data } = useCobranza();
   const model = data?.model ?? null;
@@ -264,11 +270,12 @@ export function SaldosPorClienteCard() {
 
   const exportar = async ({ fileKind, columnMode }: ExportOptions) => {
     if (!asOf) return;
-    await descargar(cobranzaExportTable(model.clientes, columnMode, bucketLabel, t), {
+    await descargar(cobranzaExportTable(model.clientes, columnMode, bucketLabel, t, dato), {
       fileKind,
-      filename: cobranzaExportFilename(empresa, asOf, fileKind),
+      filename: cobranzaExportFilename(empresa, asOf, fileKind, locale),
       empresa,
-      reporte: "cobranza",
+      reporte: cobranzaReporteSlug("cobranza", locale),
+      locale,
       onError: () => toast.error(t("cobranza.exportError")),
     });
   };
@@ -293,7 +300,7 @@ export function SaldosPorClienteCard() {
           <tbody>
             {model.clientes.map((row) => (
               <tr key={row.cliente} className="border-b border-beige-deep last:border-0">
-                <td className="py-3 font-sans text-base text-foreground">{presentarNombre(row.cliente)}</td>
+                <td className="py-3 font-sans text-base text-foreground">{presentarNombre(dato(row.cliente))}</td>
                 <td className="financial-nums py-3 text-right text-foreground">{formatMxn(row.saldo)}</td>
                 <td className="financial-nums py-3 text-right text-foreground">{row.dias}</td>
                 <td className="py-3 text-right text-muted-foreground">{bucketLabel(row.bucket)}</td>

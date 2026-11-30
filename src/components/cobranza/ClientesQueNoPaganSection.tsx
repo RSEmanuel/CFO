@@ -40,7 +40,7 @@ type Props = {
  * en toda la pantalla y la fuente de cada cifra a la vista.
  */
 export function ClientesQueNoPaganSection({ variant, total, rows, topCount, topPct, alerta, onExport }: Props) {
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const prefix = variant === "vencido" ? "cobranza.noPagan" : "cobranza.sinCobrar";
   const vacio = rows.length === 0;
 
@@ -68,7 +68,7 @@ export function ClientesQueNoPaganSection({ variant, total, rows, topCount, topP
           <span className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-desfavorable" aria-hidden />
           <span>
             <ConCifras>
-              {t(`${prefix}.alerta`, { cliente: presentarNombre(alerta.cliente), monto: formatMxn(alerta.monto), dias: alerta.dias })}
+              {t(`${prefix}.alerta`, { cliente: presentarNombre(dato(alerta.cliente)), monto: formatMxn(alerta.monto), dias: alerta.dias })}
             </ConCifras>
           </span>
         </p>
@@ -88,7 +88,7 @@ export function ClientesQueNoPaganSection({ variant, total, rows, topCount, topP
             <tbody>
               {rows.map((row) => (
                 <tr key={row.cliente} className="border-b border-beige-deep last:border-0">
-                  <td className="py-3 font-sans text-base text-foreground">{presentarNombre(row.cliente)}</td>
+                  <td className="py-3 font-sans text-base text-foreground">{presentarNombre(dato(row.cliente))}</td>
                   <td className="cifra-num py-3 text-right text-foreground">{formatMxn(row.monto)}</td>
                   <td
                     className="cifra-num py-3 text-right text-foreground"
