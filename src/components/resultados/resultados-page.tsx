@@ -18,6 +18,7 @@ import { useSession } from "@/context/SessionContext";
 import { useLocale } from "@/context/LocaleContext";
 import { contextoComparacion } from "@/i18n/format";
 import { useBudgetProjection } from "@/hooks/use-budget-projection";
+import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
 import { useEstadoOperativo } from "@/hooks/use-estado-operativo";
 import { useResultados } from "@/hooks/use-resultados";
 import { cn } from "@/lib/utils";
@@ -49,7 +50,7 @@ const ESTADO_RUBRO_ORDER = ["ingreso", "costo", "gasto", "utilidad", "ebitda"] a
 
 export function ResultadosPage() {
   const { t, locale, formatDate } = useLocale();
-  const { tenantId, tenants, user, activePeriod, availablePeriods, selectPeriod } = useSession();
+  const { activePeriod, availablePeriods, selectPeriod } = useSession();
   const { data, loading, error } = useResultados();
   const [tab, setTab] = useState<(typeof RESULTADOS_TABS)[number]["value"]>(DEFAULT_RESULTADOS_TAB);
   const [filters, setFilters] = useState<ResultadosFilters>({
@@ -106,10 +107,7 @@ export function ResultadosPage() {
     });
   }, [estadoActual, estadoPrior, kpis]);
 
-  const empresa =
-    tenants.find((tenant) => tenant.id === tenantId)?.name ??
-    (user?.tenant.id === tenantId ? user.tenant.name : undefined) ??
-    t("resultados.companyFallback");
+  const empresa = useEmpresaNombre();
 
   const downloadPack = async () => {
     if (downloadPending) return;

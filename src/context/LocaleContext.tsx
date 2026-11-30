@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY, isLocale, screenLocale, type Locale } from "@/i18n/config";
+import { datoVisible } from "@/i18n/ejemploIngles";
 import { formatDate as formatDateValue, formatNumber as formatNumberValue } from "@/i18n/format";
 import { MESSAGES, createT, type TranslateFn } from "@/i18n/translate";
 
@@ -21,6 +22,8 @@ type LocaleContextValue = {
   t: TranslateFn;
   formatDate: (value: Date | string | number, options?: Intl.DateTimeFormatOptions) => string;
   formatNumber: (value: number, options?: Intl.NumberFormatOptions) => string;
+  /** Texto guardado (empresa, cliente, proveedor, concepto) en el idioma activo; ver `datoVisible`. */
+  dato: (texto: string) => string;
 };
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -62,6 +65,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       t,
       formatDate: (input, options) => formatDateValue(input, locale, options),
       formatNumber: (input, options) => formatNumberValue(input, locale, options),
+      dato: (texto) => datoVisible(texto, locale),
     }),
     [locale, setLocale, t],
   );

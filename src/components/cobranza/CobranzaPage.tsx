@@ -25,7 +25,7 @@ const COBRANZA_TABS: Array<{ value: CobranzaTab; labelKey: string }> = [
 ];
 
 export function CobranzaPage() {
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const { data, loading, error } = useCobranza();
   const [tab, setTab] = useState<CobranzaTab>("cartera");
   if (loading) return <div className="h-96 animate-pulse rounded-card bg-secondary" />;
@@ -88,7 +88,7 @@ export function CobranzaPage() {
         <article className="rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
           <p className="font-sans text-lg font-medium text-foreground">{t("cobranza.topClient")}</p>
           <p className="mt-4 font-sans text-2xl font-medium tracking-tight text-foreground">
-            {model.topCliente.nombre} · {model.topCliente.pct.toFixed(0)}%
+            {dato(model.topCliente.nombre)} · {model.topCliente.pct.toFixed(0)}%
           </p>
         </article>
       </div>

@@ -171,9 +171,16 @@ function PlazosComercialesRow({ plazos }: { plazos: PlazosComerciales }) {
   );
 }
 
+/** Tipo de póliza del auxiliar (Dr, Ig, Eg de CONTPAQi) en el idioma activo; otro tipo se muestra como viene. */
+function tipoPolizaCorto(tipo: string, t: (key: string) => string): string {
+  const key = `cobranza.cartera.tipoPoliza.${tipo}`;
+  const label = /^(Dr|Ig|Eg)$/.test(tipo) ? t(key) : key;
+  return label === key ? tipo : label;
+}
+
 /** Detalle inline del auxiliar: movimientos cronológicos con saldo acumulado. */
 function CarteraMovimientosDetalle({ cuenta, moneda }: { cuenta: string; moneda: string }) {
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const { data, loading, error } = useCobranzaCarteraMovimientos(cuenta, moneda);
 
   if (loading) {
@@ -232,10 +239,10 @@ function CarteraMovimientosDetalle({ cuenta, moneda }: { cuenta: string; moneda:
                   {formatFechaDiaMesAnio(movimiento.fecha)}
                 </td>
                 <td className="whitespace-nowrap py-1.5 pr-3 text-muted-foreground">
-                  {movimiento.tipoPoliza}-{movimiento.numeroPoliza}
+                  {tipoPolizaCorto(movimiento.tipoPoliza, t)}-{movimiento.numeroPoliza}
                 </td>
-                <td className="max-w-md truncate py-1.5 pr-3 text-foreground" title={movimiento.concepto}>
-                  {movimiento.concepto}
+                <td className="max-w-md truncate py-1.5 pr-3 text-foreground" title={dato(movimiento.concepto)}>
+                  {dato(movimiento.concepto)}
                   {movimiento.referencia ? (
                     <span className="text-muted-foreground"> · {movimiento.referencia}</span>
                   ) : null}
@@ -282,7 +289,7 @@ function CarteraTable({
   title: string;
   favoriteId: string;
 }) {
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const [search, setSearch] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("saldoPendiente");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
@@ -295,21 +302,23 @@ function CarteraTable({
       ? items.filter(
           (item) =>
             normalizeSearch(item.entityName).includes(needle) ||
+            normalizeSearch(dato(item.entityName)).includes(needle) ||
             normalizeSearch(item.accountNumber).includes(needle),
         )
       : items;
     const byUmbral = filterCarteraPorUmbral(bySearch, mostrarSaldadas);
     const direction = sortDir === "asc" ? 1 : -1;
     return [...byUmbral].sort((a, b) => {
-      const left = a[sortKey];
-      const right = b[sortKey];
+      // El nombre se ordena como se ve (en inglés, los de la demostración van traducidos).
+      const left = sortKey === "entityName" ? dato(a.entityName) : a[sortKey];
+      const right = sortKey === "entityName" ? dato(b.entityName) : b[sortKey];
       const cmp =
         typeof left === "number" && typeof right === "number"
           ? left - right
           : String(left).localeCompare(String(right));
       return cmp * direction;
     });
-  }, [items, search, mostrarSaldadas, sortKey, sortDir]);
+  }, [items, search, mostrarSaldadas, sortKey, sortDir, dato]);
 
   const toggleSort = (key: SortKey) => {
     if (key === sortKey) {
@@ -415,7 +424,7 @@ function CarteraTable({
                         onClick={() => toggleRow(row.accountNumber)}
                         aria-expanded={expanded}
                         aria-label={t("cobranza.cartera.toggleDetalle", {
-                          name: row.entityName,
+                          name: presentarNombre(dato(row.entityName)),
                         })}
                         className="touch-hit flex h-6 w-6 items-center justify-center rounded-control text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                       >
@@ -428,7 +437,7 @@ function CarteraTable({
                     </td>
                     <td className="py-3 pr-4 text-muted-foreground">{row.accountNumber}</td>
                     <td className="py-3 pr-4 font-sans text-base text-foreground">
-                      {presentarNombre(row.entityName)}
+                      {presentarNombre(dato(row.entityName))}
                     </td>
                     <td className="financial-nums py-3 text-right text-foreground">
                       {formatMoney(row.saldoInicial, moneda)}

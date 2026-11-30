@@ -290,7 +290,8 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
                     title={row.idCuenta ? t("polizas.audit.drillHint") : undefined}
                   >
                     <td className="py-2.5 pr-3">
-                      <p className="font-medium text-foreground" title={row.nombreCuenta || undefined}>
+                      {/* El nombre tal como viene en el catálogo (en español) solo se ofrece con el portal en español. */}
+                      <p className="font-medium text-foreground" title={locale === "es" ? row.nombreCuenta || undefined : undefined}>
                         {row.esOtrosMenores
                           ? t("resultados.ingreso.otrosMenores")
                           : nombreCuentaVisible(row.nombreCuenta, row.idCuenta ?? undefined, locale, t)}

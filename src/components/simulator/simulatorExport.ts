@@ -28,6 +28,9 @@ export type ScenarioExportInput = {
   pnlRows: ScenarioRow[];
   cashRows: ScenarioRow[];
   labels: {
+    /** Título del libro de Excel y parte fija del nombre del archivo, en el idioma activo. */
+    workbookTitle: string;
+    fileSlug: string;
     driversSheet: string;
     pnlSheet: string;
     cashSheet: string;
@@ -47,8 +50,8 @@ export type ScenarioExportInput = {
   formatters: Record<ScenarioRowKind, (value: number | null) => string>;
 };
 
-export function scenarioExportFilename(tenantName: string, periodoLabel: string, kind: "xlsx" | "pdf"): string {
-  return `${slugAscii(tenantName)}-simulador-whatif-${slugAscii(periodoLabel)}.${kind}`;
+export function scenarioExportFilename(tenantName: string, periodoLabel: string, kind: "xlsx" | "pdf", fileSlug = "simulador-whatif"): string {
+  return `${slugAscii(tenantName)}-${slugAscii(fileSlug)}-${slugAscii(periodoLabel)}.${kind}`;
 }
 
 function aoaWithHeader(title: string, headers: string[], rows: Array<Array<string | number | null>>): XLSX.WorkSheet {
@@ -58,7 +61,7 @@ function aoaWithHeader(title: string, headers: string[], rows: Array<Array<strin
 export function downloadScenarioXlsx(input: ScenarioExportInput): void {
   const workbook = XLSX.utils.book_new();
   workbook.Props = {
-    Title: `Simulador What-If ${input.periodoLabel}`,
+    Title: `${input.labels.workbookTitle} ${input.periodoLabel}`,
     Author: input.tenantName,
     CreatedDate: input.generatedAt,
   };
@@ -80,7 +83,7 @@ export function downloadScenarioXlsx(input: ScenarioExportInput): void {
   XLSX.utils.book_append_sheet(workbook, driversSheet, input.labels.driversSheet.slice(0, 31));
   XLSX.utils.book_append_sheet(workbook, pnlSheet, input.labels.pnlSheet.slice(0, 31));
   XLSX.utils.book_append_sheet(workbook, cashSheet, input.labels.cashSheet.slice(0, 31));
-  XLSX.writeFile(workbook, scenarioExportFilename(input.tenantName, input.periodoLabel, "xlsx"));
+  XLSX.writeFile(workbook, scenarioExportFilename(input.tenantName, input.periodoLabel, "xlsx", input.labels.fileSlug));
 }
 
 function drawPdfTable(
@@ -141,5 +144,5 @@ export function downloadScenarioPdf(input: ScenarioExportInput): void {
   const afterPnlY = drawPdfTable(doc, input, input.labels.pnlTitle, input.pnlRows, 70 + input.driverRows.length * 6 + 8);
   drawPdfTable(doc, input, input.labels.cashTitle, input.cashRows, afterPnlY + 8);
 
-  doc.save(scenarioExportFilename(input.tenantName, input.periodoLabel, "pdf"));
+  doc.save(scenarioExportFilename(input.tenantName, input.periodoLabel, "pdf", input.labels.fileSlug));
 }

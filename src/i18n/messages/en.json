@@ -820,6 +820,7 @@
       "totalIngresos": "Total inflows",
       "categorias": {
         "cobranza": "Collections",
+        "compraEquipo": "Equipment purchases",
         "diversos": "Other",
         "prestamos": "Loans",
         "reembolsos": "Refunds",
@@ -987,6 +988,11 @@
       "d90_plus": "90+ days"
     },
     "cartera": {
+      "tipoPoliza": {
+        "Dr": "Journal",
+        "Ig": "Income",
+        "Eg": "Expense"
+      },
       "tabCxc": "Accounts Receivable (Customers)",
       "tabCxp": "Accounts Payable (Suppliers)",
       "totalPendienteCxc": "Total Outstanding Receivables",
@@ -1313,6 +1319,8 @@
     },
     "assumptionsTitle": "Baseline conventions",
     "export": {
+      "workbookTitle": "What-If Simulator",
+      "fileSlug": "what-if-simulator",
       "driversSheet": "Drivers",
       "pnlSheet": "P&L",
       "cashSheet": "Cash & working capital",
@@ -1815,6 +1823,8 @@
     }
   },
   "charts": {
+    "balance": "Balance",
+    "favoriteCharts": "Favorite charts",
     "expand": "Expand chart",
     "collapse": "Close",
     "copyInsight": "Copy insight",

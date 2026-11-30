@@ -31,16 +31,23 @@ type PolizasAuditSheetProps = {
   onClose: () => void;
 };
 
+/** También las abreviaturas de CONTPAQi (Ig, Eg, Dr) que usan los auxiliares y la empresa de demostración. */
 const TIPO_BADGE: Record<string, string> = {
   Ingresos: "bg-emerald-50 text-emerald-700",
+  Ig: "bg-emerald-50 text-emerald-700",
   Egresos: "bg-blue-50 text-blue-700",
+  Eg: "bg-blue-50 text-blue-700",
   Diario: "bg-slate-100 text-slate-600",
+  Dr: "bg-slate-100 text-slate-600",
 };
 
 const TIPO_LABEL_KEY: Record<string, string> = {
   Ingresos: "polizas.audit.tipoIngresos",
+  Ig: "polizas.audit.tipoIngresos",
   Egresos: "polizas.audit.tipoEgresos",
+  Eg: "polizas.audit.tipoEgresos",
   Diario: "polizas.audit.tipoDiario",
+  Dr: "polizas.audit.tipoDiario",
 };
 
 function formatFecha(iso: string, locale: string): string {
@@ -64,7 +71,7 @@ function periodoLabel(anio: number, periodo: number, locale: string): string {
 }
 
 export function PolizasAuditSheet({ target, onClose }: PolizasAuditSheetProps) {
-  const { t, locale } = useLocale();
+  const { t, locale, dato } = useLocale();
   const { data, loading, error } = usePolizasByAccount(
     target?.codigoCuenta ?? null,
     target?.anio ?? null,
@@ -85,16 +92,16 @@ export function PolizasAuditSheet({ target, onClose }: PolizasAuditSheetProps) {
     ];
     const rows = data.movimientos.map((mov) => [
       mov.fecha,
-      `${mov.tipoPoliza} ${mov.numeroPoliza}`,
+      `${t(TIPO_LABEL_KEY[mov.tipoPoliza] ?? "") || mov.tipoPoliza} ${mov.numeroPoliza}`,
       mov.codigoCuenta,
       nombreCuentaVisible(mov.nombreCuenta, mov.codigoCuenta, locale, t),
-      presentarNombre(mov.conceptoMov || mov.conceptoGeneral),
+      presentarNombre(dato(mov.conceptoMov || mov.conceptoGeneral)),
       mov.referencia,
       mov.cargo,
       mov.abono,
     ]);
     const cuenta = target.codigoCuenta.replace(/[^0-9A-Za-z.-]+/g, "-");
-    const filename = `polizas-${cuenta}-${data.anio}-${String(data.periodo).padStart(2, "0")}.csv`;
+    const filename = `${locale === "en" ? "journal-entries" : "polizas"}-${cuenta}-${data.anio}-${String(data.periodo).padStart(2, "0")}.csv`;
     downloadBlob(new Blob([buildCsv(headers, rows)], { type: "text/csv;charset=utf-8;" }), filename);
   };
 
@@ -233,9 +240,9 @@ export function PolizasAuditSheet({ target, onClose }: PolizasAuditSheetProps) {
                           </td>
                           <td
                             className="max-w-[260px] truncate py-2.5 pr-3 text-muted-foreground"
-                            title={presentarNombre(mov.conceptoMov || mov.conceptoGeneral)}
+                            title={presentarNombre(dato(mov.conceptoMov || mov.conceptoGeneral))}
                           >
-                            {presentarNombre(mov.conceptoMov || mov.conceptoGeneral) || "—"}
+                            {presentarNombre(dato(mov.conceptoMov || mov.conceptoGeneral)) || "—"}
                           </td>
                           <td className="max-w-[140px] truncate py-2.5 pr-3 text-muted-foreground" title={mov.referencia}>
                             {mov.referencia || "—"}

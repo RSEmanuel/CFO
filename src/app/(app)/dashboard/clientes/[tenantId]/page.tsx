@@ -15,7 +15,7 @@ export default function ClienteDetallePage() {
   const params = useParams<{ tenantId: string }>();
   const router = useRouter();
   const { effectiveRole, tenants, loading, setTenantId } = useSession();
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const canManage = Boolean(effectiveRole && USER_ADMIN_ROLES.includes(effectiveRole));
   const tenantId = decodeURIComponent(params.tenantId);
   const client = tenants.find((item) => item.id === tenantId);
@@ -58,7 +58,7 @@ export default function ClienteDetallePage() {
         {back}
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-2xl font-medium tracking-tight text-clay">{client.name}</p>
+            <p className="text-2xl font-medium tracking-tight text-clay">{dato(client.name)}</p>
             <p className="cifra-num mt-1 text-sm text-muted-foreground">{client.rfc}</p>
           </div>
           <Button type="button" className="gap-2" onClick={openNumbers}>
@@ -67,7 +67,7 @@ export default function ClienteDetallePage() {
           </Button>
         </div>
       </div>
-      <TenantUsersPanel tenantId={tenantId} companyName={client.name} />
+      <TenantUsersPanel tenantId={tenantId} companyName={dato(client.name)} />
     </div>
   );
 }

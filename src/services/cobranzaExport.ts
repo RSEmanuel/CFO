@@ -1,9 +1,40 @@
 import { type AntiguedadBucketKey, type AntiguedadTerceroRow } from "@/services/antiguedad";
 import { type CobranzaClienteRow } from "@/services/cobranzaTransformer";
 import type { ConcentracionRow, RiesgoClasificacion } from "@/services/concentracionRiesgo";
+import type { Locale } from "@/i18n/config";
 import { slugAscii, type ColumnMode, type TableRow } from "@/services/tableExport";
 
 type Translate = (key: string) => string;
+/** Nombre de cliente o proveedor para el modo lectura (en inglés, los de la demostración se traducen). */
+type Nombre = (texto: string) => string;
+const mismo: Nombre = (texto) => texto;
+
+/** Parte fija del nombre de cada archivo, en el idioma activo. */
+const ARCHIVO: Record<Locale, Record<string, string>> = {
+  es: {
+    vencido: "clientes-que-no-pagan",
+    sinCobrar: "clientes-sin-cobrar",
+    cobranza: "cobranza",
+    cxc: "antiguedad-cxc",
+    cxp: "antiguedad-cxp",
+    clientes: "concentracion-clientes",
+    proveedores: "concentracion-proveedores",
+  },
+  en: {
+    vencido: "customers-not-paying",
+    sinCobrar: "customers-not-collected",
+    cobranza: "collections",
+    cxc: "aging-receivables",
+    cxp: "aging-payables",
+    clientes: "concentration-customers",
+    proveedores: "concentration-suppliers",
+  },
+};
+
+/** Nombre del reporte (va en el archivo y en la primera fila del Excel). */
+export function cobranzaReporteSlug(reporte: keyof (typeof ARCHIVO)["es"], locale: Locale = "es"): string {
+  return ARCHIVO[locale][reporte] ?? ARCHIVO.es[reporte]!;
+}
 
 /** Encabezados del modo lectura; con `t` salen del idioma activo (`cobranza.export.*`). */
 const ENCABEZADO_ES: Record<string, string> = {
@@ -40,6 +71,7 @@ export function cobranzaExportTable(
   columnMode: ColumnMode,
   bucketLabel: (key: AntiguedadBucketKey) => string,
   t?: Translate,
+  nombre: Nombre = mismo,
 ): { headers: string[]; rows: TableRow[] } {
   if (columnMode === "sistemas") {
     return {
@@ -50,7 +82,7 @@ export function cobranzaExportTable(
 
   return {
     headers: encabezados(t, ["cliente", "saldo", "diasVencidos", "rango"]),
-    rows: clientes.map((row) => [row.cliente, row.saldo, row.dias, bucketLabel(row.bucket)]),
+    rows: clientes.map((row) => [nombre(row.cliente), row.saldo, row.dias, bucketLabel(row.bucket)]),
   };
 }
 
@@ -69,6 +101,7 @@ export function listaClientesExportTable(
   columnMode: ColumnMode,
   accionLabel: (accion: string) => string,
   t?: Translate,
+  nombre: Nombre = mismo,
 ): { headers: string[]; rows: TableRow[] } {
   const vencido = variant === "vencido";
   if (columnMode === "sistemas") {
@@ -83,7 +116,7 @@ export function listaClientesExportTable(
       ? encabezados(t, ["cliente", "vencido", "diasVencidos", "queHacer"])
       : encabezados(t, ["cliente", "teDebe", "diasSinCobrar", "queHacer"]),
     rows: rows.map((row) => [
-      row.cliente,
+      nombre(row.cliente),
       row.monto,
       row.alMenos ? `${row.dias}+` : row.dias,
       accionLabel(row.accion),
@@ -96,13 +129,13 @@ export function listaClientesExportFilename(
   asOf: string,
   variant: "vencido" | "sinCobrar",
   kind: "xlsx" | "csv",
+  locale: Locale = "es",
 ): string {
-  const nombre = variant === "vencido" ? "clientes-que-no-pagan" : "clientes-sin-cobrar";
-  return `${slugAscii(empresa)}-${nombre}-${asOf}.${kind}`;
+  return `${slugAscii(empresa)}-${cobranzaReporteSlug(variant, locale)}-${asOf}.${kind}`;
 }
 
-export function cobranzaExportFilename(empresa: string, asOf: string, kind: "xlsx" | "csv"): string {
-  return `${slugAscii(empresa)}-cobranza-${asOf}.${kind}`;
+export function cobranzaExportFilename(empresa: string, asOf: string, kind: "xlsx" | "csv", locale: Locale = "es"): string {
+  return `${slugAscii(empresa)}-${cobranzaReporteSlug("cobranza", locale)}-${asOf}.${kind}`;
 }
 
 export function antiguedadExportTable(
@@ -110,6 +143,7 @@ export function antiguedadExportTable(
   columnMode: ColumnMode,
   bucketLabel: (key: AntiguedadBucketKey) => string,
   t?: Translate,
+  nombre: Nombre = mismo,
 ): { headers: string[]; rows: TableRow[] } {
   if (columnMode === "sistemas") {
     return {
@@ -120,7 +154,7 @@ export function antiguedadExportTable(
 
   return {
     headers: encabezados(t, ["tercero", "saldo", "diasVencidos", "bucket"]),
-    rows: terceros.map((row) => [row.tercero, row.saldo, row.diasVencidos, bucketLabel(row.bucket)]),
+    rows: terceros.map((row) => [nombre(row.tercero), row.saldo, row.diasVencidos, bucketLabel(row.bucket)]),
   };
 }
 
@@ -129,8 +163,9 @@ export function antiguedadExportFilename(
   asOf: string,
   lado: "cxc" | "cxp",
   kind: "xlsx" | "csv",
+  locale: Locale = "es",
 ): string {
-  return `${slugAscii(empresa)}-antiguedad-${lado}-${asOf}.${kind}`;
+  return `${slugAscii(empresa)}-${cobranzaReporteSlug(lado, locale)}-${asOf}.${kind}`;
 }
 
 export function concentracionExportTable(
@@ -138,6 +173,7 @@ export function concentracionExportTable(
   columnMode: ColumnMode,
   riesgoLabel: (key: RiesgoClasificacion) => string,
   t?: Translate,
+  nombre: Nombre = mismo,
 ): { headers: string[]; rows: TableRow[] } {
   if (columnMode === "sistemas") {
     return {
@@ -167,7 +203,7 @@ export function concentracionExportTable(
   return {
     headers: encabezados(t, ["razonSocial", "monto", "pctIndividual", "pctAcumulado", "plazoMedio", "clasificacion"]),
     rows: rows.map((row) => [
-      row.entityName,
+      nombre(row.entityName),
       row.monto,
       row.pctIndividual,
       row.pctAcumulado,
@@ -183,6 +219,7 @@ export function concentracionExportFilename(
   tipo: "clientes" | "proveedores",
   moneda: string,
   kind: "xlsx" | "csv",
+  locale: Locale = "es",
 ): string {
-  return `${slugAscii(empresa)}-concentracion-${tipo}-${moneda.toLowerCase()}-${asOf}.${kind}`;
+  return `${slugAscii(empresa)}-${cobranzaReporteSlug(tipo, locale)}-${moneda.toLowerCase()}-${asOf}.${kind}`;
 }

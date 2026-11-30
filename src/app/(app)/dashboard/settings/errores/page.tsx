@@ -55,7 +55,7 @@ function FilterField({ label, children }: { label: string; children: React.React
 
 export default function ErroresPage() {
   const { effectiveRole, tenants } = useSession();
-  const { locale, t } = useLocale();
+  const { locale, t, dato } = useLocale();
   const allowed = Boolean(effectiveRole && ERROR_VIEW_ROLES.includes(effectiveRole));
 
   const [filters, setFilters] = useState<Filters>(INITIAL_FILTERS);
@@ -214,7 +214,7 @@ export default function ErroresPage() {
                 <SelectItem value={ALL}>{t("errors.filters.allCompanies")}</SelectItem>
                 {tenants.map((tenant) => (
                   <SelectItem key={tenant.id} value={tenant.id}>
-                    {tenant.name}
+                    {dato(tenant.name)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -300,7 +300,7 @@ export default function ErroresPage() {
                               <span className={cn(open ? "break-words" : "line-clamp-2")}>{row.message}</span>
                             </button>
                           </td>
-                          <td className={cn(tdClass, "min-w-[8rem]")}>{row.tenantName ?? "—"}</td>
+                          <td className={cn(tdClass, "min-w-[8rem]")}>{row.tenantName ? dato(row.tenantName) : "—"}</td>
                           <td className={cn(tdClass, "max-w-[11rem] break-all")}>{row.userEmail ?? "—"}</td>
                           <td className={cn(tdClass, "whitespace-nowrap")}>
                             <div className="flex flex-col items-start gap-2">

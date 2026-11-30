@@ -8,13 +8,14 @@ import { Eye, X } from "lucide-react";
 /** Franja fija mientras ADMIN o CFO_PARTNER recorren el portal con la vista de cliente. */
 export function ClientPreviewBanner() {
   const { isClientPreviewMode, toggleClientPreviewMode, tenants, tenantId, user } = useSession();
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
 
   if (!isClientPreviewMode) {
     return null;
   }
 
-  const company = tenants.find((item) => item.id === tenantId)?.name ?? user?.tenant.name ?? t("common.company");
+  const name = tenants.find((item) => item.id === tenantId)?.name ?? user?.tenant.name;
+  const company = name ? dato(name) : t("common.company");
 
   return (
     <div

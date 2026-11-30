@@ -15,11 +15,12 @@ const eyebrowClass =
  */
 export function TenantSwitcher({ collapsed = false }: { collapsed?: boolean }) {
   const { effectiveRole, tenants, tenantId, setTenantId, isClientPreviewMode } = useSession();
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   // Quien solo consulta ve su empresa como texto, salvo que tenga más de una permitida.
   // La vista de cliente del equipo imita a un cliente con una sola empresa, así que sigue bloqueada.
   const locked = effectiveRole === "CLIENT_VIEWER" && (isClientPreviewMode || tenants.length <= 1);
-  const activeName = tenants.find((item) => item.id === tenantId)?.name ?? t("common.company");
+  const active = tenants.find((item) => item.id === tenantId);
+  const activeName = active ? dato(active.name) : t("common.company");
 
   if (locked) {
     return (
@@ -54,7 +55,7 @@ export function TenantSwitcher({ collapsed = false }: { collapsed?: boolean }) {
         <SelectContent>
           {tenants.map((tenant) => (
             <SelectItem key={tenant.id} value={tenant.id}>
-              {tenant.name}
+              {dato(tenant.name)}
             </SelectItem>
           ))}
         </SelectContent>

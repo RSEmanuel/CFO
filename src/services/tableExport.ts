@@ -1,4 +1,5 @@
 import ExcelJS from "exceljs";
+import type { Locale } from "@/i18n/config";
 
 export type ColumnMode = "lectura" | "sistemas";
 export type FileKind = "xlsx" | "csv";
@@ -9,6 +10,8 @@ export type WorkbookMeta = {
   tenant: string;
   reporte: string;
   generatedAt: string;
+  /** Idioma del archivo: nombre de la hoja y etiquetas de la primera fila. */
+  locale?: Locale;
 };
 
 export function slugAscii(value: string): string {
@@ -47,8 +50,9 @@ export async function buildWorkbook(
   workbook.created = new Date(meta.generatedAt);
   workbook.modified = workbook.created;
 
-  const sheet = workbook.addWorksheet("Datos");
-  sheet.addRow([`tenant=${meta.tenant}`, `reporte=${meta.reporte}`, `generatedAt=${meta.generatedAt}`]);
+  const en = meta.locale === "en";
+  const sheet = workbook.addWorksheet(en ? "Data" : "Datos");
+  sheet.addRow([`tenant=${meta.tenant}`, `${en ? "report" : "reporte"}=${meta.reporte}`, `generatedAt=${meta.generatedAt}`]);
   sheet.addRow(headers);
   for (const row of rows) {
     sheet.addRow(row);

@@ -41,8 +41,9 @@ function formatDelta(deltaPct: number | null, fallback: string): string {
   return `${sign}${deltaPct.toFixed(1)}%`;
 }
 
-export function paquetePdfFilename(empresa: string, periodo: string): string {
-  return `${slugAscii(empresa)}-resultados-paquete-del-mes-${slugAscii(periodo)}.pdf`;
+export function paquetePdfFilename(empresa: string, periodo: string, locale: Locale = "es"): string {
+  const nombre = locale === "en" ? "results-month-package" : "resultados-paquete-del-mes";
+  return `${slugAscii(empresa)}-${nombre}-${slugAscii(periodo)}.pdf`;
 }
 
 export function buildPaqueteDelMesPdf(input: PaquetePdfInput): jsPDF {
@@ -104,5 +105,5 @@ export function buildPaqueteDelMesPdf(input: PaquetePdfInput): jsPDF {
 
 export function downloadPaqueteDelMesPdf(input: PaquetePdfInput): void {
   const doc = buildPaqueteDelMesPdf(input);
-  doc.save(paquetePdfFilename(input.empresa, input.periodo));
+  doc.save(paquetePdfFilename(input.empresa, input.periodo, input.locale));
 }

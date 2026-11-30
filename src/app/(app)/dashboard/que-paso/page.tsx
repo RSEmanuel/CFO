@@ -18,9 +18,10 @@ import { useEffect, useState } from "react";
  */
 export default function QuePasoPage() {
   const { user, effectiveRole, tenants, tenantId } = useSession();
-  const { t } = useLocale();
+  const { t, dato } = useLocale();
   const allowed = Boolean(effectiveRole && USER_ADMIN_ROLES.includes(effectiveRole));
-  const company = tenants.find((item) => item.id === tenantId)?.name ?? user?.tenant.name ?? "—";
+  const name = tenants.find((item) => item.id === tenantId)?.name ?? user?.tenant.name;
+  const company = name ? dato(name) : "—";
 
   const [view, setView] = useState<ActivityFeedView | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
