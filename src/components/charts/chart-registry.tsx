@@ -2,12 +2,12 @@
 
 import { ChartCard } from "@/components/charts/ChartCard";
 import { arr, chartMoney, n } from "@/components/dashboard/safe";
-import { CHART, CHART_AXIS, CHART_SERIES } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_SERIES, CHART_CLEAN } from "@/lib/chart-theme";
 import type { ClienteConcentracion, ModulePack } from "@/services/metricsTypes";
 import { useLocale } from "@/context/LocaleContext";
 import { presentarNombre } from "@/services/textoPresentable";
 import type { ReactNode } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 function ChartBody({ loading, children }: { loading: boolean; children: ReactNode }) {
   if (loading) {
@@ -43,12 +43,11 @@ export function CashProjectionChart({ pack, loading }: { pack: ModulePack | null
       <ChartBody loading={loading}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chart}>
-            <CartesianGrid strokeDasharray="3 3" stroke={CHART_AXIS.stroke} />
             <XAxis dataKey="name" tick={{ fill: CHART_AXIS.tick, fontSize: 12 }} />
             <YAxis tickFormatter={(value: number) => `${Math.round(value / 1000)}k`} tick={{ fill: CHART_AXIS.tick }} />
             <Tooltip formatter={chartMoney} />
-            <Bar dataKey="saldo" name={t("charts.projectedBalance")} fill={CHART.olive} radius={[8, 8, 0, 0]} />
-            <Bar dataKey="fcf" name={t("charts.projectedFcf")} fill={CHART.slate} radius={[8, 8, 0, 0]} />
+            <Bar dataKey="saldo" name={t("charts.projectedBalance")} fill="color-mix(in srgb, var(--cifra-brand) 42%, var(--cifra-surface))" radius={CHART_CLEAN.barRadius} />
+            <Bar dataKey="fcf" name={t("charts.projectedFcf")} fill={CHART.slate} radius={CHART_CLEAN.barRadius} />
           </BarChart>
         </ResponsiveContainer>
       </ChartBody>
@@ -68,11 +67,10 @@ export function OpexCentersChart({ pack, loading }: { pack: ModulePack | null; l
       <ChartBody loading={loading}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={centros} layout="vertical" margin={{ left: 24 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke={CHART_AXIS.stroke} />
             <XAxis type="number" tickFormatter={(value: number) => `${Math.round(value / 1000)}k`} tick={{ fill: CHART_AXIS.tick }} />
             <YAxis type="category" dataKey="name" width={160} tick={{ fontSize: 12, fill: CHART_AXIS.tick }} />
             <Tooltip formatter={chartMoney} />
-            <Bar dataKey="monto" name="OpEx" fill={CHART.sand} radius={[0, 8, 8, 0]} />
+            <Bar dataKey="monto" name="OpEx" fill={CHART.slate} radius={[0, 5, 5, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </ChartBody>
@@ -92,11 +90,10 @@ export function AgingCxcChart({ pack, loading }: { pack: ModulePack | null; load
       <ChartBody loading={loading}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={aging}>
-            <CartesianGrid strokeDasharray="3 3" stroke={CHART_AXIS.stroke} />
             <XAxis dataKey="name" tick={{ fill: CHART_AXIS.tick }} />
             <YAxis tickFormatter={(value: number) => `${Math.round(value / 1000)}k`} tick={{ fill: CHART_AXIS.tick }} />
             <Tooltip formatter={chartMoney} />
-            <Bar dataKey="monto" name={t("charts.balance")} fill={CHART.slate} radius={[8, 8, 0, 0]} />
+            <Bar dataKey="monto" name={t("charts.balance")} fill={CHART.slate} radius={CHART_CLEAN.barRadius} />
           </BarChart>
         </ResponsiveContainer>
       </ChartBody>

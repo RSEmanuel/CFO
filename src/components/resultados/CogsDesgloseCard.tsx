@@ -5,11 +5,11 @@ import { FavoriteStarButton } from "@/components/favorites/favorite-star-button"
 import { useLocale } from "@/context/LocaleContext";
 import { nombreCuentaVisible } from "@/i18n/nombreVisible";
 import { useCogsDesglose } from "@/hooks/use-cogs-desglose";
-import { CHART } from "@/lib/chart-theme";
+import { CHART, CHART_VALUE_LABEL } from "@/lib/chart-theme";
 import type { CogsRubroKey } from "@/services/cogsDesglose";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
 import { PackageSearch } from "lucide-react";
-import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { TableScroll } from "@/components/ui/table-scroll";
 
 const COGS_LINE_PALETTE = [
@@ -88,14 +88,9 @@ export function CogsDesgloseCard({ periodo, units }: CogsDesgloseCardProps) {
 
           <ChartBody heightClass="h-[220px]" className="mt-4 w-full min-w-0">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={items} layout="vertical" margin={{ top: 4, right: 12, bottom: 4, left: 4 }}>
-                <XAxis
-                  type="number"
-                  tick={{ fill: CHART.mute, fontSize: 12 }}
-                  tickFormatter={(value: number) => formatAxisTick(Number(value), units)}
-                  axisLine={{ stroke: CHART.mute, opacity: 0.3 }}
-                  tickLine={false}
-                />
+              {/* Sin eje de cantidades: cada barra lleva su cifra a la derecha. */}
+              <BarChart data={items} layout="vertical" margin={{ top: 4, right: 72, bottom: 4, left: 4 }}>
+                <XAxis type="number" hide />
                 <YAxis
                   type="category"
                   dataKey="name"
@@ -111,7 +106,14 @@ export function CogsDesgloseCard({ periodo, units }: CogsDesgloseCardProps) {
                     "",
                   ]}
                 />
-                <Bar dataKey="monto" radius={[0, 6, 6, 0]} isAnimationActive={false}>
+                <Bar dataKey="monto" radius={[0, 5, 5, 0]} isAnimationActive={false}>
+                  <LabelList
+                    dataKey="monto"
+                    position="right"
+                    formatter={(value: unknown) => formatAxisTick(Number(value), units)}
+                    {...CHART_VALUE_LABEL}
+                    fontSize={12}
+                  />
                   {items.map((item, index) => (
                     <Cell key={item.key} fill={COGS_LINE_PALETTE[index % COGS_LINE_PALETTE.length]} />
                   ))}

@@ -1,9 +1,8 @@
 "use client";
 
-import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP, CHART_CLEAN } from "@/lib/chart-theme";
 import {
   Bar,
-  CartesianGrid,
   Cell,
   ComposedChart,
   Legend,
@@ -45,11 +44,10 @@ export function ComposedCashChart({ data, yTickFormatter, tooltipFormatter, char
   return (
     <ResponsiveContainer width="100%" height="100%">
       <ComposedChart key={chartKey} data={data} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
-        <CartesianGrid vertical={false} stroke={CHART.beigeDeep} strokeOpacity={0.6} />
         <XAxis
           dataKey="label"
           tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-          axisLine={{ stroke: CHART_AXIS.stroke }}
+          axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
           tickLine={false}
         />
         <YAxis
@@ -69,7 +67,7 @@ export function ComposedCashChart({ data, yTickFormatter, tooltipFormatter, char
           }
         />
         <Legend verticalAlign="top" align="right" iconType="circle" wrapperStyle={LEGEND_STYLE} />
-        <Bar dataKey="flujoNeto" name="Flujo neto" maxBarSize={28} radius={[4, 4, 0, 0]}>
+        <Bar dataKey="flujoNeto" name="Flujo neto" maxBarSize={28} radius={CHART_CLEAN.barRadius}>
           {data.map((point) => (
             <Cell key={point.label} fill={point.flujoNeto >= 0 ? CHART.clay : CHART.coral} />
           ))}

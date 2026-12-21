@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 import { useFlujoEfectivo } from "@/hooks/use-flujo-efectivo";
-import { CHART, WATERFALL_TONE, waterfallFigureColor } from "@/lib/chart-theme";
+import { CHART, CHART_CLEAN, CHART_VALUE_LABEL, WATERFALL_TONE, waterfallFigureColor } from "@/lib/chart-theme";
 import { etiquetaFlujoCategoria } from "@/i18n/flujoCategoria";
 import type { Locale } from "@/i18n/config";
 import type { TranslateFn } from "@/i18n/translate";
@@ -17,7 +17,7 @@ import type { FlujoEfectivoPeriodo, FlujoLinea } from "@/services/flujoEfectivo"
 import { sankeyChartHeight } from "@/components/flujo/sankeyLayout";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
 import { useMemo, useState } from "react";
-import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 type FlujoEfectivoViewProps = {
   periodo: string;
@@ -63,21 +63,16 @@ function FlujoEfectivoWaterfallFallback({
         : WATERFALL_TONE.profit;
   return (
     <ResponsiveContainer width="100%" height={expanded ? "100%" : 380}>
-      <BarChart data={rows} margin={{ top: 16, right: 24, bottom: 8, left: 8 }}>
+      <BarChart data={rows} margin={{ top: 28, right: 24, bottom: 8, left: 8 }}>
         <XAxis
           dataKey="name"
           tick={{ fill: CHART.mute, fontSize: 13, fontWeight: 500 }}
           tickLine={false}
-          axisLine={{ stroke: CHART.beigeDeep }}
+          axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
           interval={0}
         />
-        <YAxis
-          tick={{ fill: CHART.mute, fontSize: 13 }}
-          tickFormatter={(value: number) => formatAxisTick(value, units)}
-          tickLine={false}
-          axisLine={false}
-          width={72}
-        />
+        {/* Sin eje Y: cada paso lleva su cifra. */}
+        <YAxis hide />
         <Tooltip
           cursor={{ fill: "rgba(26,25,21,0.04)" }}
           formatter={(value, name) =>
@@ -92,7 +87,14 @@ function FlujoEfectivoWaterfallFallback({
           }
         />
         <Bar dataKey="base" stackId="wf" fill="transparent" isAnimationActive={false} />
-        <Bar dataKey="amount" stackId="wf" radius={[6, 6, 0, 0]} isAnimationActive={false}>
+        <Bar dataKey="amount" stackId="wf" radius={CHART_CLEAN.barRadius} isAnimationActive={false}>
+          <LabelList
+            dataKey="amount"
+            position="top"
+            formatter={(value: unknown) => formatAxisTick(Number(value), units)}
+            {...CHART_VALUE_LABEL}
+            fontSize={12}
+          />
           {rows.map((row) => (
             <Cell key={row.kind + row.name} fill={colorOf(row.kind, row.amount)} />
           ))}

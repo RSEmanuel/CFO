@@ -9,7 +9,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { presentarNombre } from "@/services/textoPresentable";
 import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
 import { useConcentracionRiesgo } from "@/hooks/use-concentracion-riesgo";
-import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP, CHART_CLEAN } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import type { ConcentracionRow, HhiNivel, RiesgoClasificacion } from "@/services/concentracionRiesgo";
 import type { ConcentracionTipo } from "@/services/concentracionRiesgoService";
@@ -26,7 +26,6 @@ import {
 import { useState } from "react";
 import {
   Bar,
-  CartesianGrid,
   Cell,
   ComposedChart,
   Line,
@@ -154,11 +153,10 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
       <div className={cn("mt-4 w-full min-w-0", expanded ? "min-h-0 flex-1" : "h-[300px]")}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={chartData} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
-            <CartesianGrid vertical={false} stroke={CHART.beigeDeep} strokeOpacity={0.6} />
             <XAxis
               dataKey="name"
               tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-              axisLine={{ stroke: CHART_AXIS.stroke }}
+              axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
               tickLine={false}
               interval={0}
               angle={-32}
@@ -200,7 +198,7 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
                 fontSize: 12,
               }}
             />
-            <Bar yAxisId="left" dataKey="monto" name={t("cobranza.concentracion.colMonto")} maxBarSize={36} radius={[4, 4, 0, 0]}>
+            <Bar yAxisId="left" dataKey="monto" name={t("cobranza.concentracion.colMonto")} maxBarSize={36} radius={CHART_CLEAN.barRadius}>
               {chartData.map((point) => (
                 <Cell key={point.name} fill={CHART.clay} />
               ))}

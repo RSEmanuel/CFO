@@ -8,7 +8,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { formatPeriodoMesAnio } from "@/lib/formatPeriodo";
 import { cn } from "@/lib/utils";
 import { useFlujoOperativo } from "@/hooks/use-flujo-operativo";
-import { CHART, CHART_AXIS, CHART_VARS, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_VARS, CHART_TOOLTIP, CHART_CLEAN } from "@/lib/chart-theme";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
 import {
   desgloseDia,
@@ -19,7 +19,6 @@ import {
 import {
   Area,
   AreaChart,
-  CartesianGrid,
   ReferenceArea,
   ReferenceDot,
   ReferenceLine,
@@ -235,13 +234,12 @@ export function FlujoOperativoTablero({
           <div className={cn("mt-4 w-full min-w-0", expanded ? "min-h-0 flex-1" : "h-[340px]")}>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData} margin={{ top: 16, right: 16, left: 12, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke={CHART_VARS.axis} strokeOpacity={0.6} />
                 <XAxis
                   dataKey="dia"
                   ticks={ticks}
                   interval={0}
                   tick={{ fill: CHART_VARS.mute, fontSize: 12, fontFamily: "var(--cifra-font-mono)" }}
-                  axisLine={{ stroke: CHART_VARS.axis }}
+                  axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                   tickLine={false}
                 />
                 <YAxis

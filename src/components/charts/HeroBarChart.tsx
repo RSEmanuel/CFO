@@ -1,7 +1,7 @@
 "use client";
 
 import { useEtiquetaPeriodo } from "@/hooks/use-etiqueta-periodo";
-import { CHART, CHART_AXIS, CHART_SERIES, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_SERIES, CHART_TOOLTIP, CHART_CLEAN } from "@/lib/chart-theme";
 import {
   Bar,
   BarChart,
@@ -86,10 +86,12 @@ export function HeroBarChart({
           dataKey={xKey}
           tickFormatter={periodLabel}
           tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-          axisLine={{ stroke: CHART_AXIS.stroke }}
+          axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
           tickLine={false}
         />
+        {/* Con cifras sobre las barras no hace falta eje Y (estilo limpio). */}
         <YAxis
+          hide={showValueLabels}
           width={64}
           tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
           axisLine={false}
@@ -123,7 +125,7 @@ export function HeroBarChart({
               name={item.name ?? item.dataKey}
               stackId={item.stackId}
               fill={item.fill}
-              radius={roundTop ? [4, 4, 0, 0] : [0, 0, 0, 0]}
+              radius={roundTop ? CHART_CLEAN.barRadius : [0, 0, 0, 0]}
               maxBarSize={80}
             >
               {showValueLabels && !isStacked ? (

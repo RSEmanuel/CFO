@@ -82,6 +82,14 @@ export const CHART_CLEAN = {
   labelSize: 11,
 } as const;
 
+/** Props de la cifra escrita sobre cada barra (LabelList): grafito, mono tabular. */
+export const CHART_VALUE_LABEL = {
+  fill: "var(--cifra-ink-2)",
+  fontSize: 11,
+  fontFamily: "var(--cifra-font-mono)",
+  style: { fontVariantNumeric: "tabular-nums" },
+} as const;
+
 /** Tamaño mínimo legible para ejes y etiquetas de dato en las gráficas (px). */
 export const CHART_FONT = 12;
 

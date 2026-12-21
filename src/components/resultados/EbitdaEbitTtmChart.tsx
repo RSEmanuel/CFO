@@ -5,13 +5,13 @@ import { FavoriteStarButton } from "@/components/favorites/favorite-star-button"
 import { RESULTADOS_FAVORITE } from "@/services/favoritesRegistry";
 import { useLocale } from "@/context/LocaleContext";
 import { monthLabelKey } from "@/i18n/format";
-import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_CLEAN, CHART_TOOLTIP, CHART_VALUE_LABEL } from "@/lib/chart-theme";
 import type { EbitdaTtmPoint } from "@/services/estadoOperativoTtm";
 import { formatCompactAxis, formatMxn } from "@/services/money";
 import {
   Bar,
   BarChart,
-  CartesianGrid,
+  LabelList,
   Legend,
   ReferenceLine,
   ResponsiveContainer,
@@ -31,8 +31,9 @@ import { cn } from "@/lib/utils";
  * Negativos se leen por el eje (barra hacia abajo), sin fill condicional.
  */
 
-const COLOR_EBITDA = "var(--cifra-ink)";
-const COLOR_EBIT = "var(--cifra-brand)";
+// EBITDA en cobalto pleno y EBIT en cobalto claro (estilo limpio; antes EBITDA iba en tinta).
+const COLOR_EBITDA = "var(--cifra-brand)";
+const COLOR_EBIT = "color-mix(in srgb, var(--cifra-brand) 42%, var(--cifra-surface))";
 
 type ChartRow = EbitdaTtmPoint & { mesLabel: string };
 
@@ -104,17 +105,18 @@ export function EbitdaEbitTtmChart({
           </div>
           <div className={cn("mt-4 w-full min-w-0", expanded ? "min-h-0 flex-1" : "h-[320px]")}>
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={data} barCategoryGap="22%" barGap={3} margin={{ top: 12, right: 16, left: 8, bottom: 4 }}>
-                <CartesianGrid stroke={CHART_AXIS.stroke} vertical={false} />
+              <BarChart data={data} barCategoryGap="22%" barGap={3} margin={{ top: 24, right: 16, left: 8, bottom: 4 }}>
                 <XAxis
                   dataKey="mesLabel"
                   interval={narrow ? "preserveStartEnd" : 0}
                   minTickGap={narrow ? 12 : 5}
                   tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-                  axisLine={{ stroke: CHART_AXIS.stroke }}
+                  axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                   tickLine={false}
                 />
+                {/* En pantallas anchas cada barra lleva su cifra: sin eje Y. En celular vuelve el eje. */}
                 <YAxis
+                  hide={!narrow}
                   width={64}
                   tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
                   axisLine={false}
@@ -129,8 +131,16 @@ export function EbitdaEbitTtmChart({
                   wrapperStyle={{ fontSize: 12 }}
                 />
                 <ReferenceLine y={0} stroke="var(--cifra-ink-3)" strokeDasharray="3 3" />
-                <Bar dataKey="ebitda" fill={COLOR_EBITDA} radius={[3, 3, 0, 0]} isAnimationActive={false} />
-                <Bar dataKey="ebit" fill={COLOR_EBIT} radius={[3, 3, 0, 0]} isAnimationActive={false} />
+                <Bar dataKey="ebitda" fill={COLOR_EBITDA} radius={CHART_CLEAN.barRadius} isAnimationActive={false}>
+                  {narrow ? null : (
+                    <LabelList dataKey="ebitda" position="top" formatter={(value: unknown) => formatCompactAxis(Number(value))} {...CHART_VALUE_LABEL} fontSize={10} />
+                  )}
+                </Bar>
+                <Bar dataKey="ebit" fill={COLOR_EBIT} radius={CHART_CLEAN.barRadius} isAnimationActive={false}>
+                  {narrow ? null : (
+                    <LabelList dataKey="ebit" position="top" formatter={(value: unknown) => formatCompactAxis(Number(value))} {...CHART_VALUE_LABEL} fontSize={10} />
+                  )}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>

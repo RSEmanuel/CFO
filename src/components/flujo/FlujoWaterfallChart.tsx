@@ -4,7 +4,7 @@ import { ChartDownloadButton } from "@/components/charts/ChartDownloadButton";
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { useLocale } from "@/context/LocaleContext";
 import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
-import { CHART, CHART_AXIS, WATERFALL_TONE, waterfallFigureColor, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, WATERFALL_TONE, waterfallFigureColor, CHART_TOOLTIP, CHART_CLEAN } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import {
   buildFlujoWaterfall,
@@ -59,6 +59,7 @@ type FlujoLabelGeom = {
   x?: number | string;
   y?: number | string;
   width?: number | string;
+  height?: number | string;
   index?: number;
 };
 
@@ -142,16 +143,11 @@ export function FlujoWaterfallChart({
                   dataKey="label"
                   interval={0}
                   tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-                  axisLine={{ stroke: CHART_AXIS.stroke }}
+                  axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                   tickLine={false}
                 />
-                <YAxis
-                  width={64}
-                  tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-                  axisLine={false}
-                  tickLine={false}
-                  tickFormatter={(value: number) => formatAxisTick(value, units)}
-                />
+                {/* Sin eje Y: cada paso de la cascada lleva su cifra. */}
+                <YAxis hide />
                 <Tooltip
                   cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }}
                   contentStyle={TOOLTIP_STYLE}
@@ -167,19 +163,21 @@ export function FlujoWaterfallChart({
                   }}
                 />
                 <Bar dataKey="base" stackId="wf" fill="transparent" legendType="none" tooltipType="none" maxBarSize={64} />
-                <Bar dataKey="amount" stackId="wf" name={t("pdf.amount")} radius={[4, 4, 0, 0]} maxBarSize={64}>
+                <Bar dataKey="amount" stackId="wf" name={t("pdf.amount")} radius={CHART_CLEAN.barRadius} maxBarSize={64}>
                   {data.map((row) => (
                     <Cell key={row.label} fill={kindColor(row.kind, row.value)} />
                   ))}
                   <LabelList
                     position="top"
-                    content={({ x, y, width, index }: FlujoLabelGeom) => {
+                    content={({ x, y, width, height, index }: FlujoLabelGeom) => {
                       const row = index == null ? undefined : data[index];
                       if (!row) return null;
+                      // Siempre sobre el borde superior, también en barras negativas (sin eje Y no hay otra lectura).
+                      const top = Math.min(Number(y ?? 0), Number(y ?? 0) + Number(height ?? 0));
                       return (
                         <text
                           x={Number(x ?? 0) + Number(width ?? 0) / 2}
-                          y={Number(y ?? 0) - 6}
+                          y={top - 6}
                           textAnchor="middle"
                           fill={waterfallFigureColor(row.value, CHART_AXIS.tick)}
                           fontSize={12}
