@@ -1,6 +1,6 @@
 # Propuesta de diseño: gráficos y portal más limpios (inspirada en Monthly)
 
-Estado: **maqueta para aprobación. No está programada.**
+Estado: **programada en la rama `claude/propuesta-diseno`, lista para revisión. No está en main ni en producción.**
 
 - `propuesta-graficos.png`: la maqueta renderizada.
 - `propuesta-graficos-titillium.png`: la misma maqueta con Titillium Web en todo el portal (abrir `maqueta.html#titillium`).
@@ -49,4 +49,24 @@ Estado: **maqueta para aprobación. No está programada.**
 5. **Sin el punto de la marca** en las tarjetas (se probó y se descartó).
 6. Gráficas: como en la maqueta de Resultados. Se conservan las etiquetas por punto de «Ingresos vs costos».
 
-Pendiente: el «sí» del dueño para empezar a programar. Nada a main ni a producción sin su aprobación.
+## Ajustes del dueño durante la programación (2026-12-21)
+7. **Resto de las gráficas** con el mismo estilo, sin cambiar el tipo de ninguna:
+   - con cifra en cada barra o punto: sin eje Y ni cuadrícula;
+   - con pocas barras sin cifra (EBITDA vs EBIT, actividades de flujo, cascada de efectivo, desglose de
+     costo): se les agrega la cifra y se quita el eje (en celular vuelve el eje);
+   - densas (caja día a día, gasto por rubro, Pareto, presupuesto, simulador): conservan el eje, sin cuadrícula.
+   - En las cascadas, la cifra de una barra negativa va sobre su borde superior (antes no se leía).
+8. **Costo** usa todo el ancho de la tarjeta, con el mes elegido en cobalto pleno y los demás más claros.
+9. **Costo e Ingreso** sin el monto del mes en el encabezado; las cifras de las barras más grandes.
+
+## Revisión antes de publicar
+- Compilación de producción (`next build`): pasa.
+- Pruebas: pasan todas menos las que leen los Excel de `Data_ejemplo/` (no viajan en git; fallan igual sin
+  estos cambios).
+- Revisado a ojo con la empresa de ejemplo en una base local: Resultados (todas las pestañas), Flujo,
+  Cobranza, Posición Financiera, Panel de Control y Salud financiera.
+
+Pendientes fuera de esta propuesta: las tarjetas de Gasto con fondo verde y amarillo, y la estrella de
+favoritos en ámbar, chocan con la regla de colores de señal.
+
+Para publicar: el «sí» del dueño. Nada a main ni a producción sin su aprobación.
