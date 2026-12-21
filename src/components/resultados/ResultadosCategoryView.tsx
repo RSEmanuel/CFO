@@ -196,7 +196,7 @@ export function CategorySeriesCard({
                 {titleBlock}
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-sans text-lg text-muted-foreground">{periodLabel(headlineLabel)}</span>
-                  <span className="financial-nums text-2xl font-semibold tracking-tight">{headlineValue}</span>
+                  {/* Sin el monto del mes en grande: la cifra ya va sobre la barra del mes elegido. */}
                   {comparableText ? <span className="text-xs text-muted-foreground">{comparableText}</span> : null}
                 </div>
               </div>
