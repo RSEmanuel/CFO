@@ -208,9 +208,7 @@
     "cost": "Costo",
     "expense": "Gasto",
     "ebitda": "EBITDA",
-    "ebitdaInsight": "Utilidad operativa antes de impuestos y depreciaciones (lo que realmente genera el negocio).",
     "utilidad": "Utilidad",
-    "utilidadInsight": "Lo que te queda después de costo, gasto, depreciación, intereses e impuestos.",
     "vsPreviousMonth": "vs mes anterior",
     "vsPreviousYear": "vs año anterior",
     "vsPreviousQuarter": "vs trimestre anterior",
@@ -292,15 +290,11 @@
     },
     "top5": {
       "clientsTitle": "Top 5 clientes por contribución al ingreso",
-      "clientsInsight": "Los clientes que más aportan a lo que vendiste.",
       "linesTitle": "Top 5 líneas de negocio por volumen de venta",
-      "linesInsight": "Las líneas de negocio que concentran más volumen de venta.",
       "top5Label": "Top 5",
       "rankingPeriod": "Ranking del periodo seleccionado",
       "seriesWindow": "Acumulado de los últimos 12 meses",
       "tooltipTotal": "Total del mes",
-      "shareNoteClients": "Participación sobre el total facturado a clientes del mes (auxiliar); puede diferir del ingreso neto del P&L por devoluciones y ajustes",
-      "shareNoteLines": "Participación sobre el volumen de venta de líneas de negocio del mes (balanza 4xx, haber − debe); puede diferir del ingreso neto del P&L por otros productos (7xx) y ajustes",
       "restoClampedNote": "En meses con Resto negativo (devoluciones), la pila lo recorta a $0; el tooltip muestra el valor real con signo.",
       "restClients": "Resto de clientes",
       "otherLines": "Otras líneas de negocio",
@@ -351,7 +345,6 @@
       "alertsNa": "N/A",
       "treemap": {
         "title": "Distribución del Gasto Operativo",
-        "help": "El tamaño de cada bloque representa su proporción en el gasto total. Haz clic en cualquier recuadro para auditar sus pólizas y facturas.",
         "helpTooltip": "Incluye gastos de venta y administración. Excluye impuestos (ISR/PTU) y costo integral de financiamiento bancario.",
         "bucketVenta": "Gastos de Venta",
         "bucketAdmin": "Gastos de Administración",
@@ -366,7 +359,6 @@
       "na": "s/d",
       "calidadTitle": "Calidad de Facturación y Deducciones",
       "calidadSubtitle": "Ventas operativas 4xxx · MXN",
-      "calidadHelp": "Ventas brutas = abonos 4xxx; deducciones = cargos 4xxx (devoluciones 4201 y cargos directos sobre 4101). Ventas netas = brutas − deducciones. Las cuentas financieras 7xx no son ventas operativas y quedan fuera.",
       "brutas": "Ventas brutas",
       "deducciones": "(−) Devoluciones y descuentos",
       "netas": "(=) Ventas netas",
@@ -381,7 +373,6 @@
       "vsPresupuesto": "Δ vs presupuesto",
       "sinPresupuesto": "Sin presupuesto cargado",
       "tablaTitle": "Resumen comercial del mes",
-      "tablaHelp": "Subcuentas de venta 4xxx con movimiento material (≥ $10,000 MXN); las menores se agrupan en Otros ingresos menores. Click en una cuenta para auditar sus pólizas.",
       "colConcepto": "Concepto",
       "colMonto": "Monto del mes",
       "colPct": "% ventas netas",
@@ -392,7 +383,6 @@
     },
     "cogs": {
       "title": "Desglose de costo de ventas",
-      "help": "Clasificación SAT por subcuenta (501.01 materia prima, 501.03 producción, 501.04 maquilas, 501.05 GIF). Sin ese desglose, el costo cae en Otros costos directos.",
       "rubro": "Rubro",
       "amount": "Importe",
       "pctOfCost": "% del costo",
@@ -401,7 +391,6 @@
       "empty": "La balanza no tiene movimiento de costo en este periodo.",
       "loadError": "No se pudo cargar el desglose de costos",
       "analisisTitle": "Análisis y detalle de costo de ventas (COGS)",
-      "analisisHelp": "Análisis vertical sobre ventas netas: acumulado del año, mes actual vs mes anterior. Los conceptos sin movimiento en los periodos mostrados no aparecen; sin ventas el % es N/A.",
       "concepto": "Concepto",
       "acumulado": "Total acumulado",
       "mesActual": "Mes actual",
@@ -437,7 +426,6 @@
     },
     "operativo": {
       "title": "Estado de resultados operativo",
-      "help": "Análisis del desempeño operativo. Muestra el dinero que genera el núcleo de tu negocio antes de descontar impuestos, intereses y el desgaste de tus activos.",
       "loadError": "No se pudo cargar el estado operativo",
       "empty": "La balanza no tiene movimientos de resultados en este periodo.",
       "concepto": "Concepto",
@@ -471,7 +459,6 @@
       },
       "ttm": {
         "title": "EBITDA vs EBIT — últimos 12 meses",
-        "help": "Comparativa de la utilidad operativa mensual (EBITDA vs EBIT). Valores negativos indican pérdida en la operación de ese mes.",
         "seriesEbitda": "EBITDA",
         "seriesEbit": "EBIT",
         "tooltipDa": "D&A",
@@ -585,7 +572,10 @@
       "priorYear": "vs año anterior",
       "priorQuarter": "vs trimestre anterior",
       "priorMonth": "vs mes anterior"
-    }
+    },
+    "thisYear": "Este año",
+    "lastYear": "Año pasado",
+    "vsLastYear": "Contra el año pasado"
   },
   "widgets": {
     "customize": "Personalizar vista",
@@ -595,7 +585,7 @@
     "top5": "Top 5 clientes y líneas",
     "cogs": "Desglose COGS",
     "trendTitle": "Ingresos vs costos",
-    "trendHelp": "Acumulado de los últimos 12 meses: lo que vendiste frente a lo que te costó venderlo."
+    "trendGap": "Ventas menos costo"
   },
   "posicionFinanciera": {
     "tabBs": "Estado de posición",
@@ -663,7 +653,6 @@
     "waterfall": {
       "eyebrow": "Cascada",
       "title": "De ingresos a utilidad neta",
-      "help": "Cómo costos, gastos e impuestos convierten los ingresos del año en utilidad neta.",
       "empty": "No hay cifras de resultados para armar la cascada.",
       "amount": "Monto",
       "steps": {
@@ -686,7 +675,6 @@
     "gauges": {
       "eyebrow": "Objetivo",
       "title": "Razones clave",
-      "help": "Bandas rojo / amarillo / verde sobre las mismas razones del árbol. DSO: menos días es mejor.",
       "empty": "No hay razones para este periodo.",
       "na": "N/D",
       "metrics": {
@@ -768,7 +756,6 @@
       "traspasosNote": "Traspasos entre cuentas propias: {amount}. Se excluyen de entradas y salidas operativas.",
       "saldoDiario": {
         "title": "Tu caja día a día",
-        "help": "Saldo de caja y bancos al cierre de cada día, según tu auxiliar de bancos.",
         "opening": "Saldo al inicio del mes",
         "closing": "Saldo al cierre del mes",
         "lowest": "Saldo más bajo del mes",
@@ -805,7 +792,6 @@
     "efectivo": {
       "tab": "Flujo de efectivo",
       "mapaTitle": "Origen y Aplicación de Fondos",
-      "mapaHelp": "De dónde vino y a dónde se fue el dinero de tus bancos este mes, según tu reporte de flujo de efectivo (tesorería)",
       "monto": "Monto",
       "saldoInicial": "Saldo inicial",
       "ingresos": "Ingresos",
@@ -921,7 +907,6 @@
     },
     "respiro": {
       "title": "Tu caja",
-      "help": "Lo que tienes hoy en caja y bancos, y para cuántos meses te alcanza si dejara de entrar dinero.",
       "cajaSource": "Saldo de tus cuentas de caja y bancos en la balanza al cierre del mes.",
       "mesesLabel": "Meses de respiro",
       "source": "Cifra calculó: tu caja ÷ {gasto} que te cuesta operar al mes (promedio de los últimos {meses} meses de tu Estado de Resultados).",
@@ -963,7 +948,6 @@
     "pendingInvoices": "Facturas pendientes de cobro",
     "outstanding": "Lo que clientes aún no te pagan",
     "averageDays": "Días promedio para cobrar",
-    "averageDaysHelp": "Cuánto tardan en pagarte, según tu balanza: saldo de clientes ÷ ventas del mes",
     "days": "{value} días",
     "over60": "Vencido a más de 60 días",
     "topClient": "Cliente que más te debe",
@@ -974,7 +958,6 @@
     "daysColumn": "Días",
     "bucket": "Rango",
     "agingSchedule": "Antigüedad de saldos",
-    "agingScheduleHelp": "Vigente y vencido según la fecha de vencimiento de cada factura, al cierre del último documento.",
     "agingTotal": "Total abierto",
     "receivable": "Por cobrar",
     "payable": "Por pagar",
@@ -1058,7 +1041,6 @@
         "alta": "Alta / Riesgo crítico"
       },
       "chartTitle": "Pareto 80/20 por cuenta",
-      "chartHelp": "Barras: monto del periodo en orden descendente. Línea: porcentaje acumulado.",
       "chartTopNote": "Top {count} cuentas por monto",
       "tablaTitle": "Matriz de riesgo por cuenta",
       "colNombre": "Razón Social",
@@ -1718,7 +1700,7 @@
     "loadError": "No se pudo completar la carga.",
     "unavailable": "Ingesta no disponible",
     "viewerHelp": "Tu perfil solo consulta los tableros de tu empresa. Pide la carga a quien opera la cuenta de tu empresa en Cifra.",
-    "invalidExcel": "{filename}: usa Excel (.xlsx). El CSV suelto no es válido.",
+    "invalidExcel": "{filename}: sube un Excel (.xlsx o .xls), CSV o TXT.",
     "filePeriodWarning": "El archivo es {period}/{year}. Se guardará en ese periodo, no en el mes de la sesión.",
     "detectError": "No se pudo detectar el archivo.",
     "uploadSuccess": "Carga lista ({period}/{year}): {summary}.",
@@ -1731,10 +1713,10 @@
     },
     "uploadFailed": "La carga falló.",
     "sessionPeriod": "Sube la balanza y los reportes del mes. Cifra toma el periodo de cada archivo.",
-    "uploadExcel": "Cargar Excel",
+    "uploadExcel": "Cargar archivos",
     "uploadHelp": "Primero Cifra revisa qué archivo es y de qué mes. Nada se guarda hasta que confirmes, y un archivo dudoso no reemplaza lo que ya cargaste.",
-    "dropFiles": "Suelta aquí uno o varios .xlsx",
-    "fileTypes": "Excel de tu contabilidad: balanza, auxiliares o flujo de efectivo",
+    "dropFiles": "Suelta aquí uno o varios archivos de Excel, .csv o .txt",
+    "fileTypes": "Reportes de tu contabilidad: balanza, auxiliares y flujo de efectivo. Las pólizas, solo en Excel",
     "detect": "Detectar",
     "validating": "Validando y cargando…",
     "useFilePeriod": "Cargar en el periodo del archivo, no en {month} {year}.",

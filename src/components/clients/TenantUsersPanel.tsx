@@ -218,7 +218,7 @@ export function TenantUsersPanel({ tenantId, companyName }: { tenantId: string; 
             <TableScroll>
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                  <tr className="border-b border-border text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
                     <th className={thClass}>{t("users.colPerson")}</th>
                     <th className={thClass}>{t("users.colRole")}</th>
                     <th className={thClass}>{t("users.colAccess")}</th>

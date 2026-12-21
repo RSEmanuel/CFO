@@ -50,7 +50,7 @@ export default function ControlCargasPage() {
 
   const header = (
     <div>
-      <p className="text-2xl font-medium tracking-tight text-clay">{t("nav.loadControl")}</p>
+      <p className="cifra-page-title">{t("nav.loadControl")}</p>
     </div>
   );
 
@@ -138,7 +138,7 @@ export default function ControlCargasPage() {
             <TableScroll>
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                  <tr className="border-b border-border text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
                     <th className={thClass}>{t("loads.colFile")}</th>
                     <th className={thClass}>{t("loads.colStatus")}</th>
                     <th className={thClass}>{t("loads.colMonth")}</th>

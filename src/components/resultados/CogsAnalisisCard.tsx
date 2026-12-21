@@ -156,7 +156,6 @@ export function CogsAnalisisCard({ periodo }: CogsAnalisisCardProps) {
             <div className="flex items-start gap-2">
               <div>
                 <h3 className="font-sans text-xl font-medium text-foreground">{t("resultados.cogs.analisisTitle")}</h3>
-                <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("resultados.cogs.analisisHelp")}</p>
               </div>
               <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.cogsAnalisis} label={t("resultados.cogs.analisisTitle")} />
             </div>
@@ -187,10 +186,10 @@ export function CogsAnalisisCard({ periodo }: CogsAnalisisCardProps) {
             <div className={cn(expanded ? "min-h-[280px]" : "h-[280px]", "w-full min-w-0")}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
-                  <XAxis dataKey="name" tick={{ fill: CHART.mute, fontSize: 11 }} axisLine={{ stroke: CHART.mute, opacity: 0.3 }} tickLine={false} />
+                  <XAxis dataKey="name" tick={{ fill: CHART.mute, fontSize: 12 }} axisLine={{ stroke: CHART.mute, opacity: 0.3 }} tickLine={false} />
                   <YAxis
                     domain={[0, 100]}
-                    tick={{ fill: CHART.mute, fontSize: 11 }}
+                    tick={{ fill: CHART.mute, fontSize: 12 }}
                     tickFormatter={(value: number) => `${value}%`}
                     axisLine={false}
                     tickLine={false}
@@ -213,7 +212,7 @@ export function CogsAnalisisCard({ periodo }: CogsAnalisisCardProps) {
                       return [`${formatPct(segment?.pct ?? null)} · ${formatMxn(segment?.monto ?? 0)}`, label];
                     }}
                   />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Legend wrapperStyle={{ fontSize: 12 }} />
                   {data.analisis.stacked.mesActual.segmentos.map((segment, index) => (
                     <Bar
                       key={segment.id}
@@ -239,7 +238,7 @@ export function CogsAnalisisCard({ periodo }: CogsAnalisisCardProps) {
             <TableScroll>
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="text-left text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                  <tr className="text-left text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                     <th className="pb-2 pr-3 font-medium">{t("resultados.cogs.concepto")}</th>
                     <th className="pb-2 pr-3 text-right font-medium">{t("resultados.cogs.acumulado")}</th>
                     <th className="pb-2 pr-3 text-right font-medium">{t("resultados.cogs.mesActual")}</th>
@@ -319,7 +318,7 @@ function AnalisisRow({
         {isHeader ? null : (
           <>
             <div>{variation.primary}</div>
-            {variation.secondary ? <div className="text-[11px] opacity-80">{variation.secondary}</div> : null}
+            {variation.secondary ? <div className="text-[13px] opacity-80">{variation.secondary}</div> : null}
           </>
         )}
       </td>
@@ -342,7 +341,7 @@ function MoneyCells({
     <>
       <td className="financial-nums py-2 pr-3 text-right text-foreground">
         {primary}
-        {secondary ? <div className="text-[11px] text-muted-foreground">{secondary}</div> : null}
+        {secondary ? <div className="text-[13px] text-muted-foreground">{secondary}</div> : null}
       </td>
     </>
   );

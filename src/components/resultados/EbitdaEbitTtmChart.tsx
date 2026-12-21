@@ -2,11 +2,10 @@
 
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
-import { InsightText } from "@/components/insight-text";
 import { RESULTADOS_FAVORITE } from "@/services/favoritesRegistry";
 import { useLocale } from "@/context/LocaleContext";
 import { monthLabelKey } from "@/i18n/format";
-import { CHART, CHART_AXIS } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
 import type { EbitdaTtmPoint } from "@/services/estadoOperativoTtm";
 import { formatCompactAxis, formatMxn } from "@/services/money";
 import {
@@ -37,13 +36,7 @@ const COLOR_EBIT = "var(--cifra-brand)";
 
 type ChartRow = EbitdaTtmPoint & { mesLabel: string };
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-  fontSize: 13,
-} as const;
+const TOOLTIP_STYLE = { ...CHART_TOOLTIP, fontSize: 13 } as const;
 
 function TtmTooltip({
   active,
@@ -83,11 +76,8 @@ function TtmTooltip({
 
 export function EbitdaEbitTtmChart({
   ttm,
-  insightText,
 }: {
   ttm: EbitdaTtmPoint[];
-  /** Qué es el EBITDA de la serie. Si se omite, usa resultados.operativo.ttm.help. */
-  insightText?: string;
 }) {
   const narrow = useNarrowScreen();
   const { t } = useLocale();
@@ -112,7 +102,6 @@ export function EbitdaEbitTtmChart({
               {toggle}
             </div>
           </div>
-          <InsightText text={insightText ?? t("resultados.operativo.ttm.help")} />
           <div className={cn("mt-4 w-full min-w-0", expanded ? "min-h-0 flex-1" : "h-[320px]")}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} barCategoryGap="22%" barGap={3} margin={{ top: 12, right: 16, left: 8, bottom: 4 }}>
@@ -121,18 +110,18 @@ export function EbitdaEbitTtmChart({
                   dataKey="mesLabel"
                   interval={narrow ? "preserveStartEnd" : 0}
                   minTickGap={narrow ? 12 : 5}
-                  tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+                  tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
                   axisLine={{ stroke: CHART_AXIS.stroke }}
                   tickLine={false}
                 />
                 <YAxis
                   width={64}
-                  tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+                  tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(value: number) => formatCompactAxis(value)}
                 />
-                <Tooltip cursor={{ fill: "rgb(196 93 62 / 0.06)" }} content={<TtmTooltip />} />
+                <Tooltip cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }} content={<TtmTooltip />} />
                 <Legend
                   formatter={(value: string) =>
                     value === "ebitda" ? t("resultados.operativo.ttm.seriesEbitda") : t("resultados.operativo.ttm.seriesEbit")

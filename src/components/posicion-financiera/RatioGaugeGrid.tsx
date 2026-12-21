@@ -70,7 +70,7 @@ function BulletTooltip({
     <div className="rounded-control border border-border bg-card px-3 py-2 text-sm shadow-[var(--shadow-card)]">
       <p className="text-muted-foreground">{label}</p>
       <p className="financial-nums mt-0.5 font-medium text-foreground">{formatted}</p>
-      <p className="mt-1 text-[11px] text-muted-foreground">{zoneLabel}</p>
+      <p className="mt-1 text-[13px] text-muted-foreground">{zoneLabel}</p>
     </div>
   );
 }
@@ -124,7 +124,7 @@ function RatioBullet({
               <XAxis
                 type="number"
                 domain={[0, scaleMax]}
-                tick={{ fill: CHART_VARS.mute, fontSize: 10 }}
+                tick={{ fill: CHART_VARS.mute, fontSize: 12 }}
                 axisLine={{ stroke: CHART_VARS.axis }}
                 tickLine={false}
                 className="financial-nums"
@@ -163,7 +163,7 @@ function RatioBullet({
           </ResponsiveContainer>
         </div>
       )}
-      <p className="mt-1 text-[11px] text-muted-foreground">
+      <p className="mt-1 text-[13px] text-muted-foreground">
         {t(`posicionFinanciera.gauges.hints.${id}`)}
         {zone ? ` · ${zoneLabel}` : ""}
       </p>
@@ -185,13 +185,12 @@ export function RatioGaugeGrid({ nodes, yearKey, loading, empty }: RatioGaugeGri
   return (
     <section className="space-y-3">
       <div>
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-clay">
+        <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-clay">
           {t("posicionFinanciera.gauges.eyebrow")}
         </p>
         <h2 className="mt-1 font-sans text-xl font-medium tracking-tight text-foreground">
           {t("posicionFinanciera.gauges.title")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("posicionFinanciera.gauges.help")}</p>
       </div>
       {loading ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

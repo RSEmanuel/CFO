@@ -37,18 +37,18 @@ export function CategoryTemporalKpiCard({
   const title = t(card.titleKey);
   return (
     <article className="relative rounded-card border border-border bg-card p-4 shadow-[var(--shadow-card)] sm:p-5">
-      <div className="flex items-start justify-between gap-2 pr-10">
-        <p className="font-sans text-base font-medium text-foreground">{title}</p>
+      <div className="flex items-start justify-between gap-2 pr-8">
+        <p className="cifra-kpi-label">{title}</p>
         <FavoriteStarButton widgetId={categoryTemporalFavoriteId(category, card.key)} label={title} />
       </div>
       <p className="mt-1 text-xs text-muted-foreground">{card.periodLabel}</p>
-      <p className="financial-nums mt-2 text-2xl font-medium tracking-tight">
+      <p className="cifra-kpi-value mt-3">
         {card.value == null ? "N/A" : KPI_FORMATTER.format(card.value)}
       </p>
       {card.deltaPct == null ? null : (
         <span
           className={cn(
-            "mt-2 inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium",
+            "mt-2 inline-flex rounded-full px-2 py-0.5 text-[13px] font-medium",
             deltaIsFavorable(category, card.deltaPct)
               ? "bg-category-margins text-favorable"
               : "bg-category-solvency text-desfavorable",
@@ -80,19 +80,19 @@ export function YearToDateKpiCard({
   const { t } = useLocale();
   return (
     <article className="relative rounded-card border border-border bg-card p-4 shadow-[var(--shadow-card)] sm:p-5">
-      <div className="flex items-start justify-between gap-2 pr-10">
-        <p className="font-sans text-base font-medium text-foreground">{t("resultados.yearToDate")}</p>
+      <div className="flex items-start justify-between gap-2 pr-8">
+        <p className="cifra-kpi-label">{t("resultados.yearToDate")}</p>
         <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.ingresoAcumulado} label={t("resultados.yearToDate")} />
       </div>
       <p className="mt-1 text-xs text-muted-foreground">{periodLabel}</p>
-      <p className="financial-nums mt-2 text-2xl font-medium tracking-tight">
+      <p className="cifra-kpi-value mt-3">
         {value == null ? "N/A" : KPI_FORMATTER.format(value)}
       </p>
       {deltaPct == null ? null : (
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           <span
             className={cn(
-              "financial-nums inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium",
+              "financial-nums inline-flex rounded-full px-2 py-0.5 text-[13px] font-medium",
               deltaIsFavorable(category, deltaPct)
                 ? "bg-category-margins text-favorable"
                 : "bg-category-solvency text-desfavorable",
@@ -100,12 +100,12 @@ export function YearToDateKpiCard({
           >
             {formatDelta(deltaPct)}
           </span>
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-[13px] text-muted-foreground">
             {t("resultados.yearToDateVsPrior", { range: priorLabel })}
           </span>
         </div>
       )}
-      {missingNote ? <p className="mt-2 text-[11px] leading-snug text-muted-foreground">{missingNote}</p> : null}
+      {missingNote ? <p className="mt-2 text-[13px] leading-snug text-muted-foreground">{missingNote}</p> : null}
     </article>
   );
 }

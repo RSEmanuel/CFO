@@ -12,13 +12,13 @@ import { useMemo } from "react";
 
 function DeltaPill({ value, suffix }: { value: number | null; suffix?: string }) {
   if (value == null) {
-    return <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">N/D</span>;
+    return <span className="rounded-full bg-muted px-2 py-0.5 text-[13px] text-muted-foreground">N/D</span>;
   }
   const sign = value > 0 ? "+" : "";
   return (
     <span
       className={cn(
-        "financial-nums rounded-full px-2 py-0.5 text-[11px] font-medium",
+        "financial-nums rounded-full px-2 py-0.5 text-[13px] font-medium",
         value > 0 && "bg-emerald-50 text-emerald-700",
         value < 0 && "bg-red-50 text-red-700",
         value === 0 && "bg-muted text-muted-foreground",
@@ -49,7 +49,7 @@ function CompareCard({
   const { t } = useLocale();
   return (
     <article className="rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]">
-      <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{title}</p>
+      <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{title}</p>
       {subtitle ? <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p> : null}
       <p className="financial-nums mt-3 text-2xl font-medium tracking-tight text-foreground">
         {sim != null ? format(sim) : "N/D"}
@@ -60,7 +60,7 @@ function CompareCard({
         </span>
         {delta}
       </div>
-      {footnote ? <p className="mt-2 text-[11px] text-muted-foreground">{footnote}</p> : null}
+      {footnote ? <p className="mt-2 text-[13px] text-muted-foreground">{footnote}</p> : null}
     </article>
   );
 }
@@ -88,15 +88,15 @@ export function SimulatorCards({
 
   const cashBadge =
     sim.deltaCaja > 0.005 ? (
-      <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700">
+      <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[13px] font-medium text-emerald-700">
         {t("simulator.cards.cashReleased")}
       </span>
     ) : sim.deltaCaja < -0.005 ? (
-      <span className="rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-medium text-red-700">
+      <span className="rounded-full bg-red-50 px-2.5 py-1 text-[13px] font-medium text-red-700">
         {t("simulator.cards.cashRequired")}
       </span>
     ) : (
-      <span className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+      <span className="rounded-full bg-muted px-2.5 py-1 text-[13px] font-medium text-muted-foreground">
         {t("simulator.cards.noImpact")}
       </span>
     );
@@ -112,7 +112,7 @@ export function SimulatorCards({
           delta={
             <>
               <DeltaPill value={pctDelta(sim.ingresos, baseline.ventas)} suffix="%" />
-              <span className="financial-nums text-[11px] text-muted-foreground">
+              <span className="financial-nums text-[13px] text-muted-foreground">
                 {`${deltaIngresos >= 0 ? "+" : ""}${formatMxn(deltaIngresos)}`}
               </span>
             </>
@@ -134,7 +134,7 @@ export function SimulatorCards({
           delta={
             <>
               <DeltaPill value={pctDelta(sim.utilidadNeta, baseline.utilidadNeta)} suffix="%" />
-              <span className="financial-nums text-[11px] text-muted-foreground">
+              <span className="financial-nums text-[13px] text-muted-foreground">
                 {`${deltaNeta >= 0 ? "+" : ""}${formatMxn(deltaNeta)}`}
               </span>
             </>
@@ -148,7 +148,7 @@ export function SimulatorCards({
 
         <article className="rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+            <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
               {t("simulator.cards.cashImpact")}
             </p>
             {cashBadge}
@@ -164,7 +164,7 @@ export function SimulatorCards({
           >
             {`${sim.deltaCaja > 0 ? "+" : ""}${formatMxn(sim.deltaCaja)}`}
           </p>
-          <p className="mt-2 text-[11px] text-muted-foreground">
+          <p className="mt-2 text-[13px] text-muted-foreground">
             {t("simulator.cards.cashBreakdown", {
               ebitda: `${sim.deltaEbitda >= 0 ? "+" : ""}${formatMxn(sim.deltaEbitda)}`,
               nwc: `${sim.deltaNwc >= 0 ? "+" : ""}${formatMxn(sim.deltaNwc)}`,

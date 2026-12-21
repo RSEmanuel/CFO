@@ -41,9 +41,8 @@ type DetectPreview = {
   }>;
 };
 
-function isExcel(name: string): boolean {
-  const lower = name.toLowerCase();
-  return lower.endsWith(".xlsx") || lower.endsWith(".xlsm");
+function isAcceptedFile(name: string): boolean {
+  return /\.(xlsx|xlsm|xls|csv|txt)$/i.test(name);
 }
 
 const SOURCE_KEYS: Record<string, string> = {
@@ -99,7 +98,7 @@ export default function IngestaPage() {
   function takeFiles(list: FileList | File[] | null) {
     if (!list) return;
     const next = Array.from(list).filter((file) => {
-      if (!isExcel(file.name)) {
+      if (!isAcceptedFile(file.name)) {
         toast.error(t("ingesta.invalidExcel", { filename: file.name }));
         return false;
       }
@@ -265,7 +264,7 @@ export default function IngestaPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <p className="text-2xl font-medium tracking-tight text-clay">{t("nav.ingest")}</p>
+        <p className="cifra-page-title">{t("nav.ingest")}</p>
         <p className="text-sm text-muted-foreground">
           {t("ingesta.sessionPeriod", { month: t(monthLabelKey(periodo - 1)), year: anio })}
         </p>
@@ -297,7 +296,7 @@ export default function IngestaPage() {
               id="file-input"
               type="file"
               multiple
-              accept=".xlsx,.xlsm"
+              accept=".xlsx,.xlsm,.xls,.csv,.txt"
               className="hidden"
               onChange={(event) => takeFiles(event.target.files)}
             />

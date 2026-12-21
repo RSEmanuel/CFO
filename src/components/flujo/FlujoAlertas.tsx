@@ -26,7 +26,6 @@ export function FlujoAlertas({ periodo }: { periodo: string; rows: FlujoMensual[
     <section className="rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
       <div className="min-w-0">
         <p className="font-sans text-lg font-medium text-foreground">{t("flujo.respiro.title")}</p>
-        <p className="text-xs text-muted-foreground">{t("flujo.respiro.help")}</p>
 
         <p className="cifra-num mt-4 text-3xl font-medium tracking-tight text-foreground">
           {sinCaja ? t("common.na") : formatMxn(respiro.caja)}

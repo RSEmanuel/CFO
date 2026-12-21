@@ -37,7 +37,7 @@ function NavItemLink({
       onClick={onNavigate}
       onMouseEnter={() => router.prefetch(item.href)}
       className={cn(
-        "flex items-center gap-2 rounded-control border-l-2 py-2 text-sm font-medium transition-colors",
+        "flex items-center gap-2.5 rounded-control border-l-2 py-2.5 text-[15px] font-medium transition-colors",
         collapsed ? "justify-center px-0" : "px-3",
         active
           ? "border-clay bg-card text-foreground"
@@ -85,7 +85,7 @@ export function Sidebar() {
     <TooltipProvider delayDuration={200}>
       <aside
         className={cn(
-          "hidden h-full min-h-0 shrink-0 flex-col overflow-hidden border-r border-beige-deep bg-chrome py-4 transition-all duration-300 lg:flex",
+          "cifra-rail hidden h-full min-h-0 shrink-0 flex-col overflow-hidden border-r border-border py-5 transition-all duration-300 lg:flex",
           collapsed ? "w-16 px-2" : "w-[240px] px-3",
         )}
       >
@@ -101,10 +101,9 @@ export function Sidebar() {
             </Tooltip>
           ) : (
             <div className="min-w-0">
+              {/* El riel siempre es tinta: lleva el lockup para modo oscuro. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/cifra-lockup.svg" alt={t("common.appName")} className="h-7 w-auto dark:hidden" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/cifra-lockup-dark.svg" alt={t("common.appName")} className="hidden h-7 w-auto dark:block" />
+              <img src="/assets/cifra-lockup-dark.svg" alt={t("common.appName")} className="h-7 w-auto" />
               <p className="mt-1 truncate text-xs text-muted-foreground">{t("common.executivePortal")}</p>
             </div>
           )}

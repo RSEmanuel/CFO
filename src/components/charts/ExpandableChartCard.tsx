@@ -1,7 +1,6 @@
 "use client";
 
 import { FavoriteStar } from "@/components/favorites/favorite-star";
-import { InsightText } from "@/components/insight-text";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocale } from "@/context/LocaleContext";
@@ -175,7 +174,6 @@ export type ExpandableChartCardProps = {
   id?: string;
   title: ReactNode;
   /** Qué mide la gráfica, en lenguaje de negocio. Bajo el título. */
-  insightText?: string;
   heightClass?: string;
   /** Acciones extra del header (descarga, info, toggles). El botón de ampliar va siempre al final. */
   actions?: ReactNode;
@@ -187,7 +185,7 @@ export type ExpandableChartCardProps = {
 };
 
 export const ExpandableChartCard = forwardRef<HTMLDivElement, ExpandableChartCardProps>(function ExpandableChartCard(
-  { id, title, insightText, heightClass = "h-80", actions, headerExtra, className, contentClassName, children },
+  { id, title, heightClass = "h-80", actions, headerExtra, className, contentClassName, children },
   ref,
 ) {
   return (
@@ -197,7 +195,6 @@ export const ExpandableChartCard = forwardRef<HTMLDivElement, ExpandableChartCar
           <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pr-10">
             <div className="min-w-0">
               <CardTitle>{title}</CardTitle>
-              <InsightText text={insightText} />
             </div>
             <div className="flex shrink-0 items-center gap-1">
               {actions}

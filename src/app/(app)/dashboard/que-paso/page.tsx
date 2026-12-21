@@ -58,7 +58,7 @@ export default function QuePasoPage() {
 
   const header = (
     <div className="space-y-1">
-      <p className="text-2xl font-medium tracking-tight text-clay">{t("activity.title")}</p>
+      <p className="cifra-page-title">{t("activity.title")}</p>
       {tenantId ? (
         <>
           <p className="text-sm text-foreground">{t("activity.subtitle", { company })}</p>

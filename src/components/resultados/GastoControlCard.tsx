@@ -121,7 +121,7 @@ export function GastoControlCard({ kind, control }: { kind: GastoControlKind; co
             </p>
             <span
               className={cn(
-                "mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium",
+                "mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-medium",
                 jawsPositive ? "bg-category-margins text-favorable" : "bg-category-solvency text-desfavorable",
               )}
             >
@@ -197,7 +197,7 @@ export function GastoControlCard({ kind, control }: { kind: GastoControlKind; co
           <span key={row.key} className="h-full" style={{ width: `${row.width}%`, backgroundColor: row.color }} />
         ))}
       </div>
-      <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+      <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
         {splitRows.map((row) => (
           <span key={row.key} className="inline-flex items-center gap-1">
             <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: row.color }} />

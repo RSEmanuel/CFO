@@ -5,7 +5,7 @@ import { ExpandableShell, useChartExpanded } from "@/components/charts/Expandabl
 import { DataEmptyState } from "@/components/data-empty-state";
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
 import { FlujoEfectivoSankey } from "@/components/flujo/FlujoEfectivoSankey";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 import { useFlujoEfectivo } from "@/hooks/use-flujo-efectivo";
@@ -159,7 +159,6 @@ export function FlujoEfectivoView({ periodo, units }: FlujoEfectivoViewProps) {
           <CardHeader className="flex flex-col items-start justify-between gap-4 space-y-0 pr-10 sm:flex-row">
             <div>
               <CardTitle>{t("flujo.efectivo.mapaTitle")}</CardTitle>
-              <CardDescription>{t("flujo.efectivo.mapaHelp")}</CardDescription>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <FavoriteStarButton widgetId="chart-sankey" label={t("flujo.efectivo.mapaTitle")} />

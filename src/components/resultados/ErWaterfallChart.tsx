@@ -48,7 +48,7 @@ function WaterfallXTick({
           textAnchor="end"
           dy={6}
           fill={CHART_VARS.mute}
-          fontSize={11}
+          fontSize={12}
           fontWeight={500}
         >
           {label}
@@ -91,7 +91,7 @@ function WaterfallTooltip({
       >
         {formatMxn(row.value)}
       </p>
-      <p className="mt-1 text-[11px] text-muted-foreground">{t("posicionFinanciera.waterfall.amount")}</p>
+      <p className="mt-1 text-[13px] text-muted-foreground">{t("posicionFinanciera.waterfall.amount")}</p>
     </div>
   );
 }
@@ -115,7 +115,7 @@ function WaterfallValueLabel({ x, y, width, index, rows }: LabelGeom & { rows: C
       y={Number(y ?? 0) - 6}
       textAnchor="middle"
       fill={waterfallFigureColor(row.value, CHART_VARS.text)}
-      fontSize={11}
+      fontSize={12}
       fontWeight={500}
       className="financial-nums"
     >
@@ -164,13 +164,12 @@ export function ErWaterfallChart({ nodes, yearKey, loading, empty }: ErWaterfall
         <>
           <div className="flex items-start justify-between gap-3 pr-10">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-clay">
+              <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-clay">
                 {t("posicionFinanciera.waterfall.eyebrow")}
               </p>
               <h2 className="mt-1 font-sans text-xl font-medium tracking-tight text-foreground">
                 {t("posicionFinanciera.waterfall.title")}
               </h2>
-              <p className="mt-1 text-sm text-muted-foreground">{t("posicionFinanciera.waterfall.help")}</p>
             </div>
             <div className="flex shrink-0 items-center gap-1">
               <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.erWaterfall} label={t("posicionFinanciera.waterfall.title")} />
