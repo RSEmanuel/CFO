@@ -267,7 +267,7 @@ export function PortadaMes({ periodo, rows, units }: { periodo: string; rows: Mo
   return (
     <div className="space-y-6">
       <section className="rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-        <h2 className="font-serif text-[2rem] font-medium leading-tight tracking-[-0.02em] text-foreground">
+        <h2 className="font-sans text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-foreground">
           {t("control.portada.titulo", { mes: nombreDelMes(periodo, locale) })}
         </h2>
         {frases.length > 0 ? (

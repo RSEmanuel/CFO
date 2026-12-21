@@ -6,6 +6,8 @@
 
 @layer base {
   :root {
+    /* Las cifras usan la misma Manrope que el texto, con dígitos tabulares (.cifra-num). */
+    --font-mono: var(--font-sans);
     /* Cifra brand tokens mapped to shadcn/ui HSL variables */
     --background: 226 65% 96%; /* --cifra-paper #F1F3FB */
     --foreground: 229 40% 10%; /* --cifra-ink #101425 */
@@ -88,7 +90,7 @@
     @apply bg-background font-sans text-foreground antialiased tracking-[-0.01em];
   }
 
-  /* Solo cargamos pesos 400 y 500: el énfasis usa 500 real, nunca negrita sintetizada. */
+  /* Manrope trae 400–700: el énfasis de texto se queda en 500 para no gritar. */
   b,
   strong,
   th {
@@ -179,13 +181,13 @@
     color-scheme: dark;
   }
 
-  /* Título de cada módulo: serif editorial de Baselayer, en tinta. */
+  /* Título de cada módulo: Manrope seminegrita, en tinta. */
   .cifra-page-title {
-    font-family: var(--cifra-font-serif);
-    font-size: 2.5rem;
-    font-weight: var(--cifra-section-heading-weight);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-family: var(--cifra-font-sans);
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
     color: var(--cifra-ink);
   }
 
@@ -301,4 +303,9 @@
   color: var(--cifra-ink-3);
   font-weight: 500;
   margin-bottom: 0.25rem;
+}
+
+/* Ejes y etiquetas de las gráficas: dígitos del mismo ancho para que las columnas se alineen. */
+.recharts-wrapper {
+  font-variant-numeric: tabular-nums;
 }
