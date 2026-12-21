@@ -16,8 +16,9 @@ Estado: **maqueta para aprobación. No está programada.**
    Verde, ámbar y rojo son solo para estado (AGENTS.md). Se conservan las etiquetas por punto: el dueño
    ya rechazó quitarlas.
 4. Encabezado de tarjeta: ícono, título en negritas, «| subtítulo» y una línea con periodo y unidades.
-5. Portal: menú lateral claro y agrupado (Tableros · Centro de datos · Administración), pestañas tipo
-   botón, KPIs con la cifra a la derecha y el cambio en una píldora.
+5. Portal: menú lateral con fondo cobalto muy claro (no oscuro), un ícono en cada opción (los mismos
+   que ya usa el portal) y la opción elegida en blanco con barra cobalto. Agrupado (Tableros · Centro de
+   datos · Administración), pestañas tipo botón, KPIs con la cifra a la derecha y el cambio en una píldora.
 6. Fuente: Monthly parece usar Titillium Web en títulos (sin confirmar). La maqueta compara Manrope
    (actual, decisión del 2026-12-21) con Titillium Web. Cambiarla exige actualizar AGENTS.md y
    CLAUDE.md.
