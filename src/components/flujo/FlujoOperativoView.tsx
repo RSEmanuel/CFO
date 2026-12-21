@@ -29,8 +29,9 @@ import {
   YAxis,
 } from "recharts";
 
-const COLOR_ENTRADAS = "var(--cifra-good)";
-const COLOR_SALIDAS = "var(--cifra-bad)";
+// Entradas y salidas son series, no estados: cobalto y grafito. El color de señal queda para el neto.
+const COLOR_ENTRADAS = "var(--cifra-brand)";
+const COLOR_SALIDAS = "var(--cifra-ink-3)";
 const COLOR_SALDO = CHART.clay;
 
 const TOOLTIP_STYLE = CHART_TOOLTIP;
@@ -55,13 +56,15 @@ function KpiCard({
   return (
     <article className="relative rounded-card border border-border bg-card p-4 shadow-[var(--shadow-card)]">
       <div className={cn("flex items-start justify-between gap-2", favoriteId && "pr-10")}>
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
+        <p className="cifra-kpi-label">{label}</p>
         {favoriteId ? <FavoriteStarButton widgetId={favoriteId} label={label} /> : null}
       </div>
+      {/* Solo el flujo neto lleva color: verde si entró más de lo que salió, rojo si no. */}
       <p
-        className={`mt-1 font-sans text-2xl font-medium ${
-          tone === "up" ? "text-category-marginsFg" : tone === "down" ? "text-category-solvencyFg" : "text-foreground"
-        }`}
+        className={cn(
+          "cifra-kpi-value mt-2",
+          tone === "up" ? "text-favorable" : tone === "down" ? "text-desfavorable" : "text-foreground",
+        )}
       >
         {value}
       </p>
@@ -324,13 +327,11 @@ export function FlujoOperativoView({ periodo, units }: { periodo: string; units:
         <KpiCard
           label={t("flujo.operativo.inflows")}
           value={formatMxn(data.totales.entradas)}
-          tone="up"
           favoriteId="kpi-flujo-entradas"
         />
         <KpiCard
           label={t("flujo.operativo.outflows")}
           value={formatMxn(data.totales.salidas)}
-          tone="down"
           favoriteId="kpi-flujo-salidas"
         />
         <KpiCard
@@ -366,8 +367,8 @@ export function FlujoOperativoKpiCard({ kpi, periodo }: { kpi: FlujoOperativoKpi
   }
 
   const props: Record<FlujoOperativoKpiKey, { label: string; value: string; tone?: "up" | "down" }> = {
-    entradas: { label: t("flujo.operativo.inflows"), value: formatMxn(data.totales.entradas), tone: "up" },
-    salidas: { label: t("flujo.operativo.outflows"), value: formatMxn(data.totales.salidas), tone: "down" },
+    entradas: { label: t("flujo.operativo.inflows"), value: formatMxn(data.totales.entradas) },
+    salidas: { label: t("flujo.operativo.outflows"), value: formatMxn(data.totales.salidas) },
     neto: {
       label: t("flujo.operativo.netFlow"),
       value: formatMxn(data.totales.neto),
@@ -409,13 +410,11 @@ export function FlujoResumenKpis({ periodo }: { periodo: string }) {
       <KpiCard
         label={t("flujo.operativo.inflows")}
         value={formatMxn(data.totales.entradas)}
-        tone="up"
         favoriteId="kpi-flujo-entradas"
       />
       <KpiCard
         label={t("flujo.operativo.outflows")}
         value={formatMxn(data.totales.salidas)}
-        tone="down"
         favoriteId="kpi-flujo-salidas"
       />
       <KpiCard

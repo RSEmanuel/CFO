@@ -35,7 +35,8 @@ type HeroLineChartProps = {
 
 const TOOLTIP_STYLE = CHART_TOOLTIP;
 
-const POINT_LABEL_FILL = "var(--cifra-bad)";
+/** Etiquetas en tinta: el rojo es solo para riesgos, no para rotular una serie. */
+const POINT_LABEL_FILL = "var(--cifra-ink)";
 
 function seriesNumbers(data: HeroLineDatum[], totalKey: string): Array<number | null> {
   return data.map((datum) => {

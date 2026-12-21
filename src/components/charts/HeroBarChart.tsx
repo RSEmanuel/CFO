@@ -97,7 +97,7 @@ export function HeroBarChart({
           tickFormatter={yTickFormatter}
         />
         <Tooltip
-          cursor={{ fill: "rgb(196 93 62 / 0.06)" }}
+          cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }}
           contentStyle={TOOLTIP_STYLE}
           labelFormatter={periodLabel}
           formatter={

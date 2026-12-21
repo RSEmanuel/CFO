@@ -38,8 +38,8 @@ export function sankeyFrame(width: number, height: number, nodeCount: number): S
   const bands = Math.max(count - 1, 1);
   const narrow = safeWidth < 1040;
   const side = narrow ? Math.round(Math.min(188, Math.max(108, safeWidth * 0.23))) : 220;
-  const fontSize = narrow ? 11 : 13;
-  const lineHeight = narrow ? 14 : 18;
+  const fontSize = narrow ? 12 : 14;
+  const lineHeight = narrow ? 16 : 20;
   const twoLineNeeded = TOP + BOTTOM + count * 6 + bands * labelBand(lineHeight, true);
   const showAmount = twoLineNeeded <= safeHeight;
   const nodeGap = labelBand(lineHeight, showAmount);

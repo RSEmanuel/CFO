@@ -3,6 +3,7 @@
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { HERO_CHART_COLORS, HeroBarChart } from "@/components/charts/HeroBarChart";
 import { HeroLineChart } from "@/components/charts/HeroLineChart";
+import { IngresoAnioAnteriorChart } from "@/components/charts/IngresoAnioAnteriorChart";
 import { IncomeBreakdownBars } from "@/components/charts/IncomeBreakdownBars";
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
 import { CategoryTemporalKpiCard, YearToDateKpiCard } from "@/components/resultados/CategoryTemporalKpiCard";
@@ -107,6 +108,8 @@ export function CategorySeriesCard({
   yearlyChartData,
   yearlySelectedLabel,
   partialYearsNote,
+  rows,
+  periodo,
 }: {
   category: "Ingreso" | "Costo";
   units: "k" | "m" | "b";
@@ -122,6 +125,9 @@ export function CategorySeriesCard({
   yearlyChartData?: Array<Record<string, string | number | null>>;
   yearlySelectedLabel?: string;
   partialYearsNote?: string | null;
+  /** Filas mensuales y periodo: con ellas el Ingreso mensual se compara contra el año pasado. */
+  rows?: MonthlyFinancials[];
+  periodo?: string;
 }) {
   const { t } = useLocale();
   const periodLabel = useEtiquetaPeriodo();
@@ -213,12 +219,16 @@ export function CategorySeriesCard({
                 "w-full min-w-0 overflow-visible",
               )}
             >
-              <IncomeTotalChart
-                data={showYearly && yearlyChartData ? yearlyChartData : chartData}
-                series={seriesKeys}
-                units={units}
-                selectedLabel={showYearly ? (yearlySelectedLabel ?? headlineLabel) : headlineLabel}
-              />
+              {!showYearly && temporalidad === "month" && rows?.length && periodo ? (
+                <IngresoAnioAnteriorChart rows={rows} periodo={periodo} units={units} />
+              ) : (
+                <IncomeTotalChart
+                  data={showYearly && yearlyChartData ? yearlyChartData : chartData}
+                  series={seriesKeys}
+                  units={units}
+                  selectedLabel={showYearly ? (yearlySelectedLabel ?? headlineLabel) : headlineLabel}
+                />
+              )}
             </div>
             {yearsNote}
           </>
@@ -454,6 +464,8 @@ export function ResultadosCategoryView({
         yearlyChartData={yearly?.chartData}
         yearlySelectedLabel={yearly?.selectedLabel}
         partialYearsNote={yearly?.partialYearsNote}
+        rows={rows}
+        periodo={periodo}
       />
 
       {category === "Ingreso" ? (

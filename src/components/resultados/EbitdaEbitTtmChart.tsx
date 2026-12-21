@@ -121,7 +121,7 @@ export function EbitdaEbitTtmChart({
                   tickLine={false}
                   tickFormatter={(value: number) => formatCompactAxis(value)}
                 />
-                <Tooltip cursor={{ fill: "rgb(196 93 62 / 0.06)" }} content={<TtmTooltip />} />
+                <Tooltip cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }} content={<TtmTooltip />} />
                 <Legend
                   formatter={(value: string) =>
                     value === "ebitda" ? t("resultados.operativo.ttm.seriesEbitda") : t("resultados.operativo.ttm.seriesEbit")

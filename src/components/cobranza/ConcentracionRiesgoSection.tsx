@@ -184,7 +184,7 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
               tickFormatter={(value: number) => `${value}%`}
             />
             <Tooltip
-              cursor={{ fill: "rgb(196 93 62 / 0.06)" }}
+              cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }}
               content={<ParetoTooltip moneda={moneda} acumuladoLabel={t("cobranza.concentracion.colPctAcum")} />}
             />
             <ReferenceLine

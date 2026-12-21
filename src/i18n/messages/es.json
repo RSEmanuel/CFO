@@ -572,7 +572,10 @@
       "priorYear": "vs año anterior",
       "priorQuarter": "vs trimestre anterior",
       "priorMonth": "vs mes anterior"
-    }
+    },
+    "thisYear": "Este año",
+    "lastYear": "Año pasado",
+    "vsLastYear": "Contra el año pasado"
   },
   "widgets": {
     "customize": "Personalizar vista",
@@ -581,7 +584,8 @@
     "tendencia": "Gráfico de tendencia (ingresos vs costos)",
     "top5": "Top 5 clientes y líneas",
     "cogs": "Desglose COGS",
-    "trendTitle": "Ingresos vs costos"
+    "trendTitle": "Ingresos vs costos",
+    "trendGap": "Ventas menos costo"
   },
   "posicionFinanciera": {
     "tabBs": "Estado de posición",

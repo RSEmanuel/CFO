@@ -91,7 +91,7 @@ function ActividadCard({ family, periodo, units }: { family: FlujoActividadFamil
                       tickFormatter={(value: number) => formatAxisTick(value, units)}
                     />
                     <Tooltip
-                      cursor={{ fill: "rgb(196 93 62 / 0.06)" }}
+                      cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }}
                       contentStyle={TOOLTIP_STYLE}
                       formatter={(value) => [formatAxisTick(Number(value), units), familyTitle]}
                     />

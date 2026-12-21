@@ -572,7 +572,10 @@
       "priorYear": "vs prior year",
       "priorQuarter": "vs prior quarter",
       "priorMonth": "vs prior month"
-    }
+    },
+    "thisYear": "This year",
+    "lastYear": "Last year",
+    "vsLastYear": "Vs. last year"
   },
   "widgets": {
     "customize": "Customize view",
@@ -581,7 +584,8 @@
     "tendencia": "Trend chart (sales vs costs)",
     "top5": "Top 5 clients and lines",
     "cogs": "COGS breakdown",
-    "trendTitle": "Sales vs costs"
+    "trendTitle": "Sales vs costs",
+    "trendGap": "Sales minus cost"
   },
   "posicionFinanciera": {
     "tabBs": "Statement of position",
