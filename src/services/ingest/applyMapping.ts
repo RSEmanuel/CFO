@@ -3,11 +3,11 @@ import { classifyCategoria, isDepreciation } from "@/services/ingest/accountClas
 import { cellText, optionalNumber, normalizeToken } from "@/services/ingest/cells";
 import { selectLeafCodes } from "@/services/ingest/leafAccounts";
 import {
+  avisoFormatoNoSoportado,
   buscarSeccion,
-  esArchivoDeTexto,
+  formatoDeArchivo,
   hojaLegible,
   leerDocumento,
-  NOTA_SOLO_EXCEL,
   type HojaLegible,
 } from "@/services/ingest/loaders";
 import { parseAuxiliarCuentasSheet } from "@/services/ingest/parseAuxiliarCuentas";
@@ -181,13 +181,16 @@ async function hojaParaMapear(input: MapInput, sheetMatch: string | null): Promi
 
 export async function mapToMasterWorkbook(input: MapInput): Promise<{ workbook: MasterWorkbook; warnings: QualityIssue[] }> {
   const warnings: QualityIssue[] = [];
-  const formato = input.documento?.formato ?? (esArchivoDeTexto(input.filename) ? "csv" : "xlsx");
-  if (formato !== "xlsx" && (input.documentType === "diarios_polizas" || input.documentType === "master_workbook")) {
-    // El parser de pólizas y el de la plantilla leen el buffer como Excel.
+  const avisoFormato = avisoFormatoNoSoportado(
+    input.documento?.formato ?? formatoDeArchivo(input.buffer, input.filename),
+    input.documentType,
+  );
+  if (avisoFormato) {
+    // El parser de pólizas y el de la plantilla leen el archivo crudo.
     warnings.push({
       rule: "PARSEO",
       severity: "WARNING",
-      message: `${input.filename}: ${NOTA_SOLO_EXCEL}. No se guardó.`,
+      message: `${input.filename}: ${avisoFormato}. No se guardó.`,
     });
     return { workbook: emptyWorkbook(), warnings };
   }

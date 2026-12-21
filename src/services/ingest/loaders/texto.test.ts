@@ -112,7 +112,7 @@ test("texto: límites de filas y columnas, y archivos que no son texto", async (
 test("validación: extensiones, archivo vacío y Excel disfrazado de CSV", async () => {
   assert.doesNotThrow(() => validateIngestFile(Buffer.from("a,b\n"), "demo.csv"));
   assert.doesNotThrow(() => validateIngestFile(Buffer.from("a\tb\n"), "demo.txt"));
-  assert.throws(() => validateIngestFile(Buffer.from("a,b\n"), "demo.pdf"), /\.xlsx, \.xlsm, \.csv o \.txt/);
+  assert.throws(() => validateIngestFile(Buffer.from("a,b\n"), "demo.pdf"), /\.xlsx, \.xls, \.csv o \.txt/);
   assert.throws(() => validateIngestFile(Buffer.alloc(0), "demo.csv"), /vacío/);
   const excel = await FIXTURES_SINTETICOS[1]!.build();
   assert.throws(() => validateIngestFile(excel, "demo.csv"), /extensión de texto/);
@@ -244,7 +244,10 @@ test("pólizas en CSV: se reconocen, no se guardan y Cifra dice qué hacer", asy
   const detect = await detectDocument(buffer, "Diarios y Pólizas jul 2026.csv", BUILTIN_PROFILES);
   assert.equal(detect.documentType, "diarios_polizas");
   assert.equal(detect.persistable, false);
-  assert.match(detect.notes[0] ?? "", /^Por ahora Cifra lee pólizas .* solo desde Excel\. Expórtalo a \.xlsx y súbelo de nuevo\.$/);
+  assert.equal(
+    detect.notes[0],
+    "Por ahora Cifra lee pólizas solo desde Excel. Exporta el impreso de pólizas a Excel y súbelo de nuevo.",
+  );
   // Aunque alguien fuerce el perfil al confirmar, el mapeo no lee pólizas de texto.
   const mapeo = await mapToMasterWorkbook({
     buffer,
