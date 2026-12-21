@@ -2,7 +2,14 @@ import type { CategoriaMaestra } from "@/generated/prisma/enums";
 import { classifyCategoria, isDepreciation } from "@/services/ingest/accountClassify";
 import { cellText, optionalNumber, normalizeToken } from "@/services/ingest/cells";
 import { selectLeafCodes } from "@/services/ingest/leafAccounts";
-import { buscarSeccion, hojaLegible, leerDocumento, type HojaLegible } from "@/services/ingest/loaders";
+import {
+  buscarSeccion,
+  esArchivoDeTexto,
+  hojaLegible,
+  leerDocumento,
+  NOTA_SOLO_EXCEL,
+  type HojaLegible,
+} from "@/services/ingest/loaders";
 import { parseAuxiliarCuentasSheet } from "@/services/ingest/parseAuxiliarCuentas";
 import { parseFlujoEfectivoSheet } from "@/services/ingest/parseFlujoEfectivo";
 import { parseContpaqPolizas } from "@/lib/parsers/contpaq-polizas-parser";
@@ -174,6 +181,17 @@ async function hojaParaMapear(input: MapInput, sheetMatch: string | null): Promi
 
 export async function mapToMasterWorkbook(input: MapInput): Promise<{ workbook: MasterWorkbook; warnings: QualityIssue[] }> {
   const warnings: QualityIssue[] = [];
+  const formato = input.documento?.formato ?? (esArchivoDeTexto(input.filename) ? "csv" : "xlsx");
+  if (formato !== "xlsx" && (input.documentType === "diarios_polizas" || input.documentType === "master_workbook")) {
+    // El parser de pólizas y el de la plantilla leen el buffer como Excel.
+    warnings.push({
+      rule: "PARSEO",
+      severity: "WARNING",
+      message: `${input.filename}: ${NOTA_SOLO_EXCEL}. No se guardó.`,
+    });
+    return { workbook: emptyWorkbook(), warnings };
+  }
+
   if (input.documentType === "master_workbook") {
     return { workbook: await parseMasterWorkbook(input.buffer, input.filename), warnings };
   }

@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import { cellText, inferPeriodFromText, normalizeToken } from "@/services/ingest/cells";
 import { COMPAC_AUXILIAR_PROFILE, COMPAC_BALANZA_PROFILE, COMPAC_FLUJO_EFECTIVO_PROFILE, COMPAC_POLIZAS_PROFILE, MASTER_BALANZA_PROFILE } from "@/services/ingest/builtinProfiles";
-import { getIngestLimits, validateWorkbookContainer } from "@/services/ingest/limits";
-import { hojaLegible, leerDocumento, type HojaLegible } from "@/services/ingest/loaders";
+import { getIngestLimits, validateIngestFile } from "@/services/ingest/limits";
+import { hojaLegible, leerDocumento, NOTA_SOLO_EXCEL, type HojaLegible } from "@/services/ingest/loaders";
 import type {
   DetectResult,
   DocumentoLeido,
@@ -200,7 +200,7 @@ export async function detectDocument(
   documento?: DocumentoLeido,
 ): Promise<DetectResult> {
   const limits = getIngestLimits();
-  validateWorkbookContainer(buffer, filename, limits);
+  validateIngestFile(buffer, filename, limits);
   const sha256 = createHash("sha256").update(buffer).digest("hex");
   // Quien ya leyó el archivo (la ingesta) lo pasa para no leerlo dos veces.
   const doc = documento ?? (await leerDocumento(buffer, filename, limits));
@@ -253,6 +253,10 @@ export async function detectDocument(
             : masterStructure
               ? "Plantilla de Cifra: Cifra guardará cada hoja que traiga datos."
               : general.note;
+  // Las pólizas y la plantilla de Cifra solo se leen desde Excel por ahora.
+  const soloExcel =
+    doc.formato !== "xlsx" && (documentType === "diarios_polizas" || documentType === "master_workbook");
+  const nota = soloExcel ? `${NOTA_SOLO_EXCEL.charAt(0).toUpperCase()}${NOTA_SOLO_EXCEL.slice(1)}.` : flujoNote;
   return {
     detectionId: randomUUID(),
     sha256,
@@ -265,7 +269,8 @@ export async function detectDocument(
     headers: selectedSheet?.headers ?? [],
     confidence: selected?.score ?? general.confidence,
     persistable: Boolean(
-      selected &&
+      !soloExcel &&
+        selected &&
         flujoProfileReady &&
         (documentType === "balanza" ||
           documentType === "flujo_efectivo" ||
@@ -280,7 +285,7 @@ export async function detectDocument(
       (selectedSheet?.physicalRows ?? 0) - (selectedSheet?.headerRow ?? 0),
     ),
     missingCanonical: best?.missing.filter((item) => item.startsWith("header:")).map((item) => item.slice(7)) ?? [],
-    notes: [ambiguous ? "Elige el formato del archivo antes de confirmar." : flujoNote],
+    notes: [ambiguous ? "Elige el formato del archivo antes de confirmar." : nota],
     errorCode: ambiguous ? "AMBIGUOUS_MAPPING" : undefined,
     selectedProfileId: selected?.profileId ?? null,
     profileCandidates: candidates,
