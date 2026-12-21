@@ -2,13 +2,12 @@
 
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
-import { InsightText } from "@/components/insight-text";
 import { useLocale } from "@/context/LocaleContext";
 import { presentarNombre } from "@/services/textoPresentable";
 import { useResultadosTop5 } from "@/hooks/use-resultados-top5";
 import { useNombreCuenta } from "@/hooks/use-nombre-cuenta";
 import { useEtiquetaPeriodo } from "@/hooks/use-etiqueta-periodo";
-import { CHART, CHART_AXIS, TOP5_RESTO, TOP5_SERIES } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, TOP5_RESTO, TOP5_SERIES, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import { formatAxisTick, formatCompactAxis, formatMxn, type DisplayUnits } from "@/services/money";
 import {
@@ -31,8 +30,6 @@ import {
   CartesianGrid,
   Cell,
   LabelList,
-  Pie,
-  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -49,12 +46,7 @@ function seriesColor(index: number, key: string): string {
   return key === OTROS_KEY ? TOP5_RESTO : TOP5_SERIES[index % TOP5_SERIES.length];
 }
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 function Top5Tooltip({
   active,
@@ -153,70 +145,54 @@ function TotalStackLabel(props: LabelGeom) {
   );
 }
 
-type PieLabelGeom = {
-  cx?: number;
-  cy?: number;
-  midAngle?: number;
-  outerRadius?: number | string;
-  payload?: Top5LegendRow;
-};
-
-const RADIAN = Math.PI / 180;
-
-/** % del mes junto a cada rebanada; el nombre y el monto viven en la lista de abajo. */
-function SlicePctLabel({ cx, cy, midAngle, outerRadius, payload }: PieLabelGeom) {
-  if (cx == null || cy == null || midAngle == null || outerRadius == null || !payload || payload.pct < 3) {
-    return null;
-  }
-  const radius = Number(outerRadius) + 26;
-  const x = cx + radius * Math.cos(-midAngle * RADIAN);
-  const y = cy + radius * Math.sin(-midAngle * RADIAN);
+/**
+ * Ranking del mes: nombre, barra, monto y % en el mismo renglón (antes era una dona con la
+ * lista aparte). La barra se mide contra el mayor monto para que el primero llene la pista.
+ */
+function Top5Ranking({ rows }: { rows: Top5LegendRow[] }) {
+  const max = Math.max(0, ...rows.map((row) => row.monto));
   return (
-    <text
-      x={x}
-      y={y}
-      fill="var(--cifra-ink)"
-      textAnchor={x > cx ? "start" : "end"}
-      dominantBaseline="central"
-      fontSize={18}
-      fontWeight={500}
-      className="financial-nums"
-    >
-      {`${payload.pct.toFixed(1)}%`}
-    </text>
-  );
-}
-
-function Top5PieTooltip({ active, payload }: { active?: boolean; payload?: Array<{ payload: Top5LegendRow }> }) {
-  const row = active ? payload?.[0]?.payload : undefined;
-  if (!row) {
-    return null;
-  }
-  return (
-    <div className="min-w-[180px] px-3 py-2 text-xs" style={TOOLTIP_STYLE}>
-      <p className="mb-1 font-medium text-foreground">{row.label}</p>
-      <p className="financial-nums text-sm font-medium text-foreground">
-        {formatMxn(row.monto)} · {row.pct.toFixed(1)}%
-      </p>
-    </div>
+    <ol className="mt-2 divide-y divide-border/70">
+      {rows.map((row) => {
+        const negative = row.monto < -0.005;
+        const width = max > 0 && row.monto > 0 ? Math.max(2, (row.monto / max) * 100) : 0;
+        return (
+          <li
+            key={row.key}
+            className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,2fr)_auto_3.5rem] items-center gap-3 py-2.5 text-[15px] max-sm:grid-cols-[minmax(0,1fr)_auto_3.5rem]"
+          >
+            <span className={cn("min-w-0 truncate", row.isResto && "text-muted-foreground")} title={row.label}>
+              {row.label}
+            </span>
+            <span className="h-3 overflow-hidden rounded-full bg-secondary max-sm:hidden" aria-hidden>
+              <span
+                className="block h-full rounded-full"
+                style={{ width: `${width}%`, background: row.isResto ? TOP5_RESTO : "var(--cifra-brand)" }}
+              />
+            </span>
+            <span className={cn("financial-nums text-right", negative ? "text-muted-foreground" : "text-foreground")}>
+              {formatMxn(row.monto)}
+            </span>
+            <span className="financial-nums text-right font-medium">{row.pct.toFixed(1)}%</span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
 function Top5Card({
   title,
-  insightText,
   series: rawSeries,
   accountLabels = false,
   rankingTotal,
   units,
   restLabel,
   emptyMessage,
-  methodNote,
   favoriteId,
   variant = "bars",
 }: {
   title: string;
-  insightText?: string;
   series: Top5ChartSeries;
   /** Las entidades son cuentas contables (líneas de negocio): se traducen. Si no, nombres propios. */
   accountLabels?: boolean;
@@ -224,10 +200,9 @@ function Top5Card({
   units: DisplayUnits;
   restLabel: string;
   emptyMessage: string;
-  methodNote: string;
   favoriteId?: string;
-  /** "pie": el mes seleccionado como pastel (top 5 + resto). "bars": 12 meses apilados. */
-  variant?: "bars" | "pie";
+  /** "ranking": el mes seleccionado como ranking en barras (top 5 + resto). "bars": 12 meses apilados. */
+  variant?: "bars" | "ranking";
 }) {
   const { t, dato } = useLocale();
   const nombreCuenta = useNombreCuenta();
@@ -271,7 +246,6 @@ function Top5Card({
     return (
       <section className="w-full overflow-x-hidden rounded-card border border-dashed border-border bg-card/60 p-6">
         <h3 className="font-sans text-lg font-medium text-foreground">{title}</h3>
-        <InsightText text={insightText} />
         <p className="mt-2 text-sm text-muted-foreground">{emptyMessage}</p>
       </section>
     );
@@ -289,7 +263,6 @@ function Top5Card({
           <div className="mb-1 flex items-start justify-between gap-3 pr-10">
             <div className="min-w-0">
               <h3 className="font-sans text-lg font-medium text-foreground">{title}</h3>
-              <InsightText text={insightText} />
             </div>
             <div className="flex items-center gap-1">
               {favoriteId ? <FavoriteStarButton widgetId={favoriteId} label={title} /> : null}
@@ -299,39 +272,13 @@ function Top5Card({
               {toggle}
             </div>
           </div>
-          <p className="mb-4 text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-            {t(variant === "pie" ? "resultados.top5.pieWindow" : "resultados.top5.seriesWindow")} · {lastLabel} ·{" "}
+          <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+            {t(variant === "ranking" ? "resultados.top5.pieWindow" : "resultados.top5.seriesWindow")} · {lastLabel} ·{" "}
             {formatMxn(periodTotal)}
           </p>
 
-          {variant === "pie" ? (
-            <div className={cn("w-full min-w-0", expanded ? "min-h-[300px] flex-1" : "h-[300px]")}>
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart margin={{ top: 28, right: 88, bottom: 28, left: 88 }}>
-                  <Tooltip content={<Top5PieTooltip />} />
-                  <Pie
-                    data={pieRows}
-                    dataKey="monto"
-                    nameKey="label"
-                    cx="50%"
-                    cy="50%"
-                    innerRadius="48%"
-                    outerRadius="78%"
-                    paddingAngle={2}
-                    minAngle={3}
-                    stroke={CHART.card}
-                    strokeWidth={2}
-                    label={narrow ? false : (props: PieLabelGeom) => <SlicePctLabel {...props} />}
-                    labelLine={false}
-                    isAnimationActive={false}
-                  >
-                    {pieRows.map((row, index) => (
-                      <Cell key={row.key} fill={colors.get(row.key) ?? seriesColor(index, row.key)} />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
+          {variant === "ranking" ? (
+            <Top5Ranking rows={rows} />
           ) : (
             <div className={cn("w-full min-w-0", expanded ? "min-h-[360px] flex-1" : "h-[360px]")}>
               <ResponsiveContainer width="100%" height="100%">
@@ -341,20 +288,20 @@ function Top5Card({
                     dataKey="mes"
                     interval={narrow ? "preserveStartEnd" : 0}
                     minTickGap={narrow ? 12 : 5}
-                    tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+                    tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
                     axisLine={{ stroke: CHART_AXIS.stroke }}
                     tickLine={false}
                   />
                   <YAxis
                     width={64}
                     domain={[0, yMax > 0 ? yMax * 1.3 : 1]}
-                    tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+                    tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
                     axisLine={false}
                     tickLine={false}
                     tickFormatter={(value: number) => formatAxisTick(value, units)}
                   />
                   <Tooltip
-                    cursor={{ fill: "rgb(196 93 62 / 0.06)" }}
+                    cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }}
                     content={
                       <Top5Tooltip
                         restLabel={restLabel}
@@ -398,12 +345,11 @@ function Top5Card({
               </ResponsiveContainer>
             </div>
           )}
-
-          <p className="mt-2 text-[11px] leading-snug text-muted-foreground">{methodNote}</p>
           {showRestoNote ? (
-            <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{t("resultados.top5.restoClampedNote")}</p>
+            <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{t("resultados.top5.restoClampedNote")}</p>
           ) : null}
 
+          {variant === "ranking" ? null : (
           <ul className="mt-4 space-y-2">
             {rows.map((row, index) => {
               const color = colors.get(row.key) ?? seriesColor(index, row.key);
@@ -438,6 +384,7 @@ function Top5Card({
               );
             })}
           </ul>
+          )}
         </>
       )}
     </ExpandableShell>
@@ -468,7 +415,6 @@ export function ResultadosTop5Charts({ periodo, units }: ResultadosTop5ChartsPro
     <div className="flex w-full flex-col gap-8 overflow-x-hidden">
       <Top5Card
         title={t("resultados.top5.clientsTitle")}
-        insightText={t("resultados.top5.clientsInsight")}
         series={data.clientesSeries}
         rankingTotal={data.clientes.total}
         units={units}
@@ -476,20 +422,17 @@ export function ResultadosTop5Charts({ periodo, units }: ResultadosTop5ChartsPro
         emptyMessage={
           data.fuenteClientes ? t("resultados.top5.emptyClients") : t("resultados.top5.emptyClientsNoAuxiliar")
         }
-        methodNote={t("resultados.top5.shareNoteClients")}
         favoriteId="chart-top5-clientes"
-        variant="pie"
+        variant="ranking"
       />
       <Top5Card
         title={t("resultados.top5.linesTitle")}
-        insightText={t("resultados.top5.linesInsight")}
         series={data.lineasSeries}
         accountLabels
         rankingTotal={data.lineas.total}
         units={units}
         restLabel={t("resultados.top5.otherLines")}
         emptyMessage={data.hasBalanza ? t("resultados.top5.emptyLines") : t("resultados.incomeMixEmpty")}
-        methodNote={t("resultados.top5.shareNoteLines")}
         favoriteId="chart-top5-lineas"
       />
     </div>
@@ -531,7 +474,6 @@ export function ResultadosTop5Card({
   return kind === "clientes" ? (
     <Top5Card
       title={t("resultados.top5.clientsTitle")}
-      insightText={t("resultados.top5.clientsInsight")}
       series={data.clientesSeries}
       rankingTotal={data.clientes.total}
       units={units}
@@ -539,21 +481,18 @@ export function ResultadosTop5Card({
       emptyMessage={
         data.fuenteClientes ? t("resultados.top5.emptyClients") : t("resultados.top5.emptyClientsNoAuxiliar")
       }
-      methodNote={t("resultados.top5.shareNoteClients")}
       favoriteId="chart-top5-clientes"
-      variant="pie"
+      variant="ranking"
     />
   ) : (
     <Top5Card
       title={t("resultados.top5.linesTitle")}
-      insightText={t("resultados.top5.linesInsight")}
       series={data.lineasSeries}
       accountLabels
       rankingTotal={data.lineas.total}
       units={units}
       restLabel={t("resultados.top5.otherLines")}
       emptyMessage={data.hasBalanza ? t("resultados.top5.emptyLines") : t("resultados.incomeMixEmpty")}
-      methodNote={t("resultados.top5.shareNoteLines")}
       favoriteId="chart-top5-lineas"
     />
   );

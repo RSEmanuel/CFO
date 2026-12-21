@@ -230,7 +230,7 @@ export function StatementTreeTable({
             {subtitle ? <p className="mt-1 max-w-2xl font-sans text-sm text-muted-foreground">{subtitle}</p> : null}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-border bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+            <span className="rounded-full border border-border bg-secondary px-2.5 py-1 text-[13px] font-medium text-muted-foreground">
               {t("posicionFinanciera.source")}
             </span>
             <DropdownMenu>
@@ -294,16 +294,16 @@ export function StatementTreeTable({
               <thead>
                 <tr className="border-b border-beige-deep">
                   {showCode ? (
-                    <th className="px-2 py-2 text-left text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">{t("posicionFinanciera.account")}</th>
+                    <th className="px-2 py-2 text-left text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">{t("posicionFinanciera.account")}</th>
                   ) : null}
-                  <th className="px-2 py-2 text-left text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">{t("posicionFinanciera.name")}</th>
+                  <th className="px-2 py-2 text-left text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">{t("posicionFinanciera.name")}</th>
                   {columns.map((column) => (
                     <Fragment key={column.key}>
-                      <th className="px-2 py-2 text-right text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                      <th className="px-2 py-2 text-right text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                         {column.labelKey ? t(column.labelKey) : column.label}
                       </th>
                       {verticalActive ? (
-                        <th className="px-2 py-2 text-right text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                        <th className="px-2 py-2 text-right text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                           %
                         </th>
                       ) : null}
@@ -333,7 +333,7 @@ export function StatementTreeTable({
                               type="button"
                               aria-label={isOpen ? t("posicionFinanciera.collapse") : t("posicionFinanciera.expand")}
                               onClick={() => toggleExpand(row.node.id)}
-                              className="touch-hit inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] border border-beige-deep text-[11px] leading-none text-muted-foreground"
+                              className="touch-hit inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] border border-beige-deep text-[13px] leading-none text-muted-foreground"
                             >
                               {isOpen ? "−" : "+"}
                             </button>
@@ -400,12 +400,12 @@ export function StatementTreeTable({
                                 {formatCell(row.node, column.key, numberMode, t("common.na"))}
                               </span>
                               {delta != null ? (
-                                <span className={cn("ml-2 text-[11px]", deltaClass(row.node.polarity, delta))}>
+                                <span className={cn("ml-2 text-[13px]", deltaClass(row.node.polarity, delta))}>
                                   {formatDelta(delta)}
                                 </span>
                               ) : null}
                               {numberMode === "ratio" && ratioDelta != null && Math.abs(ratioDelta) >= 0.0001 ? (
-                                <span className="ml-2 text-[11px] text-muted-foreground">
+                                <span className="ml-2 text-[13px] text-muted-foreground">
                                   {ratioDelta > 0 ? "▲" : "▼"} {Math.abs(ratioDelta).toFixed(2)}
                                 </span>
                               ) : null}

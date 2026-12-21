@@ -1,7 +1,7 @@
 "use client";
 
 import { useEtiquetaPeriodo } from "@/hooks/use-etiqueta-periodo";
-import { CHART, CHART_AXIS, CHART_SERIES } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_SERIES, CHART_TOOLTIP } from "@/lib/chart-theme";
 import {
   Bar,
   BarChart,
@@ -33,12 +33,7 @@ export type HeroBarSeries = {
   stackId?: string;
 };
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 const LEGEND_STYLE = {
   width: "100%",
@@ -90,7 +85,7 @@ export function HeroBarChart({
         <XAxis
           dataKey={xKey}
           tickFormatter={periodLabel}
-          tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+          tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
           axisLine={{ stroke: CHART_AXIS.stroke }}
           tickLine={false}
         />
@@ -102,7 +97,7 @@ export function HeroBarChart({
           tickFormatter={yTickFormatter}
         />
         <Tooltip
-          cursor={{ fill: "rgb(196 93 62 / 0.06)" }}
+          cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }}
           contentStyle={TOOLTIP_STYLE}
           labelFormatter={periodLabel}
           formatter={
@@ -135,7 +130,7 @@ export function HeroBarChart({
                 <LabelList
                   position="top"
                   fill={CHART_AXIS.tick}
-                  fontSize={11}
+                  fontSize={12}
                   valueAccessor={(entry) => {
                     const payload = (entry.payload ?? {}) as HeroBarDatum;
                     const raw = payload[item.dataKey];

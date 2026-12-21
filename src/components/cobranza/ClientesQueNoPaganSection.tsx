@@ -78,7 +78,7 @@ export function ClientesQueNoPaganSection({ variant, total, rows, topCount, topP
         <TableScroll className="mt-4">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-beige-deep text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+              <tr className="border-b border-beige-deep text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
                 <th className="pb-2 font-medium">{t("cobranza.client")}</th>
                 <th className="pb-2 text-right font-medium">{t(`${prefix}.monto`)}</th>
                 <th className="pb-2 text-right font-medium">{t(`${prefix}.dias`)}</th>

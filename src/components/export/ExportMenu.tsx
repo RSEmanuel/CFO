@@ -82,7 +82,7 @@ export function ExportMenu({ disabled = false, onDownload }: ExportMenuProps) {
           onPointerDown={(event) => event.stopPropagation()}
         >
           <fieldset className="space-y-1 border-0 p-0">
-            <legend className="mb-1 text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+            <legend className="mb-1 text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
               {t("export.type")}
             </legend>
             <RadioRow name="fileKind" value="xlsx" checked={fileKind === "xlsx"} label={t("export.excel")} onChange={() => setFileKind("xlsx")} />
@@ -90,7 +90,7 @@ export function ExportMenu({ disabled = false, onDownload }: ExportMenuProps) {
           </fieldset>
 
           <fieldset className="mt-3 space-y-1 border-0 p-0">
-            <legend className="mb-1 text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+            <legend className="mb-1 text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
               {t("export.columns")}
             </legend>
             <RadioRow

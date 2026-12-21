@@ -2,7 +2,7 @@
 
 import { sankeyFrame } from "@/components/flujo/sankeyLayout";
 import { useLocale } from "@/context/LocaleContext";
-import { canvasColor, CHART } from "@/lib/chart-theme";
+import { canvasColor } from "@/lib/chart-theme";
 import type { FlujoLinea } from "@/services/flujoEfectivo";
 import { buildFlujoSankey, FLUJO_SANKEY_TOTAL_INGRESOS, type FlujoSankeyNode } from "@/services/flujoSankey";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
@@ -19,12 +19,19 @@ type SankeyOption = echarts.ComposeOption<SankeySeriesOption | TooltipComponentO
 
 const LABEL_COLOR = "var(--cifra-ink)";
 
-// Entradas en verde y salidas en rojo.
+// Entradas en cobalto y salidas en grafito: son lados del flujo, no estados buenos o malos.
+const INFLOW = "var(--cifra-brand)";
+const OUTFLOW = "var(--cifra-ink-3)";
 const NODE_COLOR: Record<FlujoSankeyNode["side"], string> = {
-  in: CHART.olive,
-  totalIn: CHART.olive,
-  out: CHART.coral,
+  in: INFLOW,
+  totalIn: INFLOW,
+  out: OUTFLOW,
 };
+
+/** El canvas no lee variables CSS: usa la familia tipográfica que ya tiene la página. */
+function pageFontFamily(): string | undefined {
+  return typeof document === "undefined" ? undefined : getComputedStyle(document.body).fontFamily || undefined;
+}
 
 // Ancho de la etiqueta del total: cabe "Total de ingresos" a 18 px en un renglón y el monto debajo.
 const TOTAL_LABEL_WIDTH = 220;
@@ -71,8 +78,9 @@ export function FlujoEfectivoSankey({
       totalIngresos: t("flujo.efectivo.totalIngresos"),
     });
     const displayByName = new Map(graph.nodes.map((node) => [node.name, node.display]));
-    const inflow = canvasColor(CHART.olive);
-    const outflow = canvasColor(CHART.coral);
+    const inflow = canvasColor(INFLOW);
+    const outflow = canvasColor(OUTFLOW);
+    const fontFamily = pageFontFamily();
 
     return {
       tooltip: {
@@ -141,6 +149,7 @@ export function FlujoEfectivoSankey({
           })),
           label: {
             distance: 12,
+            fontFamily,
             fontSize: frame.fontSize,
             fontWeight: 500,
             color: canvasColor(LABEL_COLOR),
@@ -149,8 +158,12 @@ export function FlujoEfectivoSankey({
             formatter: (params) => {
               const name = displayByName.get(String(params.name)) ?? String(params.name);
               const amount = formatAxisTick(Number(params.value) || 0, units);
-              if (params.name === FLUJO_SANKEY_TOTAL_INGRESOS || frame.showAmount) {
+              if (params.name === FLUJO_SANKEY_TOTAL_INGRESOS) {
                 return `${name}\n${amount}`;
+              }
+              if (frame.showAmount) {
+                // Monto primero: es lo que se busca al leer el diagrama.
+                return `${amount}\n${name}`;
               }
               return name;
             },

@@ -32,7 +32,7 @@ export function CatalogMetricCard({ metric, comparable }: CatalogMetricCardProps
     >
       <div className="flex items-center justify-end gap-3 pr-10">
         <div className="flex items-center gap-1">
-          <span className={cn("rounded-full px-2.5 py-1 text-[11px] font-medium", category.badgeClass)}>
+          <span className={cn("rounded-full px-2.5 py-1 text-[13px] font-medium", category.badgeClass)}>
             {t(`metrics.categories.${metric.category}`)}
           </span>
           <FavoriteStar kind="metric" id={metric.key} label={t(`metrics.${metric.key}.name`)} />

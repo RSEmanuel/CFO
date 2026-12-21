@@ -76,7 +76,6 @@ export function CogsDesgloseCard({ periodo, units }: CogsDesgloseCardProps) {
           <div className="mb-1 flex flex-wrap items-start justify-between gap-3 pr-10">
             <div>
               <h3 className="font-sans text-lg font-medium text-foreground">{t("resultados.cogs.title")}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{t("resultados.cogs.help")}</p>
             </div>
             <div className="flex items-center gap-1">
               <FavoriteStarButton widgetId="chart-cogs-desglose" label={t("resultados.cogs.title")} />
@@ -92,7 +91,7 @@ export function CogsDesgloseCard({ periodo, units }: CogsDesgloseCardProps) {
               <BarChart data={items} layout="vertical" margin={{ top: 4, right: 12, bottom: 4, left: 4 }}>
                 <XAxis
                   type="number"
-                  tick={{ fill: CHART.mute, fontSize: 11 }}
+                  tick={{ fill: CHART.mute, fontSize: 12 }}
                   tickFormatter={(value: number) => formatAxisTick(Number(value), units)}
                   axisLine={{ stroke: CHART.mute, opacity: 0.3 }}
                   tickLine={false}
@@ -124,7 +123,7 @@ export function CogsDesgloseCard({ periodo, units }: CogsDesgloseCardProps) {
           <TableScroll className="mt-4 border-t border-border/60 pt-3">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                <tr className="text-left text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                   <th className="pb-2 pr-3 font-medium">{t("resultados.cogs.rubro")}</th>
                   <th className="pb-2 pr-3 text-right font-medium">{t("resultados.cogs.amount")}</th>
                   <th className="pb-2 pr-3 text-right font-medium">{t("resultados.cogs.pctOfCost")}</th>

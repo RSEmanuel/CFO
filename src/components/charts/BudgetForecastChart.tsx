@@ -1,6 +1,6 @@
 "use client";
 
-import { CHART, CHART_AXIS } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { useLocale } from "@/context/LocaleContext";
 import { useEtiquetaPeriodo } from "@/hooks/use-etiqueta-periodo";
 import type { PresupuestoChartPoint } from "@/services/resultadosPresupuesto";
@@ -23,12 +23,7 @@ type BudgetForecastChartProps = {
   valueFormatter: (value: number) => string;
 };
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 export function BudgetForecastChart({
   data,
@@ -53,14 +48,14 @@ export function BudgetForecastChart({
         <XAxis
           dataKey="label"
           tickFormatter={periodLabel}
-          tick={{ fill: CHART_AXIS.tick, fontSize: 10 }}
+          tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
           axisLine={{ stroke: CHART_AXIS.stroke }}
           tickLine={false}
           interval="preserveStartEnd"
         />
         <YAxis
           width={64}
-          tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+          tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
           axisLine={false}
           tickLine={false}
           tickFormatter={yTickFormatter}
@@ -132,7 +127,7 @@ export function BudgetForecastChart({
             label={{
               value: t("resultados.projection"),
               fill: CHART.mute,
-              fontSize: 10,
+              fontSize: 12,
               position: "insideTopRight",
             }}
           />

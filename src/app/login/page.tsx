@@ -79,7 +79,7 @@ export default function LoginPage() {
                 <p className="financial-nums text-[34px] font-medium leading-none tracking-[-0.015em] text-clay">
                   {value}
                 </p>
-                <p className="text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                   {label}
                 </p>
               </div>
@@ -89,7 +89,7 @@ export default function LoginPage() {
 
         <div className="hidden flex-col gap-[30px] lg:flex">
           <div>
-            <div className="flex items-baseline justify-between pb-3.5 text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+            <div className="flex items-baseline justify-between pb-3.5 text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
               <span>{t("auth.previewTitle")}</span>
               <span>{t("auth.previewFigures")}</span>
             </div>

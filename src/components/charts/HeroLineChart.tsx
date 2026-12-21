@@ -1,6 +1,6 @@
 "use client";
 
-import { CHART, CHART_AXIS } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
 import {
   CartesianGrid,
   LabelList,
@@ -33,14 +33,10 @@ type HeroLineChartProps = {
   chartKey?: string;
 };
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
-const POINT_LABEL_FILL = "var(--cifra-bad)";
+/** Etiquetas en tinta: el rojo es solo para riesgos, no para rotular una serie. */
+const POINT_LABEL_FILL = "var(--cifra-ink)";
 
 function seriesNumbers(data: HeroLineDatum[], totalKey: string): Array<number | null> {
   return data.map((datum) => {
@@ -253,7 +249,7 @@ function IncomePointLabel({
       fill={POINT_LABEL_FILL}
       fontSize={12}
       fontWeight={500}
-      stroke="var(--cifra-brand-contrast)"
+      stroke="var(--cifra-surface)"
       strokeWidth={3}
       paintOrder="stroke fill"
       style={{ pointerEvents: "none" }}
@@ -296,7 +292,7 @@ export function HeroLineChart({
           interval="preserveStartEnd"
           minTickGap={narrow ? 16 : 5}
           tickFormatter={periodLabel}
-          tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+          tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
           axisLine={{ stroke: CHART_AXIS.stroke }}
           tickLine={false}
         />

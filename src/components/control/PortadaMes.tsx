@@ -185,13 +185,13 @@ function TarjetaPortada({ tarjeta, grande = false }: { tarjeta: Tarjeta; grande?
   return (
     <Link
       href={tarjeta.href}
-      className="rounded-control border border-border bg-background p-4 transition-colors hover:border-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="rounded-control border border-border bg-background p-5 transition-colors hover:border-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <p className="text-xs font-medium text-muted-foreground">{tarjeta.label}</p>
+      <p className="cifra-kpi-label">{tarjeta.label}</p>
       <p
         className={cn(
-          "cifra-num mt-2 font-medium tracking-tight text-foreground",
-          grande ? "text-3xl" : "text-2xl xl:text-base 2xl:text-lg",
+          "cifra-num mt-3 font-medium tracking-tight text-foreground",
+          grande ? "text-[2.5rem] leading-none" : "text-2xl xl:text-xl 2xl:text-2xl",
           tarjeta.sello === "missing" && "text-muted-foreground",
         )}
       >
@@ -267,11 +267,11 @@ export function PortadaMes({ periodo, rows, units }: { periodo: string; rows: Mo
   return (
     <div className="space-y-6">
       <section className="rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-        <h2 className="font-sans text-xl font-medium tracking-tight text-foreground">
+        <h2 className="font-sans text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-foreground">
           {t("control.portada.titulo", { mes: nombreDelMes(periodo, locale) })}
         </h2>
         {frases.length > 0 ? (
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-2 max-w-5xl text-base text-muted-foreground">
             <ConCifras>{frases.join(" ")}</ConCifras>
           </p>
         ) : null}

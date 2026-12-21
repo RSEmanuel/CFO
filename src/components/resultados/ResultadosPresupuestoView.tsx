@@ -164,7 +164,7 @@ export function ResultadosPresupuestoView({
 
             <div className="mt-5 flex flex-wrap items-end gap-5 border-y border-beige-deep py-4">
               <div>
-                <span className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                <span className="mb-1.5 block text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
                   {t("resultados.horizon")}
                 </span>
                 <div className="inline-flex h-10 rounded-control border border-input p-0.5">
@@ -187,7 +187,7 @@ export function ResultadosPresupuestoView({
                 </div>
               </div>
               <div>
-                <span className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                <span className="mb-1.5 block text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
                   {t("resultados.scenario")}
                 </span>
                 <div className="inline-flex h-10 rounded-control border border-input p-0.5">
@@ -214,7 +214,7 @@ export function ResultadosPresupuestoView({
                 </div>
               </div>
               <label className="min-w-[220px] flex-1">
-                <span className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                <span className="mb-1.5 block text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
                   {t("resultados.incomeAdjustment", {
                     sign: incomeAdjustmentPct > 0 ? "+" : "",
                     value: incomeAdjustmentPct,
@@ -276,7 +276,7 @@ export function ResultadosPresupuestoView({
                 <TableScroll className="mt-6">
                   <table className="w-full min-w-[860px] text-sm">
                     <thead>
-                      <tr className="border-b border-beige-deep text-left text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                      <tr className="border-b border-beige-deep text-left text-[13px] uppercase tracking-[0.08em] text-muted-foreground">
                         <th className="pb-2 font-medium">{t("resultados.lineItem")}</th>
                         <th className="pb-2 text-right font-medium">{t("resultados.actual")}</th>
                         <th className="pb-2 text-right font-medium">{t("resultados.officialBudget")}</th>
@@ -353,7 +353,7 @@ export function ResultadosPresupuestoView({
                 <TableScroll className="mt-3">
                   <table className="w-full min-w-[720px] text-sm">
                     <thead>
-                      <tr className="border-b border-beige-deep text-left text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                      <tr className="border-b border-beige-deep text-left text-[13px] uppercase tracking-[0.08em] text-muted-foreground">
                         <th className="pb-2 font-medium">{t("resultados.period")}</th>
                         <th className="pb-2 text-right font-medium">{t("resultados.income")}</th>
                         <th className="pb-2 text-right font-medium">{t("resultados.cost")}</th>

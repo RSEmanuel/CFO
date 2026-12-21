@@ -64,7 +64,7 @@ export function Header() {
               aria-label={t("common.sessionOf", { email: user?.email ?? t("common.user") })}
             >
               <Avatar className="h-9 w-9">
-                <AvatarFallback className="bg-card text-[11px] font-medium text-clay">{initials}</AvatarFallback>
+                <AvatarFallback className="bg-card text-[13px] font-medium text-clay">{initials}</AvatarFallback>
               </Avatar>
             </button>
           </TooltipTrigger>

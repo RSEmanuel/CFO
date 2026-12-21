@@ -9,7 +9,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { presentarNombre } from "@/services/textoPresentable";
 import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
 import { useConcentracionRiesgo } from "@/hooks/use-concentracion-riesgo";
-import { CHART, CHART_AXIS } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import type { ConcentracionRow, HhiNivel, RiesgoClasificacion } from "@/services/concentracionRiesgo";
 import type { ConcentracionTipo } from "@/services/concentracionRiesgoService";
@@ -41,12 +41,7 @@ import { TableScroll } from "@/components/ui/table-scroll";
 
 const ESPRESSO = "var(--cifra-ink)";
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 /** Barras del Pareto: como mucho las 15 mayores para mantener legibilidad. */
 const PARETO_MAX_BARRAS = 15;
@@ -125,7 +120,7 @@ function KpiCard({
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <p className="financial-nums text-3xl font-medium tracking-tight text-foreground">{value}</p>
         {badge ? (
-          <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-medium", badge.tone)}>
+          <span className={cn("rounded-full px-2.5 py-0.5 text-[13px] font-medium", badge.tone)}>
             {badge.text}
           </span>
         ) : null}
@@ -147,7 +142,6 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
           <h2 className="font-sans text-lg font-medium text-foreground">
             {t("cobranza.concentracion.chartTitle")}
           </h2>
-          <p className="text-xs text-muted-foreground">{t("cobranza.concentracion.chartHelp")}</p>
         </div>
         <div className="flex items-center gap-1">
           <FavoriteStarButton widgetId="chart-cobranza-pareto" label={t("cobranza.concentracion.chartTitle")} />
@@ -163,7 +157,7 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
             <CartesianGrid vertical={false} stroke={CHART.beigeDeep} strokeOpacity={0.6} />
             <XAxis
               dataKey="name"
-              tick={{ fill: CHART_AXIS.tick, fontSize: 10.5 }}
+              tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
               axisLine={{ stroke: CHART_AXIS.stroke }}
               tickLine={false}
               interval={0}
@@ -190,7 +184,7 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
               tickFormatter={(value: number) => `${value}%`}
             />
             <Tooltip
-              cursor={{ fill: "rgb(196 93 62 / 0.06)" }}
+              cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }}
               content={<ParetoTooltip moneda={moneda} acumuladoLabel={t("cobranza.concentracion.colPctAcum")} />}
             />
             <ReferenceLine
@@ -203,7 +197,7 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
                 value: "80%",
                 position: "insideTopRight",
                 fill: CHART.coral,
-                fontSize: 11,
+                fontSize: 12,
               }}
             />
             <Bar yAxisId="left" dataKey="monto" name={t("cobranza.concentracion.colMonto")} maxBarSize={36} radius={[4, 4, 0, 0]}>
@@ -416,7 +410,7 @@ function ConcentracionTabla({
         <TableScroll>
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-beige-deep text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+              <tr className="border-b border-beige-deep text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
                 <th className="pb-2 font-medium">{t("cobranza.concentracion.colNombre")}</th>
                 <th className="pb-2 text-right font-medium">
                   {tipo === "clientes"
@@ -453,7 +447,7 @@ function ConcentracionTabla({
                     {formatMoney(row.monto, data.moneda)}
                     {row.baseMonto === "saldo_pendiente" ? (
                       <span
-                        className="ml-1 align-super text-[10px] text-muted-foreground"
+                        className="ml-1 align-super text-[12px] text-muted-foreground"
                         title={t("cobranza.concentracion.baseSaldoPendiente")}
                       >
                         *
@@ -472,7 +466,7 @@ function ConcentracionTabla({
                   <td className="py-3 text-right">
                     <span
                       className={cn(
-                        "inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium",
+                        "inline-block rounded-full px-2.5 py-0.5 text-[13px] font-medium",
                         RIESGO_BADGE_TONE[row.clasificacion],
                       )}
                     >
@@ -484,8 +478,8 @@ function ConcentracionTabla({
             </tbody>
           </table>
         </TableScroll>
-        <p className="mt-4 text-[11.5px] leading-relaxed text-muted-foreground">
-          <span className="align-super text-[10px]">*</span> {t("cobranza.concentracion.baseSaldoPendiente")}.{" "}
+        <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
+          <span className="align-super text-[12px]">*</span> {t("cobranza.concentracion.baseSaldoPendiente")}.{" "}
           {t("cobranza.concentracion.metodologia")}
         </p>
       </section>

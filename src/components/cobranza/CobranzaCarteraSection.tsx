@@ -205,7 +205,7 @@ function CarteraMovimientosDetalle({ cuenta, moneda }: { cuenta: string; moneda:
     <div className="bg-muted/30 px-8 py-4">
       <table className="w-full text-xs">
         <thead>
-          <tr className="border-b border-border text-left text-[10.5px] uppercase tracking-[0.08em] text-muted-foreground">
+          <tr className="border-b border-border text-left text-[12px] uppercase tracking-[0.08em] text-muted-foreground">
             <th className="pb-1.5 pr-3 font-medium">{t("cobranza.cartera.colFecha")}</th>
             <th className="pb-1.5 pr-3 font-medium">{t("cobranza.cartera.colPoliza")}</th>
             <th className="pb-1.5 pr-3 font-medium">{t("cobranza.cartera.colConcepto")}</th>
@@ -382,7 +382,7 @@ function CarteraTable({
       <TableScroll>
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-beige-deep text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+            <tr className="border-b border-beige-deep text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
               <th className="w-10 pb-2" aria-label={t("cobranza.cartera.colDetalle")} />
               {columns.map((column) => (
                 <th

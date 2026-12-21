@@ -5,19 +5,14 @@ import { FavoriteStarButton } from "@/components/favorites/favorite-star-button"
 import { DataEmptyState, DataErrorState } from "@/components/data-empty-state";
 import { useLocale } from "@/context/LocaleContext";
 import { useFlujoLibre } from "@/hooks/use-flujo-libre";
-import { CHART, CHART_AXIS, WATERFALL_TONE, waterfallFigureColor } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, WATERFALL_TONE, waterfallFigureColor, CHART_TOOLTIP } from "@/lib/chart-theme";
 import type { FlujoLibreKind, FlujoLibreStep } from "@/services/flujoLibre";
 import { cn } from "@/lib/utils";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
 import { useMemo } from "react";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 type ChartRow = {
   label: string;
@@ -207,7 +202,7 @@ export function FlujoLibreView({ periodo, units }: { periodo: string; units: Dis
                           y={Number(y ?? 0) - 6}
                           textAnchor="middle"
                           fill={waterfallFigureColor(row.signed, "var(--cifra-ink-2)")}
-                          fontSize={11}
+                          fontSize={12}
                           fontFamily="var(--cifra-font-mono)"
                           className="financial-nums"
                         >

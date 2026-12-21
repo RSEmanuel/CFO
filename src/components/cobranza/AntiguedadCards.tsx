@@ -185,7 +185,6 @@ export function AntiguedadCard() {
           <div className="flex flex-wrap items-start justify-between gap-3 pr-10">
             <div>
               <h2 className="font-sans text-lg font-medium text-foreground">{t("cobranza.agingSchedule")}</h2>
-              <p className="text-xs text-muted-foreground">{t("cobranza.agingScheduleHelp")}</p>
             </div>
             <div className="flex items-center gap-2">
               <div className="flex rounded-control border border-border bg-secondary p-0.5">
@@ -233,7 +232,7 @@ export function AntiguedadCard() {
           <TableScroll className="mt-2">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-beige-deep text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                <tr className="border-b border-beige-deep text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
                   <th className="pb-2 font-medium">{lado === "cxc" ? t("cobranza.client") : t("cobranza.vendor")}</th>
                   <th className="pb-2 text-right font-medium">{t("cobranza.balance")}</th>
                   <th className="pb-2 text-right font-medium">{t("cobranza.daysPastDue")}</th>
@@ -290,7 +289,7 @@ export function SaldosPorClienteCard() {
       <TableScroll>
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-beige-deep text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+            <tr className="border-b border-beige-deep text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
               <th className="pb-2 font-medium">{t("cobranza.client")}</th>
               <th className="pb-2 text-right font-medium">{t("cobranza.balance")}</th>
               <th className="pb-2 text-right font-medium">{t("cobranza.daysPastDue")}</th>

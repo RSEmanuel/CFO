@@ -72,20 +72,22 @@ Los tres colores de señal juntos nunca pasan del 2% de una pantalla.
 
 ## 4. Tipografía
 
-Sistema Baselayer, tres familias (next/font/google, self-hosted):
+Dos familias (next/font/google, self-hosted). Decisión del dueño (2026-12-21): **Manrope** en todo el
+portal.
 
-- **Cormorant Garamond** (`--cifra-font-serif`, peso 500) para titulares editoriales (hero y
-  encabezados de sección) con tracking negativo. Nunca sans ni mono para display.
-- **DM Sans** (`--cifra-font-sans`, pesos 400 y 500) para todo lo que se lee: UI, nav, cuerpo, copy.
-- **IBM Plex Mono** (`--cifra-font-mono`, pesos 400 y 500) para todo lo que se cuenta, y para
-  etiquetas (eyebrow, acciones en mono).
+- **Manrope** (`--cifra-font-sans`, pesos 400, 500, 600 y 700) para todo lo que se lee y todo lo que
+  se cuenta: UI, nav, cuerpo, copy, títulos de módulo (`.cifra-page-title`, 600), etiquetas y cifras.
+  `--cifra-font-mono` apunta a Manrope; las cifras se distinguen por los dígitos tabulares, no por
+  otra familia.
+- **Cormorant Garamond** (`--cifra-font-serif`, peso 500) solo para titulares editoriales de la
+  landing (hero y encabezados de sección) con tracking negativo.
 
 La escala vive en `tokens/cifra.tokens.css` (`--cifra-hero-display-*`, `--cifra-section-heading-*`,
 `--cifra-panel-heading-*`, `--cifra-body-large-*`, `--cifra-body-*`, `--cifra-nav-*`,
 `--cifra-eyebrow-*`, `--cifra-mono-action-*`). Usa los tokens, no valores sueltos.
 
 **REGLA NO NEGOCIABLE:** toda cifra que aparezca en una tabla, un KPI, un eje de gráfica o una
-etiqueta de dato usa la mono con `font-variant-numeric: tabular-nums`. Si las columnas de números no
+etiqueta de dato usa `font-variant-numeric: tabular-nums`. Si las columnas de números no
 se alinean dígito con dígito, está mal. Usa la clase `.cifra-num` o el atributo `data-numeric`.
 
 ## 5. Copy de interfaz

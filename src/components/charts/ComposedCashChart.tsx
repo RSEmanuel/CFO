@@ -1,6 +1,6 @@
 "use client";
 
-import { CHART, CHART_AXIS } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
 import {
   Bar,
   CartesianGrid,
@@ -16,12 +16,7 @@ import {
 
 const ESPRESSO = "var(--cifra-ink)";
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 const LEGEND_STYLE = {
   width: "100%",
@@ -53,7 +48,7 @@ export function ComposedCashChart({ data, yTickFormatter, tooltipFormatter, char
         <CartesianGrid vertical={false} stroke={CHART.beigeDeep} strokeOpacity={0.6} />
         <XAxis
           dataKey="label"
-          tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+          tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
           axisLine={{ stroke: CHART_AXIS.stroke }}
           tickLine={false}
         />
@@ -65,7 +60,7 @@ export function ComposedCashChart({ data, yTickFormatter, tooltipFormatter, char
           tickFormatter={yTickFormatter}
         />
         <Tooltip
-          cursor={{ fill: "rgb(196 93 62 / 0.06)" }}
+          cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }}
           contentStyle={TOOLTIP_STYLE}
           formatter={
             tooltipFormatter

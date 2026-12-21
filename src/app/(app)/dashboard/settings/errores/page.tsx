@@ -47,7 +47,7 @@ function buildQuery(filters: Filters, page: number): string {
 function FilterField({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex min-w-[150px] flex-1 flex-col gap-1.5">
-      <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{label}</span>
+      <span className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{label}</span>
       {children}
     </label>
   );
@@ -145,7 +145,7 @@ export default function ErroresPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-2xl font-medium tracking-tight text-clay">{t("nav.errorLog")}</p>
+        <p className="cifra-page-title">{t("nav.errorLog")}</p>
       </div>
 
       {view ? (
@@ -252,7 +252,7 @@ export default function ErroresPage() {
             <TableScroll>
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                  <tr className="border-b border-border text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
                     <th className={thClass}>{t("errors.columns.date")}</th>
                     <th className={thClass}>{t("errors.columns.source")}</th>
                     <th className={thClass}>{t("errors.columns.severity")}</th>
@@ -353,7 +353,7 @@ export default function ErroresPage() {
                                   </>
                                 ) : null}
                               </dl>
-                              <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-control border border-border bg-card p-3 font-mono text-[11px] leading-relaxed text-foreground">
+                              <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-control border border-border bg-card p-3 font-mono text-[13px] leading-relaxed text-foreground">
                                 {row.stack ?? t("errors.detail.noStack")}
                               </pre>
                             </td>
