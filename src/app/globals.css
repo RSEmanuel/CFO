@@ -233,17 +233,6 @@
     border-bottom-color: var(--cifra-brand);
   }
 
-  /* Recuadro de Recharts al pasar el cursor: cifras en mono tabular. */
-  .recharts-default-tooltip .recharts-tooltip-item-value {
-    font-family: var(--cifra-font-mono);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .recharts-default-tooltip .recharts-tooltip-label {
-    color: var(--cifra-ink-3);
-    font-weight: 500;
-    margin-bottom: 0.25rem;
-  }
 
   .metrics-page {
     margin-inline: auto;
@@ -299,4 +288,17 @@
       inset: -10px 0;
     }
   }
+}
+
+/* Fuera de @layer: Tailwind descarta las reglas de capa cuyas clases no aparecen en src/. */
+/* Recuadro de Recharts al pasar el cursor: cifras en mono tabular. */
+.recharts-default-tooltip .recharts-tooltip-item-value {
+  font-family: var(--cifra-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.recharts-default-tooltip .recharts-tooltip-label {
+  color: var(--cifra-ink-3);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
 }
