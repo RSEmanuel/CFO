@@ -37,6 +37,68 @@ export function validateFileCount(count: number, limits = getIngestLimits()): vo
   }
 }
 
+const OLE_FIRMA = Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
+
+function validarTamano(buffer: Buffer, filename: string, limits: IngestLimits): void {
+  if (buffer.length > limits.maxFileBytes) {
+    throw new AppError(
+      "VALIDATION_ERROR",
+      `${filename}: excede el límite de ${Math.ceil(limits.maxFileBytes / 1024 / 1024)} MB.`,
+      413,
+    );
+  }
+  if (buffer.length === 0) {
+    throw new AppError("VALIDATION_ERROR", `${filename}: el archivo está vacío.`, 400);
+  }
+}
+
+const esZip = (buffer: Buffer) => buffer.length >= 2 && buffer[0] === 0x50 && buffer[1] === 0x4b;
+const esOle = (buffer: Buffer) => buffer.subarray(0, 8).equals(OLE_FIRMA);
+
+/**
+ * Valida un archivo de la ingesta multiformato: Excel moderno (.xlsx/.xlsm),
+ * Excel antiguo (.xls) o texto delimitado (.csv/.txt). La plantilla de Cifra
+ * sigue entrando solo por `validateWorkbookContainer`.
+ */
+export function validateIngestFile(buffer: Buffer, filename: string, limits = getIngestLimits()): void {
+  if (/\.(xlsx|xlsm)$/i.test(filename)) {
+    validateWorkbookContainer(buffer, filename, limits);
+    return;
+  }
+  if (/\.xls$/i.test(filename)) {
+    // Un .xlsx renombrado a .xls se valida (y se lee) como lo que es.
+    if (esZip(buffer)) {
+      validarContenedorOoxml(buffer, filename, limits);
+      return;
+    }
+    validarTamano(buffer, filename, limits);
+    if (!esOle(buffer)) {
+      throw new AppError(
+        "VALIDATION_ERROR",
+        `${filename}: no es un Excel válido. Ábrelo en Excel, guárdalo como .xlsx y súbelo de nuevo.`,
+        400,
+      );
+    }
+    return;
+  }
+  if (!/\.(csv|txt)$/i.test(filename)) {
+    throw new AppError(
+      "VALIDATION_ERROR",
+      `${filename}: sube un archivo .xlsx, .xls, .csv o .txt.`,
+      400,
+    );
+  }
+  validarTamano(buffer, filename, limits);
+  // Un Excel con la extensión cambiada: se lee mal como texto, mejor detenerlo.
+  if (esZip(buffer) || esOle(buffer)) {
+    throw new AppError(
+      "VALIDATION_ERROR",
+      `${filename}: es un Excel con extensión de texto. Súbelo con su extensión original (.xlsx o .xls).`,
+      400,
+    );
+  }
+}
+
 export function validateWorkbookContainer(
   buffer: Buffer,
   filename: string,
@@ -45,6 +107,11 @@ export function validateWorkbookContainer(
   if (!/\.(xlsx|xlsm)$/i.test(filename)) {
     throw new AppError("VALIDATION_ERROR", `${filename}: solo se aceptan archivos .xlsx o .xlsm.`, 400);
   }
+  validarContenedorOoxml(buffer, filename, limits);
+}
+
+/** Tamaño y estructura ZIP de un Excel moderno, sin revisar la extensión. */
+function validarContenedorOoxml(buffer: Buffer, filename: string, limits: IngestLimits): void {
   if (buffer.length > limits.maxFileBytes) {
     throw new AppError(
       "VALIDATION_ERROR",
