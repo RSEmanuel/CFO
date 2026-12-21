@@ -5,8 +5,8 @@ Estado: **maqueta para aprobación. No está programada.**
 - `propuesta-graficos.png`: la maqueta renderizada.
 - `propuesta-graficos-titillium.png`: la misma maqueta con Titillium Web en todo el portal (abrir `maqueta.html#titillium`).
   Sus dígitos miden lo mismo de ancho, así que las cifras se alinean igual que con Manrope.
-- `maqueta-metricas.html` y `propuesta-metricas(-titillium).png`: la pantalla de Métricas financieras con el estilo
-  nuevo (tarjeta horizontal con ícono, sin fondos verde, ámbar ni rojo por categoría). Cifras de ejemplo.
+- `maqueta-metricas.html` y `propuesta-metricas(-titillium).png`: la pantalla «Salud financiera» (antes Métricas financieras)
+  con el estilo nuevo y pestañas Tus favoritas · Ganancia · Rendimiento · Aprovechamiento · Caja · Deuda · Crecimiento (tarjeta horizontal con ícono, sin fondos verde, ámbar ni rojo por categoría). Cifras de ejemplo.
 - `maqueta.html`: su fuente, ECharts y Manrope, con rutas locales de la sesión que la creó.
 - `referencia-monthly/`: capturas de Monthly que compartió el dueño como referencia, incluida la fuente.
 
