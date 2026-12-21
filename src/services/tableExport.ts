@@ -24,11 +24,18 @@ export function slugAscii(value: string): string {
   return slug || "sin-dato";
 }
 
-function csvEscape(value: TableCell): string {
+/**
+ * Un texto que empieza con = + - @ (o tabulador / retorno) Excel lo ejecuta como fórmula al abrir
+ * el CSV. Los nombres de clientes y cuentas vienen de archivos subidos, así que se neutralizan con
+ * un apóstrofo al inicio. Los números se exportan tal cual (un -1200 sigue siendo número).
+ */
+const CSV_FORMULA_START = /^[=+\-@\t\r]/;
+
+export function csvEscape(value: TableCell): string {
   if (value == null) {
     return "";
   }
-  const raw = typeof value === "number" ? String(value) : value;
+  const raw = typeof value === "number" ? String(value) : CSV_FORMULA_START.test(value) ? `'${value}` : value;
   if (/[",\n]/.test(raw)) {
     return `"${raw.replace(/"/g, '""')}"`;
   }

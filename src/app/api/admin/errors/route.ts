@@ -6,7 +6,8 @@ import { listErrors, logError, setErrorResolved } from "@/services/errorLog";
 import { z } from "zod";
 
 const reportSchema = z.object({
-  source: z.enum(["client", "server"]).default("client"),
+  /** El navegador solo reporta errores del navegador: «server» lo escribe el propio servidor. */
+  source: z.literal("client").default("client"),
   message: z.string().min(1).max(5000),
   stack: z.string().max(50000).optional(),
   digest: z.string().max(1000).optional(),
