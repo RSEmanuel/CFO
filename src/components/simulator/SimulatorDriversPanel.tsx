@@ -112,7 +112,7 @@ export function SimulatorDriversPanel({
                       </label>
                       <span
                         className={cn(
-                          "financial-nums rounded-full px-2 py-0.5 text-[11px] font-medium",
+                          "financial-nums rounded-full px-2 py-0.5 text-[13px] font-medium",
                           active ? "bg-secondary text-clay" : "bg-muted text-muted-foreground",
                         )}
                       >
@@ -132,7 +132,7 @@ export function SimulatorDriversPanel({
                       className="h-2 w-full cursor-pointer appearance-none rounded-full bg-secondary accent-[hsl(var(--brand-clay))]"
                       aria-label={t(labelKey)}
                     />
-                    <div className="mt-0.5 flex justify-between text-[10px] text-muted-foreground">
+                    <div className="mt-0.5 flex justify-between text-[12px] text-muted-foreground">
                       <span>{formatDriverValue(limits.min, driver.unit, daysLabel)}</span>
                       <span>{formatDriverValue(limits.max, driver.unit, daysLabel)}</span>
                     </div>

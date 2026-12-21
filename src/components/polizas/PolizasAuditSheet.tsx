@@ -119,7 +119,7 @@ export function PolizasAuditSheet({ target, onClose }: PolizasAuditSheetProps) {
             <>
               <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-5">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                  <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                     {t("polizas.audit.title")} · {periodoLabel(target.anio, target.periodo, locale)}
                   </p>
                   <DialogPrimitive.Title className="mt-1 truncate font-sans text-xl font-medium text-foreground">
@@ -161,7 +161,7 @@ export function PolizasAuditSheet({ target, onClose }: PolizasAuditSheetProps) {
               {data && data.movimientos.length > 0 ? (
                 <div className="grid grid-cols-3 gap-3 border-b border-border px-6 py-4">
                   <div className="rounded-control bg-secondary px-4 py-3">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                    <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                       {t("polizas.audit.cargos")}
                     </p>
                     <p className="financial-nums mt-1 text-lg font-medium text-foreground">
@@ -169,7 +169,7 @@ export function PolizasAuditSheet({ target, onClose }: PolizasAuditSheetProps) {
                     </p>
                   </div>
                   <div className="rounded-control bg-secondary px-4 py-3">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                    <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                       {t("polizas.audit.abonos")}
                     </p>
                     <p className="financial-nums mt-1 text-lg font-medium text-foreground">
@@ -177,7 +177,7 @@ export function PolizasAuditSheet({ target, onClose }: PolizasAuditSheetProps) {
                     </p>
                   </div>
                   <div className="rounded-control bg-secondary px-4 py-3">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                    <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                       {t("polizas.audit.saldoNeto")}
                     </p>
                     <p className="financial-nums mt-1 text-lg font-medium text-foreground">
@@ -203,7 +203,7 @@ export function PolizasAuditSheet({ target, onClose }: PolizasAuditSheetProps) {
                 ) : (
                   <table className="w-full text-sm">
                     <thead className="sticky top-0 bg-card">
-                      <tr className="border-b border-beige-deep text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                      <tr className="border-b border-beige-deep text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
                         <th className="pb-2 pr-3 font-medium">{t("polizas.audit.colFecha")}</th>
                         <th className="pb-2 pr-3 font-medium">{t("polizas.audit.colPoliza")}</th>
                         <th className="pb-2 pr-3 font-medium">{t("polizas.audit.colCuenta")}</th>
@@ -222,7 +222,7 @@ export function PolizasAuditSheet({ target, onClose }: PolizasAuditSheetProps) {
                           <td className="py-2.5 pr-3">
                             <span
                               className={cn(
-                                "rounded-full px-2 py-0.5 text-[11px] font-medium",
+                                "rounded-full px-2 py-0.5 text-[13px] font-medium",
                                 TIPO_BADGE[mov.tipoPoliza] ?? "bg-secondary text-muted-foreground",
                               )}
                             >

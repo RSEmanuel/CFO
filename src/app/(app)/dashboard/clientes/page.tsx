@@ -57,7 +57,7 @@ export default function ClientesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-2xl font-medium tracking-tight text-clay">{t("nav.clients")}</p>
+          <p className="cifra-page-title">{t("nav.clients")}</p>
           <p className="mt-1 text-sm text-muted-foreground">{t("clients.help")}</p>
         </div>
         <Button asChild variant="outline" size="sm" className="gap-2">
@@ -83,7 +83,7 @@ export default function ClientesPage() {
             <TableScroll>
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                  <tr className="border-b border-border text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
                     <th className={thClass}>{t("clients.colClient")}</th>
                     <th className={thClass}>{t("clients.colRfc")}</th>
                     <th className={`${thClass} text-right`}>{t("clients.colPeople")}</th>

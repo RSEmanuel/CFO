@@ -149,7 +149,7 @@ export function CategorySeriesCard({
       </span>
       <div className="min-w-0 flex-1">
         <h2 className="font-sans text-xl font-medium text-foreground">{categoryLabel}</h2>
-        <p className="text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+        <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
           {tempoLabel} | {units.toUpperCase()} | MXN
         </p>
       </div>
@@ -305,7 +305,7 @@ export function IncomeBreakdownCard({
             </span>
             <div className="min-w-0 flex-1">
               <h2 className="font-sans text-xl font-medium text-foreground">{t("resultados.incomeBreakdown")}</h2>
-              <p className="text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+              <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                 {periodLabel(headlineLabel)} | {t("resultados.pctOfRevenue")}
               </p>
             </div>

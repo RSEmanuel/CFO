@@ -12,7 +12,6 @@ import { DataEmptyState, DataErrorState } from "@/components/data-empty-state";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLocale } from "@/context/LocaleContext";
 import { useCobranza } from "@/hooks/use-cobranza";
-import { cn } from "@/lib/utils";
 import { formatAxisTick } from "@/services/money";
 import { useState } from "react";
 
@@ -36,17 +35,13 @@ export function CobranzaPage() {
     <div className="mx-auto w-full max-w-[1680px] bg-background">
       <Tabs value={tab} onValueChange={(value) => setTab(value as CobranzaTab)}>
         <div>
-          <p className="mb-2 text-2xl font-medium tracking-tight text-clay">{t("nav.collections")}</p>
-          <TabsList className="flex h-auto flex-nowrap justify-start gap-2 overflow-x-auto border-0 bg-transparent p-0 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <p className="mb-2 cifra-page-title">{t("nav.collections")}</p>
+          <TabsList className="cifra-section-tabs flex-nowrap gap-7 overflow-x-auto">
             {COBRANZA_TABS.map((item) => (
               <TabsTrigger
                 key={item.value}
                 value={item.value}
-                className={cn(
-                  "rounded-full border-0 bg-muted px-4 py-1.5 text-sm font-medium text-muted-foreground shadow-none",
-                  "hover:bg-muted/80 hover:text-foreground",
-                  "data-[state=active]:border-0 data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground data-[state=active]:shadow-none",
-                )}
+                className="cifra-section-tab"
               >
                 {t(item.labelKey)}
               </TabsTrigger>

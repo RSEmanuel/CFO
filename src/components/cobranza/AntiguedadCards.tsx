@@ -232,7 +232,7 @@ export function AntiguedadCard() {
           <TableScroll className="mt-2">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-beige-deep text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                <tr className="border-b border-beige-deep text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
                   <th className="pb-2 font-medium">{lado === "cxc" ? t("cobranza.client") : t("cobranza.vendor")}</th>
                   <th className="pb-2 text-right font-medium">{t("cobranza.balance")}</th>
                   <th className="pb-2 text-right font-medium">{t("cobranza.daysPastDue")}</th>
@@ -289,7 +289,7 @@ export function SaldosPorClienteCard() {
       <TableScroll>
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-beige-deep text-left text-[11.5px] uppercase tracking-[0.1em] text-muted-foreground">
+            <tr className="border-b border-beige-deep text-left text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
               <th className="pb-2 font-medium">{t("cobranza.client")}</th>
               <th className="pb-2 text-right font-medium">{t("cobranza.balance")}</th>
               <th className="pb-2 text-right font-medium">{t("cobranza.daysPastDue")}</th>

@@ -91,7 +91,7 @@ function WaterfallTooltip({
       >
         {formatMxn(row.value)}
       </p>
-      <p className="mt-1 text-[11px] text-muted-foreground">{t("posicionFinanciera.waterfall.amount")}</p>
+      <p className="mt-1 text-[13px] text-muted-foreground">{t("posicionFinanciera.waterfall.amount")}</p>
     </div>
   );
 }
@@ -164,7 +164,7 @@ export function ErWaterfallChart({ nodes, yearKey, loading, empty }: ErWaterfall
         <>
           <div className="flex items-start justify-between gap-3 pr-10">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-clay">
+              <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-clay">
                 {t("posicionFinanciera.waterfall.eyebrow")}
               </p>
               <h2 className="mt-1 font-sans text-xl font-medium tracking-tight text-foreground">

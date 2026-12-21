@@ -287,7 +287,7 @@ function Top5Card({
               {toggle}
             </div>
           </div>
-          <p className="mb-4 text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+          <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
             {t(variant === "pie" ? "resultados.top5.pieWindow" : "resultados.top5.seriesWindow")} · {lastLabel} ·{" "}
             {formatMxn(periodTotal)}
           </p>
@@ -387,7 +387,7 @@ function Top5Card({
             </div>
           )}
           {showRestoNote ? (
-            <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{t("resultados.top5.restoClampedNote")}</p>
+            <p className="mt-1 text-[13px] leading-snug text-muted-foreground">{t("resultados.top5.restoClampedNote")}</p>
           ) : null}
 
           <ul className="mt-4 space-y-2">

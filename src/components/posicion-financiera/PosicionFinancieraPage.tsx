@@ -8,7 +8,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSession } from "@/context/SessionContext";
 import { useLocale } from "@/context/LocaleContext";
 import { usePosicionFinanciera } from "@/hooks/use-posicion-financiera";
-import { cn } from "@/lib/utils";
 import { BALANZA_COLUMNS, groupPosicionByMayor, yearColumns } from "@/services/posicionFinanciera";
 import { useEffect, useMemo, useState } from "react";
 
@@ -66,17 +65,13 @@ export function PosicionFinancieraPage() {
     <div className="mx-auto w-full max-w-[1680px] space-y-6 bg-background">
       <Tabs value={tab} onValueChange={(value) => setTab(value as TabValue)}>
         <div className="sticky top-0 z-20 -mx-4 -mt-4 bg-background px-4 pb-4 pt-4 md:-mx-6 md:-mt-6 md:px-6 md:pt-6">
-          <p className="mb-2 text-2xl font-medium tracking-tight text-clay">{t("nav.position")}</p>
-          <TabsList className="flex h-auto flex-nowrap justify-start gap-2 overflow-x-auto border-0 bg-transparent p-0 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <p className="mb-2 cifra-page-title">{t("nav.position")}</p>
+          <TabsList className="cifra-section-tabs flex-nowrap gap-7 overflow-x-auto">
             {TABS.map((item) => (
               <TabsTrigger
                 key={item.value}
                 value={item.value}
-                className={cn(
-                  "rounded-full border-0 bg-muted px-4 py-1.5 text-sm font-medium text-muted-foreground shadow-none",
-                  "hover:bg-muted/80 hover:text-foreground",
-                  "data-[state=active]:border-0 data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground data-[state=active]:shadow-none",
-                )}
+                className="cifra-section-tab"
               >
                 {t(item.labelKey)}
               </TabsTrigger>

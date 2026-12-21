@@ -123,7 +123,7 @@ export function CogsDesgloseCard({ periodo, units }: CogsDesgloseCardProps) {
           <TableScroll className="mt-4 border-t border-border/60 pt-3">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                <tr className="text-left text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                   <th className="pb-2 pr-3 font-medium">{t("resultados.cogs.rubro")}</th>
                   <th className="pb-2 pr-3 text-right font-medium">{t("resultados.cogs.amount")}</th>
                   <th className="pb-2 pr-3 text-right font-medium">{t("resultados.cogs.pctOfCost")}</th>

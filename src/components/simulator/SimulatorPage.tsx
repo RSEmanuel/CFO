@@ -192,7 +192,7 @@ export function SimulatorPage() {
   return (
     <div className="mx-auto w-full max-w-[1680px] space-y-6 bg-background">
       <header className="space-y-1">
-        <p className="text-2xl font-medium tracking-tight text-clay">{t("nav.simulator")}</p>
+        <p className="cifra-page-title">{t("nav.simulator")}</p>
       </header>
 
       <ResultadosFilterBar

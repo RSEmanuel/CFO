@@ -269,7 +269,7 @@ export function GastoOpexView({ periodo, units, comparable, budgetPayload, rows,
                 </span>
                 <div className="min-w-0 flex-1">
                   <h2 className="font-sans text-xl font-medium text-foreground">{t("resultados.opex.title")}</h2>
-                  <p className="text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                  <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                     {t("resultados.monthly")} | {units.toUpperCase()} | MXN
                   </p>
                 </div>

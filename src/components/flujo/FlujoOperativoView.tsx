@@ -124,7 +124,7 @@ function OperativoTooltip({ active, payload }: { active?: boolean; payload?: Arr
         </div>
       </div>
       {desglose.length > 0 ? (
-        <div className="mt-2.5 space-y-1 border-t border-border pt-2 text-[11px]">
+        <div className="mt-2.5 space-y-1 border-t border-border pt-2 text-[13px]">
           {desglose.map((item) => (
             <div key={item.categoria} className="flex items-center justify-between gap-4">
               <span className="text-muted-foreground">{categoryName(item.categoria)}</span>

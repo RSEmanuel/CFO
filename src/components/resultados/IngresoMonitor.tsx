@@ -143,7 +143,7 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
                   </h2>
                   <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.ingresoCalidad} label={t("resultados.ingreso.calidadTitle")} />
                 </div>
-                <p className="text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                   {t("resultados.ingreso.calidadSubtitle")}
                 </p>
               </div>
@@ -151,7 +151,7 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
             {calidad.badge ? (
               <span
                 className={cn(
-                  "inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[11px] font-medium",
+                  "inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[13px] font-medium",
                   calidad.badge === "verde"
                     ? "bg-category-margins text-favorable"
                     : "bg-category-efficiency text-[var(--cifra-warn-ink)]",
@@ -202,7 +202,7 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
                 </h2>
                 <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.ingresoRitmo} label={t("resultados.ingreso.pacingTitle")} />
               </div>
-              <p className="text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+              <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                 {t("resultados.ingreso.diasAvance", {
                   elapsed: pacing.diasTranscurridos,
                   total: pacing.diasTotales,
@@ -230,7 +230,7 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
               </span>
             </span>
             {pacing.presupuesto == null ? (
-              <span className="inline-flex rounded-full bg-secondary px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+              <span className="inline-flex rounded-full bg-secondary px-2.5 py-1 text-[13px] font-medium text-muted-foreground">
                 {t("resultados.ingreso.sinPresupuesto")}
               </span>
             ) : (
@@ -268,7 +268,7 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
           <TableScroll className="mt-4">
             <table className="w-full min-w-[640px] text-sm">
               <thead>
-                <tr className="text-left text-[11.5px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+                <tr className="text-left text-[13px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
                   <th className="pb-2 pr-3 font-medium">{t("resultados.ingreso.colConcepto")}</th>
                   <th className="pb-2 pr-3 text-right font-medium">{t("resultados.ingreso.colMonto")}</th>
                   <th className="pb-2 pr-3 text-right font-medium">{t("resultados.ingreso.colPct")}</th>
@@ -295,7 +295,7 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
                           : nombreCuentaVisible(row.nombreCuenta, row.idCuenta ?? undefined, locale, t)}
                       </p>
                       {row.idCuenta ? (
-                        <p className="font-mono text-[11px] text-muted-foreground">{row.idCuenta}</p>
+                        <p className="font-mono text-[13px] text-muted-foreground">{row.idCuenta}</p>
                       ) : null}
                     </td>
                     <td className="financial-nums py-2.5 pr-3 text-right text-foreground">{formatMxn(row.monto)}</td>

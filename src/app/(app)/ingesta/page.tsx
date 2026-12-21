@@ -264,7 +264,7 @@ export default function IngestaPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <p className="text-2xl font-medium tracking-tight text-clay">{t("nav.ingest")}</p>
+        <p className="cifra-page-title">{t("nav.ingest")}</p>
         <p className="text-sm text-muted-foreground">
           {t("ingesta.sessionPeriod", { month: t(monthLabelKey(periodo - 1)), year: anio })}
         </p>

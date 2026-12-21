@@ -152,6 +152,99 @@
 }
 
 @layer components {
+  /* ---- Shell del portal: terminal financiera clara ----
+     Riel de navegación en tinta (como las plataformas de inversión), lienzo en papel y
+     tarjetas blancas. Solo tokens: el riel reasigna las variables HSL de Tailwind a los
+     valores oscuros de cifra.tokens.css para que sus hijos (selector de cliente, botones)
+     se pinten solos sin clases nuevas. */
+  .cifra-rail {
+    --background: 229 40% 10%; /* --cifra-ink */
+    --chrome: 229 40% 10%;
+    --card: 229 41% 15%; /* tinta un paso más clara: hover y elemento activo */
+    --card-foreground: 229 38% 94%;
+    --foreground: 229 38% 94%; /* --cifra-ink dark #E8EBF7 */
+    --muted: 229 41% 15%;
+    --muted-foreground: 229 23% 72%; /* --cifra-ink-2 dark #AEB5D0 */
+    --secondary: 229 41% 15%;
+    --secondary-foreground: 229 38% 94%;
+    --accent: 229 41% 15%;
+    --accent-foreground: 229 38% 94%;
+    --border: 229 29% 22%; /* --cifra-line dark */
+    --input: 229 29% 22%;
+    --primary: 229 100% 75%; /* --cifra-brand dark #7E97FF */
+    --brand-clay: 229 100% 75%;
+    --ring: 229 100% 75%;
+    background: var(--cifra-ink);
+    color: hsl(var(--foreground));
+    color-scheme: dark;
+  }
+
+  /* Título de cada módulo: serif editorial de Baselayer, en tinta. */
+  .cifra-page-title {
+    font-family: var(--cifra-font-serif);
+    font-size: 2.5rem;
+    font-weight: var(--cifra-section-heading-weight);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--cifra-ink);
+  }
+
+  /* KPI estilo terminal: etiqueta corta en mono y la cifra grande. */
+  .cifra-kpi-label {
+    font-family: var(--cifra-eyebrow-font);
+    font-size: 0.8125rem;
+    font-weight: var(--cifra-eyebrow-weight);
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: var(--cifra-eyebrow-transform);
+    color: var(--cifra-ink-3);
+  }
+
+  .cifra-kpi-value {
+    font-family: var(--cifra-font-mono);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-size: clamp(1.5rem, 1.85vw, 2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--cifra-ink);
+  }
+
+  /* Pestañas de sección: subrayado cobalto, sin cápsulas. */
+  .cifra-section-tabs {
+    border-bottom: 1px solid var(--cifra-line);
+  }
+
+  .cifra-section-tabs .cifra-section-tab {
+    margin-bottom: -1px;
+    padding: 0.75rem 0;
+    font-size: var(--cifra-nav-size);
+    font-weight: 500;
+    color: var(--cifra-ink-3);
+    border-bottom-width: 3px;
+  }
+
+  .cifra-section-tabs .cifra-section-tab:hover {
+    color: var(--cifra-ink);
+  }
+
+  .cifra-section-tabs .cifra-section-tab[data-state="active"] {
+    color: var(--cifra-ink);
+    border-bottom-color: var(--cifra-brand);
+  }
+
+  /* Recuadro de Recharts al pasar el cursor: cifras en mono tabular. */
+  .recharts-default-tooltip .recharts-tooltip-item-value {
+    font-family: var(--cifra-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .recharts-default-tooltip .recharts-tooltip-label {
+    color: var(--cifra-ink-3);
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+  }
+
   .metrics-page {
     margin-inline: auto;
     width: 100%;

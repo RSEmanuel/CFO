@@ -21,7 +21,6 @@ import { useBudgetProjection } from "@/hooks/use-budget-projection";
 import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
 import { useEstadoOperativo } from "@/hooks/use-estado-operativo";
 import { useResultados } from "@/hooks/use-resultados";
-import { cn } from "@/lib/utils";
 import { buildStackedSeries, getDestacadosKpis, type ResultadosCategoryName } from "@/services/financialDataTransformer";
 import { buildUtilidadRubro, comparableShift, shiftPeriodo } from "@/services/utilidadRubro";
 import { downloadPaqueteDelMesPdf } from "@/services/resultadosPaquetePdf";
@@ -184,17 +183,13 @@ export function ResultadosPage() {
         }}
       >
         <div className="sticky top-0 z-20 -mx-4 -mt-4 bg-background px-4 pt-4 md:-mx-6 md:-mt-6 md:px-6 md:pt-6">
-          <p className="mb-2 text-2xl font-medium tracking-tight text-clay">{t("nav.results")}</p>
-          <TabsList className="flex h-auto flex-nowrap justify-start gap-2 overflow-x-auto border-0 bg-transparent p-0 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <p className="mb-2 cifra-page-title">{t("nav.results")}</p>
+          <TabsList className="cifra-section-tabs flex-nowrap gap-7 overflow-x-auto">
             {RESULTADOS_TABS.map((item) => (
               <TabsTrigger
                 key={item.value}
                 value={item.value}
-                className={cn(
-                  "rounded-full border-0 bg-muted px-4 py-1.5 text-sm font-medium text-muted-foreground shadow-none",
-                  "hover:bg-muted/80 hover:text-foreground",
-                  "data-[state=active]:border-0 data-[state=active]:bg-foreground/10 data-[state=active]:text-foreground data-[state=active]:shadow-none",
-                )}
+                className="cifra-section-tab"
               >
                 {t(item.labelKey)}
               </TabsTrigger>

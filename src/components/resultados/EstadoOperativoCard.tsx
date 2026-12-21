@@ -159,7 +159,7 @@ export function EstadoOperativoCard({ periodo }: EstadoOperativoCardProps) {
         <TableScroll>
           <table className="w-full min-w-[640px] text-sm">
             <thead>
-              <tr className="text-left text-[11.5px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+              <tr className="text-left text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                 <th className="pb-2 pr-3 font-medium">{t("resultados.operativo.concepto")}</th>
                 <th className="pb-2 pr-3 text-right font-medium">{t("resultados.operativo.acumulado")}</th>
                 <th className="pb-2 pr-3 text-right font-medium">{t("resultados.operativo.mesActual")}</th>
@@ -260,7 +260,7 @@ function EstadoRow({
       <MoneyCell cell={row.mesAnterior} mode={mode} />
       <td className={cn("financial-nums py-2 text-right", tone)}>
         <div>{variation.primary}</div>
-        {variation.secondary ? <div className="text-[11px] opacity-80">{variation.secondary}</div> : null}
+        {variation.secondary ? <div className="text-[13px] opacity-80">{variation.secondary}</div> : null}
       </td>
     </tr>
   );
@@ -272,7 +272,7 @@ function MoneyCell({ cell, mode }: { cell: ErCell; mode: DisplayMode }) {
   return (
     <td className="financial-nums py-2 pr-3 text-right text-foreground">
       {primary}
-      {secondary ? <div className="text-[11px] text-muted-foreground">{secondary}</div> : null}
+      {secondary ? <div className="text-[13px] text-muted-foreground">{secondary}</div> : null}
     </td>
   );
 }
