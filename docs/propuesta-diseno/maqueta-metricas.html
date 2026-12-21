@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(../fonts/fontsource-variable-manrope-5.3.2/files/manrope-latin-wght-normal.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:Titillium;src:url(../fonts/fontsource-titillium-web-5.3.1/files/titillium-web-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Titillium;src:url(../fonts/fontsource-titillium-web-5.3.1/files/titillium-web-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Titillium;src:url(../fonts/fontsource-titillium-web-5.3.1/files/titillium-web-latin-700-normal.woff2);font-weight:700}
+:root{--brand:#1550E0;--brand-soft:#DEE6FC;--paper:#F1F3FB;--surface:#fff;--ink:#101425;--ink2:#3B4260;--ink3:#646B85;--line:#D2D8EE;--line2:#E5E9F6;--good:#0D7350;--good-soft:#D9EDE5}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,sans-serif;background:var(--paper);color:var(--ink);width:1440px}
+.num{font-variant-numeric:tabular-nums}
+.banner{padding:28px 40px 8px}
+.banner h1{font-size:28px;font-weight:700}
+.banner p{color:var(--ink3);font-size:15px;margin-top:6px}
+.app{display:flex;margin:16px 40px 40px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+/* Panel izquierdo: cobalto muy claro (60% de --cifra-brand-soft sobre blanco), no oscuro */
+aside{width:230px;background:color-mix(in srgb,var(--brand-soft) 60%,var(--surface));border-right:1px solid var(--line2);padding:20px 14px;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;margin-bottom:22px;padding-left:6px}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--brand);display:inline-flex;align-items:center;justify-content:center}
+.logo i:after{content:"";width:9px;height:13px;border:2px solid #fff;border-radius:50%}
+.grp{font-size:12px;color:var(--ink3);margin:18px 8px 6px;font-weight:500}
+.it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:15px;color:var(--ink2)}
+.it .ico{flex:none;color:var(--ink3);stroke-width:1.8}
+.it.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--brand),0 1px 2px rgba(16,20,37,.05)}
+.it.on .ico{color:var(--brand)}
+main{flex:1;padding:26px 30px 30px;min-width:0}
+h2.page{font-size:28px;font-weight:700;letter-spacing:-.3px}
+.tabs{display:flex;gap:8px;margin:16px 0 14px}
+.tab{padding:8px 16px;border-radius:8px;background:#F4F5FB;font-size:15px;color:var(--ink2)}
+.tab.on{background:var(--brand-soft);color:var(--ink);font-weight:600}
+.filters{display:flex;gap:14px;background:#F7F8FD;border:1px solid var(--line2);border-radius:10px;padding:12px 16px}
+.f{flex:1}.f label{font-size:13px;color:var(--ink2);display:block;margin-bottom:6px;font-weight:500}
+.f div{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between}
+.f div:after{content:"▾";color:var(--ink3)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{border:1px solid var(--line2);border-radius:12px;padding:14px 16px 0;box-shadow:0 1px 3px rgba(16,20,37,.06)}
+.kpi .row{display:flex;justify-content:space-between;align-items:baseline}
+.kpi .lbl{font-size:14px;color:var(--ink2);font-weight:500}
+.kpi .val{font-size:26px;font-weight:700}
+.kpi .val small{font-size:15px;color:var(--ink3);font-weight:500;margin-left:2px}
+.pill{display:inline-block;margin-top:6px;font-size:12px;padding:2px 8px;border-radius:99px;background:#F0F2F8;color:var(--ink2)}
+.pill.up{background:var(--good-soft);color:var(--good)}
+.kpi .bar{height:2px;margin:12px 0 0;background:var(--brand);opacity:.55;border-radius:2px}
+.card{border:1px solid var(--line2);border-radius:14px;padding:20px 22px 10px;margin-top:18px;box-shadow:0 1px 3px rgba(16,20,37,.05)}
+.ct{display:flex;align-items:center;gap:10px}
+.ct .ic{width:30px;height:30px;border-radius:8px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;color:var(--brand);font-weight:700}
+.ct h3{font-size:19px;font-weight:700;color:var(--ink)}
+.ct span{font-size:19px;color:var(--ink3);font-weight:400;border-left:1.5px solid var(--line);padding-left:10px}
+.sub{font-size:13px;color:var(--ink3);margin:4px 0 0 40px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin:10px 0 0 40px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{height:330px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.notes{margin:0 40px 40px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px;font-size:15px;line-height:1.6}
+.notes h4{font-size:17px;margin-bottom:6px}
+.notes ol{padding-left:20px}
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 40px 40px}
+.fs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.fs .tag{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.6px}
+.fs .t{font-size:30px;font-weight:700;margin:6px 0 10px}
+.fs .k{font-size:15px;color:var(--ink2)}
+.fs .n{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:10px}
+.ti{font-family:Titillium,sans-serif}
+/* Variante: abrir maqueta.html#titillium pone TODO el portal en Titillium Web.
+   Titillium solo trae 400/600/700 y sus dígitos ya miden lo mismo (se alinean). */
+html.ti-all body{font-family:Titillium,sans-serif}
+.before{margin:0 40px 18px;font-size:13px;color:var(--ink3)}
+
+/* mismos valores que --cifra-bad / --cifra-bad-soft */
+:root{--bad:#9B2C20;--bad-soft:#F5DEDA}
+.topline{display:flex;justify-content:space-between;align-items:flex-end}
+.count{font-size:12px;color:var(--ink3);border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:5px 12px;font-weight:500}
+.help{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink3);margin:20px 0 4px}
+.help svg{color:var(--brand)}
+.sect{display:flex;align-items:center;gap:10px;margin:22px 0 14px}
+.sect h3{font-size:21px;font-weight:700}
+.sect span{font-size:15px;color:var(--ink3);border-left:1.5px solid var(--line);padding-left:10px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.m{display:flex;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:0 1px 3px rgba(16,20,37,.06);min-height:150px}
+.m .side{width:104px;flex:none;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--brand-soft) 70%,var(--surface));color:var(--brand)}
+.m .side div{width:54px;height:54px;border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(21,80,224,.12)}
+.m .body{flex:1;padding:16px 18px;position:relative;display:flex;flex-direction:column}
+.m .tools{position:absolute;top:14px;right:14px;display:flex;gap:8px;color:var(--ink3)}
+.m .v{font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.m .v small{font-size:17px;color:var(--ink3);font-weight:500;margin-left:2px}
+.m .q{font-size:15px;font-weight:600;color:var(--ink);margin-top:6px;padding-right:50px}
+.m .n{font-size:12px;color:var(--ink3);margin-top:2px}
+.m .pills{display:flex;gap:6px;margin-top:auto;padding-top:12px}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+.d{font-size:12px;padding:3px 10px;border-radius:99px;font-variant-numeric:tabular-nums;font-weight:600}
+.d.up{background:var(--good-soft);color:var(--good)}
+.d.down{background:var(--bad-soft);color:var(--bad)}
+.ex{font-size:12px;color:var(--ink3);margin-top:14px}
+</style></head><body>
+<div class="banner"><h1>Propuesta · Métricas financieras</h1>
+  <p>Misma pantalla y mismas métricas, con el estilo nuevo. Las cifras son de ejemplo.</p></div>
+<div class="app">
+  <aside>
+    <div class="logo"><i></i>Cifra</div>
+    <div class="grp">Tableros</div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></svg><span>Panel de Control</span></div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="m19 9-5 5-4-4-3 3" /></svg><span>Resultados</span></div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="M7 21h10" /><path d="M12 3v18" /><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg><span>Posición Financiera</span></div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg><span>Flujo</span></div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /><path d="m2 16 6 6" /><circle cx="16" cy="9" r="2.9" /><circle cx="6" cy="5" r="3" /></svg><span>Cobranza</span></div>
+    <div class="it on"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg><span>Métricas financieras</span></div>
+    <div class="grp">Centro de datos</div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></svg><span>Ingesta</span></div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg><span>Control de cargas</span></div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></svg><span>Qué pasó</span></div>
+    <div class="grp">Administración</div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg><span>Clientes</span></div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg><span>Configuración</span></div>
+    <div class="it"><svg class="ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 2 1.88 1.88" /><path d="M14.12 3.88 16 2" /><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" /><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" /><path d="M12 20v-9" /><path d="M6.53 9C4.6 8.8 3 7.1 3 5" /><path d="M6 13H2" /><path d="M3 21c0-2.1 1.7-3.9 3.8-4" /><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" /><path d="M22 13h-4" /><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" /></svg><span>Errores del portal</span></div>
+  </aside>
+  <main>
+    <div class="topline"><h2 class="page">Métricas financieras</h2><span class="count">8 de 8 con dato este mes (ejemplo)</span></div>
+    <div class="tabs"><div class="tab on">Favoritos</div><div class="tab">Márgenes</div><div class="tab">Retorno</div><div class="tab">Eficiencia</div><div class="tab">Liquidez</div><div class="tab">Solvencia</div><div class="tab">Gestión</div></div>
+    <div class="filters">
+      <div class="f"><label>Temporalidad</label><div>Mes (M)</div></div>
+      <div class="f"><label>Periodo</label><div>Nov-2026</div></div>
+      <div class="f"><label>Comparable</label><div>Mes anterior (MoM)</div></div>
+      <div class="f"><label>Unidades</label><div>Exacto</div></div>
+    </div>
+    <p class="help"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg>Marca con una estrella cualquier métrica o gráfico para personalizar este panel.</p>
+    <div class="sect"><h3>Favoritos</h3><span class="num">Nov-2026</span></div>
+    <div class="mgrid">
+      <article class="m"><div class="side"><div><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="19" x2="5" y1="5" y2="19" /> <circle cx="6.5" cy="6.5" r="2.5" /> <circle cx="17.5" cy="17.5" r="2.5" /> </svg></div></div>
+        <div class="body"><div class="tools"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></div>
+          <div class="v">11.1<small>%</small></div>
+          <div class="q">¿Somos rentables en la operación?</div><div class="n">Margen EBITDA</div>
+          <div class="pills"><span class="tag">Márgenes</span><span class="d up">+1.1% vs mes anterior</span></div>
+        </div></article>
+      <article class="m"><div class="side"><div><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="19" x2="5" y1="5" y2="19" /> <circle cx="6.5" cy="6.5" r="2.5" /> <circle cx="17.5" cy="17.5" r="2.5" /> </svg></div></div>
+        <div class="body"><div class="tools"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></div>
+          <div class="v">8.8<small>%</small></div>
+          <div class="q">¿Cuánto beneficio final deja cada venta?</div><div class="n">Margen Neto</div>
+          <div class="pills"><span class="tag">Márgenes</span><span class="d up">+0.8% vs mes anterior</span></div>
+        </div></article>
+      <article class="m"><div class="side"><div><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z" /> <path d="M2 9v1c0 1.1.9 2 2 2h1" /> <path d="M16 11h.01" /> </svg></div></div>
+        <div class="body"><div class="tools"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></div>
+          <div class="v">22.2<small>%</small></div>
+          <div class="q">¿El capital invertido está generando valor?</div><div class="n">ROIC (Retorno sobre Capital Invertido)</div>
+          <div class="pills"><span class="tag">Retorno</span><span class="d up">+2.2% vs mes anterior</span></div>
+        </div></article>
+      <article class="m"><div class="side"><div><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z" /> <path d="M2 9v1c0 1.1.9 2 2 2h1" /> <path d="M16 11h.01" /> </svg></div></div>
+        <div class="body"><div class="tools"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></div>
+          <div class="v">33.3<small>%</small></div>
+          <div class="q">¿Qué retorno obtienen los accionistas?</div><div class="n">ROE (Retorno sobre Capital)</div>
+          <div class="pills"><span class="tag">Retorno</span><span class="d down">−3.3% vs mes anterior</span></div>
+        </div></article>
+      <article class="m"><div class="side"><div><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /> </svg></div></div>
+        <div class="body"><div class="tools"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></div>
+          <div class="v">1.11<small>x</small></div>
+          <div class="q">¿Cuántas ventas produce cada peso en activos?</div><div class="n">Rotación de Activos</div>
+          <div class="pills"><span class="tag">Eficiencia</span><span class="d up">+1.1% vs mes anterior</span></div>
+        </div></article>
+      <article class="m"><div class="side"><div><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" /> </svg></div></div>
+        <div class="body"><div class="tools"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></div>
+          <div class="v">1.88<small>x</small></div>
+          <div class="q">¿Podemos cubrir las obligaciones de corto plazo?</div><div class="n">Razón Circulante</div>
+          <div class="pills"><span class="tag">Liquidez</span><span class="d up">+0.8% vs mes anterior</span></div>
+        </div></article>
+      <article class="m"><div class="side"><div><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></div></div>
+        <div class="body"><div class="tools"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></div>
+          <div class="v">2.22<small>x</small></div>
+          <div class="q">¿Qué tan sensible es la utilidad a las ventas?</div><div class="n">Apalancamiento Operativo</div>
+          <div class="pills"><span class="tag">Solvencia</span><span class="d down">−2.2% vs mes anterior</span></div>
+        </div></article>
+      <article class="m"><div class="side"><div><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /> </svg></div></div>
+        <div class="body"><div class="tools"><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /> </svg><svg class="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></div>
+          <div class="v">11.1<small>%</small></div>
+          <div class="q">¿A qué ritmo están creciendo los ingresos?</div><div class="n">Crecimiento de Ingresos</div>
+          <div class="pills"><span class="tag">Gestión</span><span class="d up">+1.1% vs mes anterior</span></div>
+        </div></article>
+    </div>
+    <p class="ex">Cifras de ejemplo, solo para mostrar el diseño.</p>
+  </main>
+</div>
+<div class="notes">
+  <h4>Qué cambia en Métricas financieras (mismo contenido, mismas 8 métricas destacadas)</h4>
+  <ol>
+    <li><b>Tarjeta horizontal tipo Monthly</b>: a la izquierda un ícono por categoría; a la derecha la cifra grande, la pregunta, el nombre de la métrica y dos píldoras (categoría y cambio).</li>
+    <li><b>Sin fondos verde, ámbar ni rojo por categoría.</b> Hoy Márgenes es verde, Eficiencia ámbar y Solvencia rojo. Por regla de marca esos colores son solo para estado, así que todas las tarjetas van en blanco con detalle cobalto.</li>
+    <li><b>Verde o rojo solo en la píldora del cambio</b>: verde si la métrica mejoró y rojo si empeoró, como hoy.</li>
+    <li><b>Encabezado de sección</b> «Favoritos | Nov-2026», igual que en las tarjetas de Resultados.</li>
+    <li>Se conservan la estrella para favoritos, el botón de información y las pestañas por categoría.</li>
+  </ol>
+</div>
+<script>if(location.hash==='#titillium'){document.documentElement.classList.add('ti-all');document.querySelector('.banner p').textContent+=' Versión con Titillium Web.';}</script>
+</body></html>
