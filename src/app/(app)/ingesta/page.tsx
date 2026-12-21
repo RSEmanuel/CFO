@@ -42,7 +42,7 @@ type DetectPreview = {
 };
 
 function isAcceptedFile(name: string): boolean {
-  return /\.(xlsx|xlsm|csv|txt)$/i.test(name);
+  return /\.(xlsx|xlsm|xls|csv|txt)$/i.test(name);
 }
 
 const SOURCE_KEYS: Record<string, string> = {
@@ -296,7 +296,7 @@ export default function IngestaPage() {
               id="file-input"
               type="file"
               multiple
-              accept=".xlsx,.xlsm,.csv,.txt"
+              accept=".xlsx,.xlsm,.xls,.csv,.txt"
               className="hidden"
               onChange={(event) => takeFiles(event.target.files)}
             />

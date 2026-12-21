@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { cellText, inferPeriodFromText, normalizeToken } from "@/services/ingest/cells";
 import { COMPAC_AUXILIAR_PROFILE, COMPAC_BALANZA_PROFILE, COMPAC_FLUJO_EFECTIVO_PROFILE, COMPAC_POLIZAS_PROFILE, MASTER_BALANZA_PROFILE } from "@/services/ingest/builtinProfiles";
 import { getIngestLimits, validateIngestFile } from "@/services/ingest/limits";
-import { hojaLegible, leerDocumento, NOTA_SOLO_EXCEL, type HojaLegible } from "@/services/ingest/loaders";
+import { avisoFormatoNoSoportado, hojaLegible, leerDocumento, type HojaLegible } from "@/services/ingest/loaders";
 import type {
   DetectResult,
   DocumentoLeido,
@@ -253,10 +253,10 @@ export async function detectDocument(
             : masterStructure
               ? "Plantilla de Cifra: Cifra guardará cada hoja que traiga datos."
               : general.note;
-  // Las pólizas y la plantilla de Cifra solo se leen desde Excel por ahora.
-  const soloExcel =
-    doc.formato !== "xlsx" && (documentType === "diarios_polizas" || documentType === "master_workbook");
-  const nota = soloExcel ? `${NOTA_SOLO_EXCEL.charAt(0).toUpperCase()}${NOTA_SOLO_EXCEL.slice(1)}.` : flujoNote;
+  // Pólizas y plantilla de Cifra se leen del archivo crudo y no todo formato les sirve.
+  const avisoFormato = avisoFormatoNoSoportado(doc.formato, documentType);
+  const soloExcel = avisoFormato !== null;
+  const nota = avisoFormato ? `${avisoFormato.charAt(0).toUpperCase()}${avisoFormato.slice(1)}.` : flujoNote;
   return {
     detectionId: randomUUID(),
     sha256,
