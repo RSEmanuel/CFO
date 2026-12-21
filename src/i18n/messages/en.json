@@ -51,7 +51,7 @@
     "position": "Financial Position",
     "cashflow": "Cash Flow",
     "collections": "Collections",
-    "metrics": "Financial metrics",
+    "metrics": "Financial health",
     "control": "Control Panel",
     "ingest": "Ingest",
     "simulator": "What-If Simulator",
@@ -59,7 +59,10 @@
     "loadControl": "Load history",
     "errorLog": "Portal errors",
     "clients": "Clients",
-    "whatHappened": "What happened"
+    "whatHappened": "What happened",
+    "groupBoards": "Dashboards",
+    "groupData": "Data center",
+    "groupAdmin": "Administration"
   },
   "auth": {
     "title": "Sign in",
@@ -204,7 +207,7 @@
     "verticalAnalysis": "Vertical analysis",
     "pctOfRevenue": "% of sales",
     "others": "Other",
-    "goToCatalog": "Open financial metrics",
+    "goToCatalog": "Open Financial health",
     "cost": "Cost",
     "expense": "Expense",
     "ebitda": "EBITDA",
@@ -1115,7 +1118,7 @@
     "title": "Executive Control Panel",
     "emptyTitle": "Your Control Panel is empty",
     "emptyMessage": "Pin KPIs, charts and tables with the star in any module to build your executive view here.",
-    "emptyCta": "Open financial metrics",
+    "emptyCta": "Open Financial health",
     "emptyCtaResults": "Go to Results",
     "emptyCtaFlujo": "Go to Cash Flow",
     "emptyCtaCobranza": "Go to Receivables",
@@ -1343,7 +1346,7 @@
     "eyebrow": "Financial intelligence",
     "available": "{count} of {total} with data this month",
     "retry": "Retry",
-    "highlights": "Favorites",
+    "highlights": "Your favorites",
     "customizeHelp": "Star any metric or chart to customize this panel.",
     "favorites": "Favorite metrics",
     "none": "No metrics are available for the selected cutoff.",
@@ -1360,12 +1363,12 @@
     "amount": "Amount ($)",
     "percentage": "Percentage (%)",
     "categories": {
-      "margenes": "Margins",
+      "margenes": "Profit",
       "retorno": "Returns",
-      "eficiencia": "Efficiency",
-      "liquidez": "Liquidity",
-      "solvencia": "Solvency",
-      "gestion": "Management"
+      "eficiencia": "Asset use",
+      "liquidez": "Cash",
+      "solvencia": "Debt",
+      "gestion": "Growth"
     },
     "units": {
       "pct": "%",

@@ -72,13 +72,14 @@ Los tres colores de señal juntos nunca pasan del 2% de una pantalla.
 
 ## 4. Tipografía
 
-Dos familias (next/font/google, self-hosted). Decisión del dueño (2026-12-21): **Manrope** en todo el
-portal.
+Dos familias (next/font/google, self-hosted). Decisión del dueño (2026-12-21, propuesta de diseño):
+**Titillium Web** en todo el portal (antes Manrope).
 
-- **Manrope** (`--cifra-font-sans`, pesos 400, 500, 600 y 700) para todo lo que se lee y todo lo que
+- **Titillium Web** (`--cifra-font-sans`, pesos 400, 600 y 700) para todo lo que se lee y todo lo que
   se cuenta: UI, nav, cuerpo, copy, títulos de módulo (`.cifra-page-title`, 600), etiquetas y cifras.
-  `--cifra-font-mono` apunta a Manrope; las cifras se distinguen por los dígitos tabulares, no por
-  otra familia.
+  `--cifra-font-mono` apunta a Titillium Web; las cifras se distinguen por los dígitos tabulares, no
+  por otra familia. Sus dígitos ya miden lo mismo de ancho; aun así usa `.cifra-num`.
+  Titillium Web **no tiene peso 500**: un `font-medium` se ve como 400. Para énfasis usa 600.
 - **Cormorant Garamond** (`--cifra-font-serif`, peso 500) solo para titulares editoriales de la
   landing (hero y encabezados de sección) con tracking negativo.
 

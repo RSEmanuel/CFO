@@ -2,8 +2,10 @@
 
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
+import { ChartHeading } from "@/components/charts/ChartHeading";
+import { TrendingUp } from "lucide-react";
 import { useLocale } from "@/context/LocaleContext";
-import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_CLEAN, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import {
   periodLabel,
@@ -11,10 +13,9 @@ import {
   TREND_WINDOW_MONTHS,
   type MonthlyFinancials,
 } from "@/services/financialDataTransformer";
-import { formatAxisTick, formatCompactAxis, formatMxn, type DisplayUnits } from "@/services/money";
+import { formatCompactAxis, formatMxn, type DisplayUnits } from "@/services/money";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  CartesianGrid,
   LabelList,
   Line,
   LineChart,
@@ -40,11 +41,14 @@ type TrendDatum = {
 
 const TOOLTIP_STYLE = CHART_TOOLTIP;
 
-/** Paleta local ingreso/costo (no usa CHART.clay/coral: esos alimentan HeroLine y otros). */
-const INGRESO_LINE = "var(--cifra-good)";
-const INGRESO_LABEL = "var(--cifra-good)";
-const COSTO_LINE = "var(--cifra-bad)";
-const COSTO_LABEL = "var(--cifra-bad)";
+/**
+ * Ingreso en cobalto y costo en grafito (propuesta de diseño): verde y rojo son solo para estado
+ * (AGENTS.md), y aquí ninguna de las dos líneas es una alerta. Las etiquetas por punto se quedan.
+ */
+const INGRESO_LINE = "var(--cifra-brand)";
+const INGRESO_LABEL = "var(--cifra-brand)";
+const COSTO_LINE = "var(--cifra-ink-3)";
+const COSTO_LABEL = "var(--cifra-ink-3)";
 
 function seriesNumbers(data: TrendDatum[], key: "ingreso" | "costo"): Array<number | null> {
   return data.map((datum) => {
@@ -100,7 +104,8 @@ function isLocalValley(values: Array<number | null>, index: number): boolean {
 }
 
 const CHART_HEIGHT = 340;
-const CHART_MARGIN = { top: 32, right: 36, left: 8, bottom: 28 } as const;
+// Sin eje Y, el margen izquierdo evita que se corte la primera etiqueta del eje X.
+const CHART_MARGIN = { top: 32, right: 36, left: 28, bottom: 28 } as const;
 const SERIES_CLOSE_RATIO = 0.18;
 const SERIES_VERY_CLOSE_RATIO = 0.08;
 
@@ -265,7 +270,7 @@ function TrendPointLabel({
 
 export function TendenciaIngresosCostosChart({
   rows,
-  units,
+  // units ya no se usa: sin eje Y, cada punto lleva su cifra compacta.
   endPeriod,
 }: TendenciaIngresosCostosChartProps) {
   const { t } = useLocale();
@@ -316,9 +321,7 @@ export function TendenciaIngresosCostosChart({
       {(toggle, expanded) => (
       <>
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3 pr-10">
-        <div>
-          <h2 className="font-sans text-xl font-semibold text-foreground">{t("widgets.trendTitle")}</h2>
-        </div>
+        <ChartHeading icon={TrendingUp} title={t("widgets.trendTitle")} />
         <div className="flex items-center gap-2">
           <FavoriteStarButton widgetId="chart-ingresos-costos" label={t("widgets.trendTitle")} />
           <ul className="flex items-center gap-4 text-xs text-muted-foreground">
@@ -337,23 +340,16 @@ export function TendenciaIngresosCostosChart({
       <div ref={chartBoxRef} className={cn("w-full min-w-0", expanded ? "min-h-0 flex-1" : "h-[340px]")}>
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={CHART_MARGIN}>
-            <CartesianGrid vertical={false} stroke={CHART_AXIS.stroke} strokeDasharray="3 3" />
+            {/* Sin cuadrícula ni eje Y: el valor ya va escrito en cada punto. */}
             <XAxis
               dataKey="label"
               interval={narrow ? "preserveStartEnd" : 0}
               minTickGap={narrow ? 12 : 5}
               tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-              axisLine={{ stroke: CHART_AXIS.stroke }}
+              axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
               tickLine={false}
             />
-            <YAxis
-              width={64}
-              domain={[0, (dataMax: number) => (Number.isFinite(dataMax) ? dataMax * 1.18 : 0)]}
-              tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={(value: number) => formatAxisTick(value, units)}
-            />
+            <YAxis hide domain={[0, (dataMax: number) => (Number.isFinite(dataMax) ? dataMax * 1.18 : 0)]} />
             <Tooltip
               cursor={{ stroke: CHART.beigeDeep, strokeWidth: 1 }}
               contentStyle={TOOLTIP_STYLE}
@@ -385,7 +381,7 @@ export function TendenciaIngresosCostosChart({
               dataKey="costo"
               name={t("resultados.cost")}
               stroke={COSTO_LINE}
-              strokeWidth={2.5}
+              strokeWidth={2}
               dot={{ r: 3.5, fill: "var(--cifra-surface)", stroke: COSTO_LINE, strokeWidth: 2 }}
               activeDot={{ r: 6, fill: "var(--cifra-surface)", stroke: COSTO_LINE, strokeWidth: 2 }}
               isAnimationActive={false}

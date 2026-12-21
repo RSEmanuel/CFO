@@ -1,7 +1,7 @@
 "use client";
 
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
-import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_CLEAN, CHART_TOOLTIP, CHART_VALUE_LABEL } from "@/lib/chart-theme";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 import { periodLabel } from "@/services/financialDataTransformer";
@@ -12,7 +12,7 @@ import {
 } from "@/services/flujoTransformer";
 import { formatAxisTick, type DisplayUnits } from "@/services/money";
 import { useMemo } from "react";
-import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, Cell, LabelList, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const TOOLTIP_STYLE = CHART_TOOLTIP;
 
@@ -76,26 +76,25 @@ function ActividadCard({ family, periodo, units }: { family: FlujoActividadFamil
             <div className={cn("min-w-0 lg:w-[65%]", expanded && "flex flex-1 flex-col")}>
               <div className={cn("w-full", expanded ? "min-h-[240px] flex-1" : "h-[240px]")}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={family.points} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
+                  <BarChart data={family.points} margin={{ top: 22, right: 8, left: 8, bottom: 0 }}>
                     <XAxis
                       dataKey="label"
                       tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-                      axisLine={{ stroke: CHART_AXIS.stroke }}
+                      axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                       tickLine={false}
                     />
-                    <YAxis
-                      width={64}
-                      tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-                      axisLine={false}
-                      tickLine={false}
-                      tickFormatter={(value: number) => formatAxisTick(value, units)}
-                    />
+                    {/* Sin eje Y: cada barra lleva su cifra; si hay meses negativos, se marca el cero. */}
+                    <YAxis hide />
+                    {family.points.some((point) => point.value < 0) ? (
+                      <ReferenceLine y={0} stroke="var(--cifra-ink-3)" strokeDasharray="3 3" />
+                    ) : null}
                     <Tooltip
                       cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }}
                       contentStyle={TOOLTIP_STYLE}
                       formatter={(value) => [formatAxisTick(Number(value), units), familyTitle]}
                     />
-                    <Bar dataKey="value" name={familyTitle} maxBarSize={28} radius={[4, 4, 0, 0]}>
+                    <Bar dataKey="value" name={familyTitle} maxBarSize={28} radius={CHART_CLEAN.barRadius}>
+                      <LabelList dataKey="value" position="top" formatter={(value: unknown) => formatAxisTick(Number(value), units)} {...CHART_VALUE_LABEL} />
                       {family.points.map((point) => (
                         <Cell key={point.periodo} fill={point.value >= 0 ? CHART.clay : CHART.coral} />
                       ))}

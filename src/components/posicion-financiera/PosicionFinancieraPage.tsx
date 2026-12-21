@@ -66,7 +66,7 @@ export function PosicionFinancieraPage() {
       <Tabs value={tab} onValueChange={(value) => setTab(value as TabValue)}>
         <div className="sticky top-0 z-20 -mx-4 -mt-4 bg-background px-4 pb-4 pt-4 md:-mx-6 md:-mt-6 md:px-6 md:pt-6">
           <p className="mb-2 cifra-page-title">{t("nav.position")}</p>
-          <TabsList className="cifra-section-tabs flex-nowrap gap-7 overflow-x-auto">
+          <TabsList className="cifra-section-tabs flex-nowrap gap-2 overflow-x-auto">
             {TABS.map((item) => (
               <TabsTrigger
                 key={item.value}

@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useDashboardData } from "@/context/DashboardDataContext";
 import { useLocale } from "@/context/LocaleContext";
+import { useSession } from "@/context/SessionContext";
+import { monthLabelKey } from "@/i18n/format";
 import { useFavorites } from "@/context/FavoritesContext";
 import { useMetricsCatalog } from "@/hooks/use-metrics-catalog";
 import type { CatalogMetric, MetricCategory } from "@/services/financialEngine";
@@ -43,7 +45,7 @@ function MetricsGrid({
   comparable: MetricsFilters["comparable"];
 }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-4 lg:grid-cols-2">
       {metrics.map((metric) => (
         <CatalogMetricCard key={metric.id} metric={metric} comparable={comparable} />
       ))}
@@ -51,19 +53,32 @@ function MetricsGrid({
   );
 }
 
+/** Encabezado de sección: «Tus favoritas | Nov-2026», como el de las tarjetas de Resultados. */
+function SectionHeading({ title }: { title: string }) {
+  const { t } = useLocale();
+  const { anio, periodo } = useSession();
+  return (
+    <div className="flex items-center gap-2.5">
+      <h3 className="text-xl font-bold text-foreground">{title}</h3>
+      <span className="cifra-num border-l border-border pl-2.5 text-[15px] text-muted-foreground">
+        {`${t(monthLabelKey(periodo - 1)).slice(0, 3)}-${anio}`}
+      </span>
+    </div>
+  );
+}
+
 function CatalogSkeleton() {
   const { t } = useLocale();
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label={t("metrics.loading")}>
+    <div className="grid gap-4 lg:grid-cols-2" aria-label={t("metrics.loading")}>
       {Array.from({ length: 8 }, (_, index) => (
-        <div key={index} className="h-[238px] animate-pulse rounded-card border bg-card p-5 shadow-[var(--shadow-card)]">
-          <div className="flex justify-between">
-            <div className="h-4 w-8 rounded bg-muted" />
-            <div className="h-6 w-20 rounded-full bg-muted" />
+        <div key={index} className="flex h-[150px] animate-pulse overflow-hidden rounded-card border bg-card shadow-[var(--shadow-card)]">
+          <div className="cifra-metric-side w-20 sm:w-[104px]" />
+          <div className="flex-1 p-5">
+            <div className="h-8 w-1/4 rounded bg-muted" />
+            <div className="mt-3 h-4 w-3/5 rounded bg-muted" />
+            <div className="mt-8 h-6 w-2/5 rounded-full bg-muted" />
           </div>
-          <div className="mt-6 h-10 w-4/5 rounded bg-muted" />
-          <div className="mt-12 h-9 w-2/5 rounded bg-muted" />
-          <div className="mt-3 h-6 w-1/2 rounded-full bg-muted" />
         </div>
       ))}
     </div>
@@ -109,7 +124,8 @@ export function MetricsCatalog() {
 
   return (
     <div className="metrics-page space-y-5">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      {/* La cuenta de métricas va junto al título: a la derecha la tapaban los botones del encabezado. */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
         <div>
           <p className="cifra-page-title">{t("nav.metrics")}</p>
         </div>
@@ -167,15 +183,16 @@ export function MetricsCatalog() {
             {!hasCustomMetrics ? (
               <>
                 <p className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <Star className="mt-0.5 h-4 w-4 shrink-0 text-category-efficiencyFg" />
+                  <Star className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   {t("metrics.customizeHelp")}
                 </p>
+                <SectionHeading title={t("metrics.highlights")} />
                 <MetricsGrid metrics={highlights} comparable={filters.comparable} />
               </>
             ) : (
               <div className="space-y-4">
-                <h3 className="font-sans text-xl font-semibold">{t("metrics.favorites")}</h3>
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <SectionHeading title={t("metrics.favorites")} />
+                <div className="grid gap-4 lg:grid-cols-2">
                   {favoriteMetricIds.map((id) => {
                     const catalog = catalogByKey.get(id);
                     if (catalog) {

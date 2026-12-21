@@ -51,7 +51,7 @@
     "position": "Posición Financiera",
     "cashflow": "Flujo",
     "collections": "Cobranza",
-    "metrics": "Métricas financieras",
+    "metrics": "Salud financiera",
     "control": "Panel de Control",
     "ingest": "Ingesta",
     "simulator": "Simulador What-If",
@@ -59,7 +59,10 @@
     "loadControl": "Control de cargas",
     "errorLog": "Errores del portal",
     "clients": "Clientes",
-    "whatHappened": "Qué pasó"
+    "whatHappened": "Qué pasó",
+    "groupBoards": "Tableros",
+    "groupData": "Centro de datos",
+    "groupAdmin": "Administración"
   },
   "auth": {
     "title": "Iniciar sesión",
@@ -204,7 +207,7 @@
     "verticalAnalysis": "Análisis vertical",
     "pctOfRevenue": "% sobre ventas",
     "others": "Otros",
-    "goToCatalog": "Abrir métricas financieras",
+    "goToCatalog": "Abrir Salud financiera",
     "cost": "Costo",
     "expense": "Gasto",
     "ebitda": "EBITDA",
@@ -1115,7 +1118,7 @@
     "title": "Panel de Control Ejecutivo",
     "emptyTitle": "Tu Panel de Control está vacío",
     "emptyMessage": "Fija KPIs, gráficos y tablas con la estrella en cualquier módulo para construir tu vista ejecutiva aquí.",
-    "emptyCta": "Ir a métricas financieras",
+    "emptyCta": "Ir a Salud financiera",
     "emptyCtaResults": "Ir a Resultados",
     "emptyCtaFlujo": "Ir a Flujo",
     "emptyCtaCobranza": "Ir a Cobranza",
@@ -1343,7 +1346,7 @@
     "eyebrow": "Inteligencia financiera",
     "available": "{count} de {total} con dato este mes",
     "retry": "Reintentar",
-    "highlights": "Favoritos",
+    "highlights": "Tus favoritas",
     "customizeHelp": "Marca con una estrella cualquier métrica o gráfico para personalizar este panel.",
     "favorites": "Métricas favoritas",
     "none": "No hay métricas para el corte seleccionado.",
@@ -1360,12 +1363,12 @@
     "amount": "Monto ($)",
     "percentage": "Porcentaje (%)",
     "categories": {
-      "margenes": "Márgenes",
-      "retorno": "Retorno",
-      "eficiencia": "Eficiencia",
-      "liquidez": "Liquidez",
-      "solvencia": "Solvencia",
-      "gestion": "Gestión"
+      "margenes": "Ganancia",
+      "retorno": "Rendimiento",
+      "eficiencia": "Aprovechamiento",
+      "liquidez": "Caja",
+      "solvencia": "Deuda",
+      "gestion": "Crecimiento"
     },
     "units": {
       "pct": "%",

@@ -50,7 +50,7 @@
   --cifra-panel-heading-lh: 1.35;
   --cifra-panel-heading-tracking: -0.24px;
   --cifra-panel-heading-font: var(--cifra-font-sans);
-  --cifra-panel-heading-weight: 500;
+  --cifra-panel-heading-weight: 600; /* Titillium Web no tiene 500 */
 
   --cifra-body-large-size: 20px;
   --cifra-body-large-lh: 1.4;
@@ -65,19 +65,19 @@
 
   --cifra-nav-size: 15px;
   --cifra-nav-font: var(--cifra-font-sans);
-  --cifra-nav-weight: 500;
+  --cifra-nav-weight: 400;
 
   --cifra-eyebrow-size: 12px;
   --cifra-eyebrow-lh: 1.15;
   --cifra-eyebrow-transform: uppercase;
   --cifra-eyebrow-font: var(--cifra-font-mono);
-  --cifra-eyebrow-weight: 500;
+  --cifra-eyebrow-weight: 600;
 
   --cifra-mono-action-size: 16px;
   --cifra-mono-action-lh: 1.15;
   --cifra-mono-action-transform: uppercase;
   --cifra-mono-action-font: var(--cifra-font-mono);
-  --cifra-mono-action-weight: 500;
+  --cifra-mono-action-weight: 600;
 
   /* ---- Radio y sombra ---- */
   --cifra-radius:    10px;

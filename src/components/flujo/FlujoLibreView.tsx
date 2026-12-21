@@ -5,7 +5,7 @@ import { FavoriteStarButton } from "@/components/favorites/favorite-star-button"
 import { DataEmptyState, DataErrorState } from "@/components/data-empty-state";
 import { useLocale } from "@/context/LocaleContext";
 import { useFlujoLibre } from "@/hooks/use-flujo-libre";
-import { CHART, CHART_AXIS, WATERFALL_TONE, waterfallFigureColor, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, WATERFALL_TONE, waterfallFigureColor, CHART_TOOLTIP, CHART_CLEAN } from "@/lib/chart-theme";
 import type { FlujoLibreKind, FlujoLibreStep } from "@/services/flujoLibre";
 import { cn } from "@/lib/utils";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
@@ -34,6 +34,7 @@ type LibreLabelGeom = {
   x?: number | string;
   y?: number | string;
   width?: number | string;
+  height?: number | string;
   index?: number;
 };
 
@@ -161,17 +162,12 @@ export function FlujoLibreView({ periodo, units }: { periodo: string; units: Dis
                   dataKey="label"
                   interval={0}
                   tick={<WaterfallXTick longestWord={longestWord} />}
-                  axisLine={{ stroke: CHART_AXIS.stroke }}
+                  axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                   tickLine={false}
                   height={14 + TICK_LINE_HEIGHT * TICK_MAX_LINES}
                 />
-                <YAxis
-                  width={72}
-                  tick={{ fill: CHART_AXIS.tick, fontSize: 12, fontFamily: "var(--cifra-font-mono)" }}
-                  axisLine={false}
-                  tickLine={false}
-                  tickFormatter={(value: number) => formatAxisTick(value, units)}
-                />
+                {/* Sin eje Y: cada paso de la cascada lleva su cifra. */}
+                <YAxis hide />
                 <Tooltip
                   cursor={{ fill: "rgb(21 80 224 / 0.06)" }}
                   contentStyle={TOOLTIP_STYLE}
@@ -187,19 +183,22 @@ export function FlujoLibreView({ periodo, units }: { periodo: string; units: Dis
                   }}
                 />
                 <Bar dataKey="base" stackId="wf" fill="transparent" legendType="none" tooltipType="none" maxBarSize={72} />
-                <Bar dataKey="amount" stackId="wf" radius={[4, 4, 0, 0]} maxBarSize={72} isAnimationActive={false}>
+                <Bar dataKey="amount" stackId="wf" radius={CHART_CLEAN.barRadius} maxBarSize={72} isAnimationActive={false}>
                   {rows.map((row) => (
                     <Cell key={row.label} fill={kindColor(row.kind, row.signed)} />
                   ))}
                   <LabelList
                     position="top"
-                    content={({ x, y, width, index }: LibreLabelGeom) => {
+                    content={({ x, y, width, height, index }: LibreLabelGeom) => {
                       const row = index == null ? undefined : rows[index];
                       if (!row) return null;
+                      // Sin eje Y la cifra es la única lectura: siempre sobre el borde superior de la barra,
+                      // también cuando la barra es negativa (height < 0), para que no quede encima de ella.
+                      const top = Math.min(Number(y ?? 0), Number(y ?? 0) + Number(height ?? 0));
                       return (
                         <text
                           x={Number(x ?? 0) + Number(width ?? 0) / 2}
-                          y={Number(y ?? 0) - 6}
+                          y={top - 6}
                           textAnchor="middle"
                           fill={waterfallFigureColor(row.signed, "var(--cifra-ink-2)")}
                           fontSize={12}

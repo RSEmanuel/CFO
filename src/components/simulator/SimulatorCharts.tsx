@@ -2,7 +2,7 @@
 
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { useLocale } from "@/context/LocaleContext";
-import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP, CHART_CLEAN } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
 import {
@@ -15,7 +15,6 @@ import { useMemo, useState } from "react";
 import {
   Bar,
   BarChart,
-  CartesianGrid,
   Legend,
   ResponsiveContainer,
   Tooltip,
@@ -99,11 +98,10 @@ export function SimulatorCharts({ baseline, sim, units }: SimulatorChartsProps) 
         {view === "compare" ? (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={compareData} margin={{ top: 16, right: 12, left: 8, bottom: 0 }} barGap={6}>
-              <CartesianGrid vertical={false} stroke={CHART_AXIS.stroke} strokeDasharray="3 3" />
               <XAxis
                 dataKey="name"
                 tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-                axisLine={{ stroke: CHART_AXIS.stroke }}
+                axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                 tickLine={false}
               />
               <YAxis
@@ -119,18 +117,17 @@ export function SimulatorCharts({ baseline, sim, units }: SimulatorChartsProps) 
                 formatter={(value, name) => [formatMxn(Number(value)), name]}
               />
               <Legend verticalAlign="top" align="right" iconType="circle" wrapperStyle={{ fontSize: 12, paddingBottom: 12 }} />
-              <Bar dataKey="base" name={t("simulator.chart.base")} fill={CHART.mute} radius={[4, 4, 0, 0]} isAnimationActive={false} />
-              <Bar dataKey="sim" name={t("simulator.chart.simulated")} fill={CHART.clay} radius={[4, 4, 0, 0]} isAnimationActive={false} />
+              <Bar dataKey="base" name={t("simulator.chart.base")} fill={CHART.mute} radius={CHART_CLEAN.barRadius} isAnimationActive={false} />
+              <Bar dataKey="sim" name={t("simulator.chart.simulated")} fill={CHART.clay} radius={CHART_CLEAN.barRadius} isAnimationActive={false} />
             </BarChart>
           </ResponsiveContainer>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={tornadoData} layout="vertical" margin={{ top: 8, right: 24, left: 24, bottom: 0 }} barCategoryGap={10}>
-              <CartesianGrid horizontal={false} stroke={CHART_AXIS.stroke} strokeDasharray="3 3" />
               <XAxis
                 type="number"
                 tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-                axisLine={{ stroke: CHART_AXIS.stroke }}
+                axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                 tickLine={false}
                 tickFormatter={(value: number) => formatAxisTick(value, units)}
               />
@@ -148,8 +145,8 @@ export function SimulatorCharts({ baseline, sim, units }: SimulatorChartsProps) 
                 formatter={(value, name) => [formatMxn(Number(value)), name]}
               />
               <Legend verticalAlign="top" align="right" iconType="circle" wrapperStyle={{ fontSize: 12, paddingBottom: 12 }} />
-              <Bar dataKey="low" name={t("simulator.chart.driverMin")} fill={CHART.coral} radius={[0, 4, 4, 0]} isAnimationActive={false} />
-              <Bar dataKey="high" name={t("simulator.chart.driverMax")} fill={CHART.olive} radius={[0, 4, 4, 0]} isAnimationActive={false} />
+              <Bar dataKey="low" name={t("simulator.chart.driverMin")} fill={CHART.coral} radius={[0, 5, 5, 0]} isAnimationActive={false} />
+              <Bar dataKey="high" name={t("simulator.chart.driverMax")} fill={CHART.olive} radius={[0, 5, 5, 0]} isAnimationActive={false} />
             </BarChart>
           </ResponsiveContainer>
         )}

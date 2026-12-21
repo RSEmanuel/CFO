@@ -5,7 +5,7 @@ import { FavoriteStarButton } from "@/components/favorites/favorite-star-button"
 import { useLocale } from "@/context/LocaleContext";
 import { RESULTADOS_FAVORITE } from "@/services/favoritesRegistry";
 import { useCogsDesglose } from "@/hooks/use-cogs-desglose";
-import { CHART, COGS_STACK } from "@/lib/chart-theme";
+import { CHART, COGS_STACK, CHART_CLEAN } from "@/lib/chart-theme";
 import { nombreCuentaVisible } from "@/i18n/nombreVisible";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
@@ -186,7 +186,7 @@ export function CogsAnalisisCard({ periodo }: CogsAnalisisCardProps) {
             <div className={cn(expanded ? "min-h-[280px]" : "h-[280px]", "w-full min-w-0")}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
-                  <XAxis dataKey="name" tick={{ fill: CHART.mute, fontSize: 12 }} axisLine={{ stroke: CHART.mute, opacity: 0.3 }} tickLine={false} />
+                  <XAxis dataKey="name" tick={{ fill: CHART.mute, fontSize: 12 }} axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }} tickLine={false} />
                   <YAxis
                     domain={[0, 100]}
                     tick={{ fill: CHART.mute, fontSize: 12 }}
@@ -229,7 +229,7 @@ export function CogsAnalisisCard({ periodo }: CogsAnalisisCardProps) {
                     stackId="mix"
                     fill={COGS_STACK.utilidad}
                     isAnimationActive={false}
-                    radius={[4, 4, 0, 0]}
+                    radius={CHART_CLEAN.barRadius}
                   />
                 </BarChart>
               </ResponsiveContainer>

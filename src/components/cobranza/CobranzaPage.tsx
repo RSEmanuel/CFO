@@ -36,7 +36,7 @@ export function CobranzaPage() {
       <Tabs value={tab} onValueChange={(value) => setTab(value as CobranzaTab)}>
         <div>
           <p className="mb-2 cifra-page-title">{t("nav.collections")}</p>
-          <TabsList className="cifra-section-tabs flex-nowrap gap-7 overflow-x-auto">
+          <TabsList className="cifra-section-tabs flex-nowrap gap-2 overflow-x-auto">
             {COBRANZA_TABS.map((item) => (
               <TabsTrigger
                 key={item.value}
