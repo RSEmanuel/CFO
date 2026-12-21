@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(../fonts/fontsource-variable-manrope-5.3.2/files/manrope-latin-wght-normal.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:Titillium;src:url(../fonts/fontsource-titillium-web-5.3.1/files/titillium-web-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Titillium;src:url(../fonts/fontsource-titillium-web-5.3.1/files/titillium-web-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Titillium;src:url(../fonts/fontsource-titillium-web-5.3.1/files/titillium-web-latin-700-normal.woff2);font-weight:700}
+:root{--brand:#1550E0;--brand-soft:#DEE6FC;--paper:#F1F3FB;--surface:#fff;--ink:#101425;--ink2:#3B4260;--ink3:#646B85;--line:#D2D8EE;--line2:#E5E9F6;--good:#0D7350;--good-soft:#D9EDE5}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,sans-serif;background:var(--paper);color:var(--ink);width:1440px}
+.num{font-variant-numeric:tabular-nums}
+.banner{padding:28px 40px 8px}
+.banner h1{font-size:28px;font-weight:700}
+.banner p{color:var(--ink3);font-size:15px;margin-top:6px}
+.app{display:flex;margin:16px 40px 40px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+aside{width:230px;background:#F7F8FD;border-right:1px solid var(--line2);padding:20px 14px;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;margin-bottom:22px;padding-left:6px}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--brand);display:inline-flex;align-items:center;justify-content:center}
+.logo i:after{content:"";width:9px;height:13px;border:2px solid #fff;border-radius:50%}
+.grp{font-size:12px;color:var(--ink3);margin:18px 8px 6px;font-weight:500}
+.it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:15px;color:var(--ink2)}
+.it.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:inset 2px 0 0 var(--brand),0 1px 2px rgba(16,20,37,.05)}
+.it b{width:16px;height:16px;border:1.6px solid currentColor;border-radius:4px;opacity:.7}
+main{flex:1;padding:26px 30px 30px;min-width:0}
+h2.page{font-size:28px;font-weight:700;letter-spacing:-.3px}
+.tabs{display:flex;gap:8px;margin:16px 0 14px}
+.tab{padding:8px 16px;border-radius:8px;background:#F4F5FB;font-size:15px;color:var(--ink2)}
+.tab.on{background:var(--brand-soft);color:var(--ink);font-weight:600}
+.filters{display:flex;gap:14px;background:#F7F8FD;border:1px solid var(--line2);border-radius:10px;padding:12px 16px}
+.f{flex:1}.f label{font-size:13px;color:var(--ink2);display:block;margin-bottom:6px;font-weight:500}
+.f div{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between}
+.f div:after{content:"▾";color:var(--ink3)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{border:1px solid var(--line2);border-radius:12px;padding:14px 16px 0;box-shadow:0 1px 3px rgba(16,20,37,.06)}
+.kpi .row{display:flex;justify-content:space-between;align-items:baseline}
+.kpi .lbl{font-size:14px;color:var(--ink2);font-weight:500}
+.kpi .val{font-size:26px;font-weight:700}
+.kpi .val small{font-size:15px;color:var(--ink3);font-weight:500;margin-left:2px}
+.pill{display:inline-block;margin-top:6px;font-size:12px;padding:2px 8px;border-radius:99px;background:#F0F2F8;color:var(--ink2)}
+.pill.up{background:var(--good-soft);color:var(--good)}
+.kpi .bar{height:2px;margin:12px 0 0;background:var(--brand);opacity:.55;border-radius:2px}
+.card{border:1px solid var(--line2);border-radius:14px;padding:20px 22px 10px;margin-top:18px;box-shadow:0 1px 3px rgba(16,20,37,.05)}
+.ct{display:flex;align-items:center;gap:10px}
+.ct .ic{width:30px;height:30px;border-radius:8px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;color:var(--brand);font-weight:700}
+.ct h3{font-size:19px;font-weight:700;color:var(--ink)}
+.ct span{font-size:19px;color:var(--ink3);font-weight:400;border-left:1.5px solid var(--line);padding-left:10px}
+.sub{font-size:13px;color:var(--ink3);margin:4px 0 0 40px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin:10px 0 0 40px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{height:330px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.notes{margin:0 40px 40px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px;font-size:15px;line-height:1.6}
+.notes h4{font-size:17px;margin-bottom:6px}
+.notes ol{padding-left:20px}
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 40px 40px}
+.fs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.fs .tag{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.6px}
+.fs .t{font-size:30px;font-weight:700;margin:6px 0 10px}
+.fs .k{font-size:15px;color:var(--ink2)}
+.fs .n{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:10px}
+.ti{font-family:Titillium,sans-serif}
+.before{margin:0 40px 18px;font-size:13px;color:var(--ink3)}
+</style></head><body>
+<div class="banner">
+  <h1>Propuesta · gráficos y portal más limpios</h1>
+  <p>Inspirada en Monthly. Mismos tipos de gráfica, mismos textos y mismos colores de marca. Datos de la empresa de demostración.</p>
+</div>
+
+<div class="app">
+  <aside>
+    <div class="logo"><i></i>Cifra</div>
+    <div class="grp">Tableros</div>
+    <div class="it"><b></b>Panel de Control</div>
+    <div class="it on"><b></b>Resultados</div>
+    <div class="it"><b></b>Posición Financiera</div>
+    <div class="it"><b></b>Flujo</div>
+    <div class="it"><b></b>Cobranza</div>
+    <div class="it"><b></b>Métricas financieras</div>
+    <div class="grp">Centro de datos</div>
+    <div class="it"><b></b>Ingesta</div>
+    <div class="it"><b></b>Control de cargas</div>
+    <div class="it"><b></b>Qué pasó</div>
+    <div class="grp">Administración</div>
+    <div class="it"><b></b>Clientes</div>
+    <div class="it"><b></b>Configuración</div>
+    <div class="it"><b></b>Errores del portal</div>
+  </aside>
+  <main>
+    <h2 class="page">Resultados</h2>
+    <div class="tabs"><div class="tab on">Ingreso</div><div class="tab">Costo</div><div class="tab">Gasto</div><div class="tab">Estado de resultados</div><div class="tab">Estado Operativo</div><div class="tab">Presupuesto</div></div>
+    <div class="filters">
+      <div class="f"><label>Temporalidad</label><div>Mes</div></div>
+      <div class="f"><label>Periodo</label><div>Nov-2026</div></div>
+      <div class="f"><label>Comparable</label><div>Año anterior (YoY)</div></div>
+      <div class="f"><label>Unidades</label><div>K</div></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="row"><span class="lbl">Ingreso del mes</span><span class="val num">822<small>K</small></span></div><span class="pill up num">↑ 8.6%</span><div class="bar"></div></div>
+      <div class="kpi"><div class="row"><span class="lbl">Acumulado del año</span><span class="val num">7.77<small>M</small></span></div><span class="pill up num">↑ 12.6%</span><div class="bar"></div></div>
+      <div class="kpi"><div class="row"><span class="lbl">Mes anterior</span><span class="val num">789<small>K</small></span></div><span class="pill up num">↑ 4.2%</span><div class="bar"></div></div>
+      <div class="kpi"><div class="row"><span class="lbl">Promedio 3 meses</span><span class="val num">781<small>K</small></span></div><span class="pill up num">↑ 5.2%</span><div class="bar"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="ct"><div class="ic">↗</div><h3>Ingreso</h3><span>Tendencia</span></div>
+      <div class="sub num">Nov-26 · en miles de pesos (MXN)</div>
+      <div class="legend"><span><i style="background:var(--brand)"></i>Este año</span><span><i style="background:var(--brand-soft)"></i>Año pasado</span></div>
+      <div id="c1" class="chart"></div>
+    </div>
+
+    <div class="pair">
+      <div class="card">
+        <div class="ct"><div class="ic">↗</div><h3>Ingresos vs costos</h3></div>
+        <div class="sub">Últimos 12 meses · en miles de pesos (MXN)</div>
+        <div class="legend"><span><i style="background:var(--brand)"></i>Ingreso</span><span><i style="background:var(--ink3)"></i>Costo</span></div>
+        <div id="c2" class="chart"></div>
+      </div>
+      <div class="card">
+        <div class="ct"><div class="ic">▥</div><h3>Top 5 líneas de negocio</h3><span>Volumen de venta</span></div>
+        <div class="sub">Últimos 12 meses · en miles de pesos (MXN)</div>
+        <div class="legend"><span><i style="background:var(--brand)"></i>Ferretería (ejemplo)</span><span><i style="background:#9DB3F2"></i>Construcción ligera (ejemplo)</span></div>
+        <div id="c3" class="chart"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="notes">
+  <h4>Qué cambia en los gráficos (el tipo de gráfica no cambia)</h4>
+  <ol>
+    <li><b>Sin eje Y ni cuadrícula.</b> El valor va escrito sobre cada barra o punto y las unidades se dicen una vez en el subtítulo («en miles de pesos»). Queda solo la línea base.</li>
+    <li><b>Barras con esquinas redondeadas</b>, más anchas y con menos espacio entre ellas.</li>
+    <li><b>Año pasado en cobalto claro</b> y este año en cobalto sólido. El mes seleccionado se distingue sin colores extra.</li>
+    <li><b>Ingresos vs costos sin verde ni rojo</b>: ingreso en cobalto y costo en grafito. Por regla de marca, verde y rojo son solo para alertas con monto. Se conservan las etiquetas por punto.</li>
+    <li><b>Encabezado de tarjeta tipo Monthly</b>: ícono, título en negritas, «| subtítulo» y una línea con periodo y unidades.</li>
+    <li><b>Portal</b>: menú claro agrupado (Tableros · Centro de datos · Administración), pestañas tipo botón y KPIs con la cifra a la derecha y el cambio en una píldora.</li>
+  </ol>
+</div>
+
+<div class="fonts">
+  <div class="fs"><div class="tag">Actual · Manrope</div><div class="t">Resultados</div><div class="k">Ingreso del mes · Acumulado del año</div>
+    <div class="n">$111,111<br>$888,888</div></div>
+  <div class="fs ti"><div class="tag">Parecida a Monthly · Titillium Web</div><div class="t">Resultados</div><div class="k">Ingreso del mes · Acumulado del año</div>
+    <div class="n">$111,111<br>$888,888</div></div>
+</div>
+
+<script src="file:///home/user/CFO/node_modules/echarts/dist/echarts.min.js"></script>
+<script>
+const C={brand:'#1550E0',soft:'#DEE6FC',mid:'#9DB3F2',ink:'#101425',ink2:'#3B4260',ink3:'#646B85',line:'#D2D8EE'};
+const F='Manrope';
+const meses=['Dic-25','Ene-26','Feb-26','Mar-26','Abr-26','May-26','Jun-26','Jul-26','Ago-26','Sep-26','Oct-26','Nov-26'];
+const este=[802,619,638,683,688,707,698,689,707,733,789,822];
+const pasado=[770,560,575,405,630,650,640,630,655,680,725,757];
+const costo=[529,409,421,451,454,467,461,455,467,484,521,543];
+const base={animation:false,textStyle:{fontFamily:F},grid:{left:8,right:8,top:30,bottom:28,containLabel:false},
+ xAxis:{type:'category',data:meses,axisTick:{show:false},axisLine:{lineStyle:{color:C.ink,width:1.2}},axisLabel:{color:C.ink3,fontSize:12,fontFamily:F}},
+ yAxis:{type:'value',show:false,splitLine:{show:false}}};
+const lbl=(pos,color)=>({show:true,position:pos,color,fontSize:11,fontFamily:F,fontWeight:500});
+echarts.init(document.getElementById('c1'),null,{renderer:'svg'}).setOption({...base,
+ series:[
+  {type:'bar',data:pasado,barWidth:'30%',barGap:'12%',itemStyle:{color:C.soft,borderRadius:[5,5,0,0]}},
+  {type:'bar',data:este.map((v,i)=>i===11?{value:v,itemStyle:{color:C.brand}}:v),barWidth:'30%',itemStyle:{color:'#5A84EA',borderRadius:[5,5,0,0]},label:lbl('top',C.ink2)}
+ ]});
+echarts.init(document.getElementById('c2'),null,{renderer:'svg'}).setOption({...base,grid:{left:34,right:26,top:30,bottom:28},
+ xAxis:{...base.xAxis,boundaryGap:false,axisLabel:{...base.xAxis.axisLabel,fontSize:11,interval:1}},
+ yAxis:{type:'value',show:false,min:300},
+ series:[
+  {type:'line',data:este,smooth:.35,symbol:'circle',symbolSize:5,showSymbol:true,lineStyle:{color:C.brand,width:2.5},itemStyle:{color:C.brand},label:lbl('top',C.brand)},
+  {type:'line',data:costo,smooth:.35,symbol:'circle',symbolSize:5,lineStyle:{color:C.ink3,width:2},itemStyle:{color:C.ink3},label:lbl('bottom',C.ink3)}
+ ]});
+const fer=este.map(v=>Math.round(v*.656)), con=este.map((v,i)=>v-fer[i]);
+echarts.init(document.getElementById('c3'),null,{renderer:'svg'}).setOption({...base,
+ xAxis:{...base.xAxis,axisLabel:{...base.xAxis.axisLabel,fontSize:11,interval:1}},
+ series:[
+  {type:'bar',stack:'t',data:fer,barWidth:'58%',itemStyle:{color:C.brand}},
+  {type:'bar',stack:'t',data:con,itemStyle:{color:C.mid,borderRadius:[5,5,0,0]},label:{...lbl('top',C.ink2),formatter:p=>este[p.dataIndex]}}
+ ]});
+</script>
+</body></html>
