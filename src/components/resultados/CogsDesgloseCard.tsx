@@ -76,7 +76,6 @@ export function CogsDesgloseCard({ periodo, units }: CogsDesgloseCardProps) {
           <div className="mb-1 flex flex-wrap items-start justify-between gap-3 pr-10">
             <div>
               <h3 className="font-sans text-lg font-medium text-foreground">{t("resultados.cogs.title")}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{t("resultados.cogs.help")}</p>
             </div>
             <div className="flex items-center gap-1">
               <FavoriteStarButton widgetId="chart-cogs-desglose" label={t("resultados.cogs.title")} />
@@ -92,7 +91,7 @@ export function CogsDesgloseCard({ periodo, units }: CogsDesgloseCardProps) {
               <BarChart data={items} layout="vertical" margin={{ top: 4, right: 12, bottom: 4, left: 4 }}>
                 <XAxis
                   type="number"
-                  tick={{ fill: CHART.mute, fontSize: 11 }}
+                  tick={{ fill: CHART.mute, fontSize: 12 }}
                   tickFormatter={(value: number) => formatAxisTick(Number(value), units)}
                   axisLine={{ stroke: CHART.mute, opacity: 0.3 }}
                   tickLine={false}

@@ -1,7 +1,7 @@
 "use client";
 
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
-import { CHART, CHART_AXIS } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 import { periodLabel } from "@/services/financialDataTransformer";
@@ -14,12 +14,7 @@ import { formatAxisTick, type DisplayUnits } from "@/services/money";
 import { useMemo } from "react";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 function signedTick(value: number, units: DisplayUnits): string {
   const tick = formatAxisTick(Math.abs(value), units);
@@ -84,7 +79,7 @@ function ActividadCard({ family, periodo, units }: { family: FlujoActividadFamil
                   <BarChart data={family.points} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
                     <XAxis
                       dataKey="label"
-                      tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+                      tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
                       axisLine={{ stroke: CHART_AXIS.stroke }}
                       tickLine={false}
                     />

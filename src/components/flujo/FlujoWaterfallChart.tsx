@@ -4,7 +4,7 @@ import { ChartDownloadButton } from "@/components/charts/ChartDownloadButton";
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { useLocale } from "@/context/LocaleContext";
 import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
-import { CHART, CHART_AXIS, WATERFALL_TONE, waterfallFigureColor } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, WATERFALL_TONE, waterfallFigureColor, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import {
   buildFlujoWaterfall,
@@ -25,12 +25,7 @@ import {
   YAxis,
 } from "recharts";
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 const WINDOW_OPTIONS: Array<{ value: FlujoWaterfallWindow; labelKey: string }> = [
   { value: "month", labelKey: "filters.month" },
@@ -146,7 +141,7 @@ export function FlujoWaterfallChart({
                 <XAxis
                   dataKey="label"
                   interval={0}
-                  tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+                  tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
                   axisLine={{ stroke: CHART_AXIS.stroke }}
                   tickLine={false}
                 />
@@ -187,7 +182,7 @@ export function FlujoWaterfallChart({
                           y={Number(y ?? 0) - 6}
                           textAnchor="middle"
                           fill={waterfallFigureColor(row.value, CHART_AXIS.tick)}
-                          fontSize={11}
+                          fontSize={12}
                           className="financial-nums"
                         >
                           {formatOneDecimal(row.value, units)}

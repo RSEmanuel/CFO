@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { AppProviders } from "@/components/app-providers";
 import { Cormorant_Garamond, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import type { ReactNode } from "react";
+import { TemaClaro } from "@/components/tema-claro";
+import { SCRIPT_TEMA_CLARO } from "@/lib/tema";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -35,7 +37,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="es" className={fontVars} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA_CLARO }} />
+      </head>
       <body className={`${fontVars} font-sans antialiased tracking-[-0.01em]`}>
+        <TemaClaro />
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

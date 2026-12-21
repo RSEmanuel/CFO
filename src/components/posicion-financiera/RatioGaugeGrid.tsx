@@ -124,7 +124,7 @@ function RatioBullet({
               <XAxis
                 type="number"
                 domain={[0, scaleMax]}
-                tick={{ fill: CHART_VARS.mute, fontSize: 10 }}
+                tick={{ fill: CHART_VARS.mute, fontSize: 12 }}
                 axisLine={{ stroke: CHART_VARS.axis }}
                 tickLine={false}
                 className="financial-nums"
@@ -191,7 +191,6 @@ export function RatioGaugeGrid({ nodes, yearKey, loading, empty }: RatioGaugeGri
         <h2 className="mt-1 font-sans text-xl font-medium tracking-tight text-foreground">
           {t("posicionFinanciera.gauges.title")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("posicionFinanciera.gauges.help")}</p>
       </div>
       {loading ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

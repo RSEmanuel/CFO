@@ -185,7 +185,6 @@ export function AntiguedadCard() {
           <div className="flex flex-wrap items-start justify-between gap-3 pr-10">
             <div>
               <h2 className="font-sans text-lg font-medium text-foreground">{t("cobranza.agingSchedule")}</h2>
-              <p className="text-xs text-muted-foreground">{t("cobranza.agingScheduleHelp")}</p>
             </div>
             <div className="flex items-center gap-2">
               <div className="flex rounded-control border border-border bg-secondary p-0.5">

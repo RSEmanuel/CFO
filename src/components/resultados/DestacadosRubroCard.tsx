@@ -1,7 +1,6 @@
 "use client";
 
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
-import { InsightText } from "@/components/insight-text";
 import { useLocale } from "@/context/LocaleContext";
 import { contextoComparacion } from "@/i18n/format";
 import { cn } from "@/lib/utils";
@@ -62,8 +61,6 @@ export function DestacadosRubroCard({
       <p className="financial-nums mt-4 text-3xl font-medium tracking-tight text-foreground">
         {rubro.value == null ? "N/A" : formatAxisTick(rubro.value, units)}
       </p>
-      {rubro.key === "ebitda" ? <InsightText text={t("resultados.ebitdaInsight")} /> : null}
-      {rubro.key === "utilidad" ? <InsightText text={t("resultados.utilidadInsight")} /> : null}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {rubro.deltaPct == null ? (
           <span className="text-xs text-muted-foreground">{t("resultados.noComparable")}</span>

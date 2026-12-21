@@ -133,7 +133,6 @@ export function EstadoOperativoCard({ periodo }: EstadoOperativoCardProps) {
           <div className="flex items-start gap-2">
             <div>
               <h3 className="font-sans text-xl font-medium text-foreground">{t("resultados.operativo.title")}</h3>
-              <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("resultados.operativo.help")}</p>
             </div>
             <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.estadoOperativo} label={t("resultados.operativo.title")} />
           </div>

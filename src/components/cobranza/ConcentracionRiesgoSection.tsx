@@ -9,7 +9,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { presentarNombre } from "@/services/textoPresentable";
 import { useEmpresaNombre } from "@/hooks/use-empresa-nombre";
 import { useConcentracionRiesgo } from "@/hooks/use-concentracion-riesgo";
-import { CHART, CHART_AXIS } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import type { ConcentracionRow, HhiNivel, RiesgoClasificacion } from "@/services/concentracionRiesgo";
 import type { ConcentracionTipo } from "@/services/concentracionRiesgoService";
@@ -41,12 +41,7 @@ import { TableScroll } from "@/components/ui/table-scroll";
 
 const ESPRESSO = "var(--cifra-ink)";
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 /** Barras del Pareto: como mucho las 15 mayores para mantener legibilidad. */
 const PARETO_MAX_BARRAS = 15;
@@ -147,7 +142,6 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
           <h2 className="font-sans text-lg font-medium text-foreground">
             {t("cobranza.concentracion.chartTitle")}
           </h2>
-          <p className="text-xs text-muted-foreground">{t("cobranza.concentracion.chartHelp")}</p>
         </div>
         <div className="flex items-center gap-1">
           <FavoriteStarButton widgetId="chart-cobranza-pareto" label={t("cobranza.concentracion.chartTitle")} />
@@ -163,7 +157,7 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
             <CartesianGrid vertical={false} stroke={CHART.beigeDeep} strokeOpacity={0.6} />
             <XAxis
               dataKey="name"
-              tick={{ fill: CHART_AXIS.tick, fontSize: 10.5 }}
+              tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
               axisLine={{ stroke: CHART_AXIS.stroke }}
               tickLine={false}
               interval={0}
@@ -203,7 +197,7 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
                 value: "80%",
                 position: "insideTopRight",
                 fill: CHART.coral,
-                fontSize: 11,
+                fontSize: 12,
               }}
             />
             <Bar yAxisId="left" dataKey="monto" name={t("cobranza.concentracion.colMonto")} maxBarSize={36} radius={[4, 4, 0, 0]}>

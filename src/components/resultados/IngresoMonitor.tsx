@@ -186,7 +186,6 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
               />
             </div>
           </div>
-          <p className="mt-4 text-xs text-muted-foreground">{t("resultados.ingreso.calidadHelp")}</p>
         </section>
         ) : null}
 
@@ -259,7 +258,6 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
         <div className="flex items-start justify-between gap-3 pr-10">
           <div>
             <h2 className="font-sans text-xl font-medium text-foreground">{t("resultados.ingreso.tablaTitle")}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t("resultados.ingreso.tablaHelp")}</p>
           </div>
           <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.ingresoTabla} label={t("resultados.ingreso.tablaTitle")} />
         </div>

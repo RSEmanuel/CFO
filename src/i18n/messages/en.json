@@ -208,9 +208,7 @@
     "cost": "Cost",
     "expense": "Expense",
     "ebitda": "EBITDA",
-    "ebitdaInsight": "Operating profit before tax and depreciation (what the business actually generates).",
     "utilidad": "Profit",
-    "utilidadInsight": "What you have left after cost, expense, depreciation, interest, and taxes.",
     "vsPreviousMonth": "vs prior month",
     "vsPreviousYear": "vs prior year",
     "vsPreviousQuarter": "vs prior quarter",
@@ -292,15 +290,11 @@
     },
     "top5": {
       "clientsTitle": "Top 5 clients by sales contribution",
-      "clientsInsight": "The customers that contribute the most to what you sold.",
       "linesTitle": "Top 5 business lines by sales volume",
-      "linesInsight": "The business lines that account for the most sales volume.",
       "top5Label": "Top 5",
       "rankingPeriod": "Ranking of the selected period",
       "seriesWindow": "Last 12 months combined",
       "tooltipTotal": "Month total",
-      "shareNoteClients": "Share of billed-to-customers activity for the month (auxiliary ledger); it can differ from net P&L sales because of returns and adjustments",
-      "shareNoteLines": "Share of business-line sales volume for the month (trial balance 4xx, credits − debits); it can differ from net P&L sales because of other income (7xx) and adjustments",
       "restoClampedNote": "In months with a negative Rest (returns), the stack clamps it to $0; the tooltip shows the signed actual value.",
       "restClients": "Rest of clients",
       "otherLines": "Other business lines",
@@ -351,7 +345,6 @@
       "alertsNa": "N/A",
       "treemap": {
         "title": "Operating Expense Distribution",
-        "help": "The size of each block represents its share of total expenses. Click any tile to audit its journal entries and invoices.",
         "helpTooltip": "Includes selling and administrative expenses. Excludes taxes (ISR/PTU) and bank comprehensive financing costs.",
         "bucketVenta": "Selling Expenses",
         "bucketAdmin": "G&A Expenses",
@@ -366,7 +359,6 @@
       "na": "n/a",
       "calidadTitle": "Billing Quality and Deductions",
       "calidadSubtitle": "Operating sales 4xxx · MXN",
-      "calidadHelp": "Gross sales = 4xxx credits; deductions = 4xxx debits (4201 returns and direct charges on 4101). Net sales = gross − deductions. 7xx financial accounts are not operating sales and are excluded.",
       "brutas": "Gross sales",
       "deducciones": "(−) Returns and discounts",
       "netas": "(=) Net sales",
@@ -381,7 +373,6 @@
       "vsPresupuesto": "Δ vs budget",
       "sinPresupuesto": "No budget loaded",
       "tablaTitle": "Commercial summary of the month",
-      "tablaHelp": "4xxx sales subaccounts with material movement (≥ $10,000 MXN); smaller ones are grouped under Other minor sales. Click an account to audit its journal entries.",
       "colConcepto": "Concept",
       "colMonto": "Month amount",
       "colPct": "% of net sales",
@@ -392,7 +383,6 @@
     },
     "cogs": {
       "title": "Cost of sales breakdown",
-      "help": "SAT classification by subaccount (501.01 raw materials, 501.03 production, 501.04 maquila, 501.05 overhead). Without that split, cost falls under Other direct costs.",
       "rubro": "Line item",
       "amount": "Amount",
       "pctOfCost": "% of cost",
@@ -401,7 +391,6 @@
       "empty": "The trial balance has no cost movement in this period.",
       "loadError": "Could not load the cost breakdown",
       "analisisTitle": "Cost of sales (COGS) analysis and detail",
-      "analisisHelp": "Vertical analysis on net sales: year-to-date, current month vs prior month. Concepts with no movement in the displayed periods are omitted; with no sales the % is N/A.",
       "concepto": "Line item",
       "acumulado": "Year-to-date",
       "mesActual": "Current month",
@@ -437,7 +426,6 @@
     },
     "operativo": {
       "title": "Operating income statement",
-      "help": "Operating performance. Shows the cash the core of the business generates before taxes, interest, and asset wear.",
       "loadError": "Could not load the operating statement",
       "empty": "The trial balance has no income-statement movement in this period.",
       "concepto": "Line item",
@@ -471,7 +459,6 @@
       },
       "ttm": {
         "title": "EBITDA vs EBIT — trailing 12 months",
-        "help": "Monthly operating profit comparison (EBITDA vs EBIT). Negative values mean an operating loss that month.",
         "seriesEbitda": "EBITDA",
         "seriesEbit": "EBIT",
         "tooltipDa": "D&A",
@@ -594,8 +581,7 @@
     "tendencia": "Trend chart (sales vs costs)",
     "top5": "Top 5 clients and lines",
     "cogs": "COGS breakdown",
-    "trendTitle": "Sales vs costs",
-    "trendHelp": "Last 12 months combined: what you sold versus what it cost to sell."
+    "trendTitle": "Sales vs costs"
   },
   "posicionFinanciera": {
     "tabBs": "Statement of position",
@@ -663,7 +649,6 @@
     "waterfall": {
       "eyebrow": "Waterfall",
       "title": "From sales to net income",
-      "help": "How costs, expenses, and taxes turn the year's sales into net profit.",
       "empty": "There are no income-statement figures to build the waterfall.",
       "amount": "Amount",
       "steps": {
@@ -686,7 +671,6 @@
     "gauges": {
       "eyebrow": "Target",
       "title": "Key ratios",
-      "help": "Red / yellow / green bands on the same ratios as the tree. DSO: fewer days is better.",
       "empty": "No ratios for this period.",
       "na": "N/A",
       "metrics": {
@@ -768,7 +752,6 @@
       "traspasosNote": "Transfers between own accounts: {amount}. Excluded from operating inflows and outflows.",
       "saldoDiario": {
         "title": "Your cash day by day",
-        "help": "Cash and bank balance at the end of each day, per your bank ledger.",
         "opening": "Balance at start of month",
         "closing": "Balance at end of month",
         "lowest": "Lowest balance of the month",
@@ -805,7 +788,6 @@
     "efectivo": {
       "tab": "Cash flow",
       "mapaTitle": "Sources and Uses of Funds",
-      "mapaHelp": "Where your bank money came from and went this month, per your cash flow (treasury) report",
       "monto": "Amount",
       "saldoInicial": "Opening balance",
       "ingresos": "Cash in",
@@ -921,7 +903,6 @@
     },
     "respiro": {
       "title": "Your cash",
-      "help": "What you have today in cash and banks, and how many months it lasts if money stopped coming in.",
       "cajaSource": "Balance of your cash and bank accounts in the trial balance at month end.",
       "mesesLabel": "Months of runway",
       "source": "Cifra calculated: your cash ÷ {gasto} it costs to operate per month (average of the last {meses} months of your income statement).",
@@ -963,7 +944,6 @@
     "pendingInvoices": "Outstanding invoices",
     "outstanding": "What customers still owe you",
     "averageDays": "Average days to collect",
-    "averageDaysHelp": "How long customers take to pay you, per your trial balance: receivables ÷ monthly sales",
     "days": "{value} days",
     "over60": "Overdue by more than 60 days",
     "topClient": "Customer who owes you the most",
@@ -974,7 +954,6 @@
     "daysColumn": "Days",
     "bucket": "Range",
     "agingSchedule": "Aging schedule",
-    "agingScheduleHelp": "Current and overdue by each invoice's due date, as of the last document.",
     "agingTotal": "Total open",
     "receivable": "Receivable",
     "payable": "Payable",
@@ -1058,7 +1037,6 @@
         "alta": "High / Critical risk"
       },
       "chartTitle": "Pareto 80/20 by account",
-      "chartHelp": "Bars: period amount in descending order. Line: cumulative percentage.",
       "chartTopNote": "Top {count} accounts by amount",
       "tablaTitle": "Risk matrix by account",
       "colNombre": "Name",

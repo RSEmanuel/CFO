@@ -280,7 +280,6 @@ export function GastoOpexTreemap({ periodo, treemap }: GastoOpexTreemapProps) {
             triggerClassName="p-0 text-muted-foreground/60 hover:bg-transparent hover:text-muted-foreground"
           />
         </div>
-        <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("resultados.opex.treemap.help")}</p>
       </div>
       <div className="h-[380px] w-full min-w-0 md:h-[420px]">
         <ReactEChartsCore

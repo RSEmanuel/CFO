@@ -2,9 +2,8 @@
 
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
-import { InsightText } from "@/components/insight-text";
 import { useLocale } from "@/context/LocaleContext";
-import { CHART, CHART_AXIS } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import {
   periodLabel,
@@ -31,8 +30,6 @@ type TendenciaIngresosCostosChartProps = {
   rows: MonthlyFinancials[];
   units: DisplayUnits;
   endPeriod?: string;
-  /** Qué mide la serie. Si se omite, usa widgets.trendHelp. */
-  insightText?: string;
 };
 
 type TrendDatum = {
@@ -41,12 +38,7 @@ type TrendDatum = {
   costo: number;
 };
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 /** Paleta local ingreso/costo (no usa CHART.clay/coral: esos alimentan HeroLine y otros). */
 const INGRESO_LINE = "var(--cifra-good)";
@@ -259,9 +251,9 @@ function TrendPointLabel({
       y={py + dy}
       textAnchor={textAnchor}
       fill={color}
-      fontSize={11}
+      fontSize={12}
       fontWeight={500}
-      stroke="var(--cifra-brand-contrast)"
+      stroke="var(--cifra-surface)"
       strokeWidth={3}
       paintOrder="stroke fill"
       style={{ pointerEvents: "none" }}
@@ -275,7 +267,6 @@ export function TendenciaIngresosCostosChart({
   rows,
   units,
   endPeriod,
-  insightText,
 }: TendenciaIngresosCostosChartProps) {
   const { t } = useLocale();
   const narrow = useNarrowScreen();
@@ -327,7 +318,6 @@ export function TendenciaIngresosCostosChart({
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3 pr-10">
         <div>
           <h2 className="font-sans text-xl font-medium text-foreground">{t("widgets.trendTitle")}</h2>
-          <InsightText text={insightText ?? t("widgets.trendHelp")} />
         </div>
         <div className="flex items-center gap-2">
           <FavoriteStarButton widgetId="chart-ingresos-costos" label={t("widgets.trendTitle")} />
@@ -352,7 +342,7 @@ export function TendenciaIngresosCostosChart({
               dataKey="label"
               interval={narrow ? "preserveStartEnd" : 0}
               minTickGap={narrow ? 12 : 5}
-              tick={{ fill: CHART_AXIS.tick, fontSize: 11 }}
+              tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
               axisLine={{ stroke: CHART_AXIS.stroke }}
               tickLine={false}
             />
@@ -375,8 +365,8 @@ export function TendenciaIngresosCostosChart({
               name={t("resultados.income")}
               stroke={INGRESO_LINE}
               strokeWidth={2.5}
-              dot={{ r: 3.5, fill: "var(--cifra-brand-contrast)", stroke: INGRESO_LINE, strokeWidth: 2 }}
-              activeDot={{ r: 6, fill: "var(--cifra-brand-contrast)", stroke: INGRESO_LINE, strokeWidth: 2 }}
+              dot={{ r: 3.5, fill: "var(--cifra-surface)", stroke: INGRESO_LINE, strokeWidth: 2 }}
+              activeDot={{ r: 6, fill: "var(--cifra-surface)", stroke: INGRESO_LINE, strokeWidth: 2 }}
               isAnimationActive={false}
             >
               {narrow ? null : (
@@ -396,8 +386,8 @@ export function TendenciaIngresosCostosChart({
               name={t("resultados.cost")}
               stroke={COSTO_LINE}
               strokeWidth={2.5}
-              dot={{ r: 3.5, fill: "var(--cifra-brand-contrast)", stroke: COSTO_LINE, strokeWidth: 2 }}
-              activeDot={{ r: 6, fill: "var(--cifra-brand-contrast)", stroke: COSTO_LINE, strokeWidth: 2 }}
+              dot={{ r: 3.5, fill: "var(--cifra-surface)", stroke: COSTO_LINE, strokeWidth: 2 }}
+              activeDot={{ r: 6, fill: "var(--cifra-surface)", stroke: COSTO_LINE, strokeWidth: 2 }}
               isAnimationActive={false}
             >
               {narrow ? null : (

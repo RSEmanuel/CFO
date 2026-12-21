@@ -65,6 +65,23 @@ export const CHART_AXIS = {
   tick: CHART.mute,
 } as const;
 
+/** Tamaño mínimo legible para ejes y etiquetas de dato en las gráficas (px). */
+export const CHART_FONT = 12;
+
+/**
+ * Recuadro al pasar el cursor: fondo de tarjeta, texto en tinta y cifras en mono.
+ * Única definición para todas las gráficas Recharts (antes se repetía en cada archivo).
+ */
+export const CHART_TOOLTIP = {
+  background: "var(--cifra-surface)",
+  color: "var(--cifra-ink)",
+  borderRadius: 10,
+  border: "1px solid var(--cifra-line)",
+  boxShadow: "0 8px 24px color-mix(in srgb, var(--cifra-ink) 12%, transparent)",
+  fontSize: 14,
+  padding: "10px 14px",
+} as const;
+
 /**
  * ECharts pinta en canvas y `addColorStop` no acepta `var(--token)`.
  * Lee el valor computado del token para conservar claro/oscuro sin hex en el código.

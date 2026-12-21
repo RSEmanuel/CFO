@@ -8,7 +8,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { formatPeriodoMesAnio } from "@/lib/formatPeriodo";
 import { cn } from "@/lib/utils";
 import { useFlujoOperativo } from "@/hooks/use-flujo-operativo";
-import { CHART, CHART_AXIS, CHART_VARS } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_VARS, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
 import {
   desgloseDia,
@@ -33,12 +33,7 @@ const COLOR_ENTRADAS = "var(--cifra-good)";
 const COLOR_SALIDAS = "var(--cifra-bad)";
 const COLOR_SALDO = CHART.clay;
 
-const TOOLTIP_STYLE = {
-  background: CHART_VARS.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 type OperativoRow = {
   dia: string;
@@ -193,7 +188,6 @@ export function FlujoOperativoTablero({
               <h3 className="font-sans text-lg font-medium text-foreground">
                 {t("flujo.operativo.saldoDiario.title")} · {formatPeriodoMesAnio(data.periodo, locale)}
               </h3>
-              <p className="text-sm text-muted-foreground">{t("flujo.operativo.saldoDiario.help")}</p>
             </div>
             <div className="flex items-center gap-2">
               <FavoriteStarButton widgetId="chart-tablero-diario" label={t("flujo.operativo.saldoDiario.title")} />

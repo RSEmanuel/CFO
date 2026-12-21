@@ -5,7 +5,7 @@ import { useGastoOpex } from "@/hooks/use-gasto-opex";
 import { useNombreCuenta } from "@/hooks/use-nombre-cuenta";
 import { cleanOpexCuentaNombre } from "@/services/gastoOpexTreemap";
 import { monthLabelKey } from "@/i18n/format";
-import { CHART, CHART_AXIS, TOP5_RESTO, TOP5_SERIES } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, TOP5_RESTO, TOP5_SERIES, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
 import type { BudgetProjectionPayload } from "@/services/budgetProjectionService";
 import type { MonthlyFinancials } from "@/services/financialDataTransformer";
@@ -40,12 +40,7 @@ type GastoOpexViewProps = {
   only?: "series";
 };
 
-const TOOLTIP_STYLE = {
-  background: CHART.card,
-  borderRadius: 10,
-  border: `1px solid ${CHART.beigeDeep}`,
-  boxShadow: "0 4px 16px rgb(40 30 20 / 0.08)",
-} as const;
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
 function seriesColor(index: number, key: string): string {
   return key === OTROS_KEY ? TOP5_RESTO : TOP5_SERIES[index % TOP5_SERIES.length];
@@ -113,10 +108,10 @@ function OpexXTick({
   return (
     <g transform={`translate(${x},${y})`}>
       <text transform="rotate(-35)" textAnchor="end">
-        <tspan x={0} dy={12} fill={CHART.mute} fontSize={11}>
+        <tspan x={0} dy={12} fill={CHART.mute} fontSize={12}>
           {month}
         </tspan>
-        <tspan x={0} dy={14} fill={CHART.clay} fontSize={10} fontWeight={500}>
+        <tspan x={0} dy={14} fill={CHART.clay} fontSize={12} fontWeight={500}>
           {formattedTotal}
         </tspan>
       </text>
@@ -339,7 +334,7 @@ export function GastoOpexView({ periodo, units, comparable, budgetPayload, rows,
                     height={72}
                   />
                   <YAxis
-                    tick={{ fill: CHART.mute, fontSize: 11 }}
+                    tick={{ fill: CHART.mute, fontSize: 12 }}
                     tickFormatter={(value: number) => formatAxisTick(Number(value), units)}
                     axisLine={false}
                     tickLine={false}
