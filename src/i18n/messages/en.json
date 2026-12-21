@@ -1756,7 +1756,7 @@
     },
     "uploadFailed": "Upload failed.",
     "sessionPeriod": "Upload this month's trial balance and reports. Cifra reads the period from each file.",
-    "uploadExcel": "Upload Excel",
+    "uploadExcel": "Upload files",
     "uploadHelp": "Cifra first checks what each file is and which month it covers. Nothing is saved until you confirm, and an uncertain file never replaces what you already loaded.",
     "dropFiles": "Drop one or more .xlsx, .csv, or .txt files here",
     "fileTypes": "Your accounting reports: trial balance, subledgers, or cash flow. Journal entries, in Excel",

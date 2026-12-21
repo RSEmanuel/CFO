@@ -1756,7 +1756,7 @@
     },
     "uploadFailed": "La carga falló.",
     "sessionPeriod": "Sube la balanza y los reportes del mes. Cifra toma el periodo de cada archivo.",
-    "uploadExcel": "Cargar Excel",
+    "uploadExcel": "Cargar archivos",
     "uploadHelp": "Primero Cifra revisa qué archivo es y de qué mes. Nada se guarda hasta que confirmes, y un archivo dudoso no reemplaza lo que ya cargaste.",
     "dropFiles": "Suelta aquí uno o varios archivos .xlsx, .csv o .txt",
     "fileTypes": "Reportes de tu contabilidad: balanza, auxiliares o flujo de efectivo. Las pólizas, en Excel",
