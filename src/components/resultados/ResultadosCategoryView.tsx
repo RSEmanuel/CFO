@@ -224,33 +224,35 @@ export function CategorySeriesCard({
     );
   }
 
+  // Costo (y las demás categorías): mismo acomodo que Ingreso, encabezado en un renglón y la gráfica
+  // a todo el ancho. Antes la cifra ocupaba una columna del 30% que dejaba un hueco debajo.
   return (
-    <ExpandableShell className="flex flex-col gap-6 p-6 lg:flex-row">
+    <ExpandableShell className="flex flex-col gap-4 p-6">
       {(toggle, expanded) => (
         <>
-          <div className="flex w-full flex-col lg:w-[30%]">
-            <div className="mb-4 pr-10 lg:pr-0">{titleBlock}</div>
-
-            <p className="font-sans text-lg text-muted-foreground">{periodLabel(headlineLabel)}</p>
-            <p className="financial-nums mt-1 text-4xl font-medium tracking-tight">{headlineValue}</p>
-            {comparableText ? <p className="mt-2 text-xs text-muted-foreground">{comparableText}</p> : null}
-          </div>
-
-          <div className={cn("flex w-full min-w-0 flex-col lg:w-[70%]", expanded && "min-h-0 flex-1")}>
-            <div className="flex items-center justify-end gap-1 lg:pr-10">
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pr-10">
+            <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
+              {titleBlock}
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-sans text-lg text-muted-foreground">{periodLabel(headlineLabel)}</span>
+                <span className="financial-nums text-4xl font-bold tracking-tight">{headlineValue}</span>
+                {comparableText ? <span className="text-xs text-muted-foreground">{comparableText}</span> : null}
+              </div>
+            </div>
+            <div className="ml-auto flex items-center gap-1">
               {viewToggle}
               {toggle}
             </div>
-            <div
-              className={cn(
-                expanded ? "min-h-0 flex-1" : "h-[380px] lg:h-[420px]",
-                "w-full min-w-0 overflow-visible",
-              )}
-            >
-              <StackedCategoryChart data={chartData} series={seriesKeys} units={units} />
-            </div>
-            {yearsNote}
           </div>
+          <div
+            className={cn(
+              expanded ? "min-h-0 flex-1" : "h-[400px] lg:h-[460px]",
+              "w-full min-w-0 overflow-visible",
+            )}
+          >
+            <StackedCategoryChart data={chartData} series={seriesKeys} units={units} />
+          </div>
+          {yearsNote}
         </>
       )}
     </ExpandableShell>
