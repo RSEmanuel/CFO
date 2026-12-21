@@ -13,7 +13,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex h-auto min-h-10 w-full flex-wrap items-center justify-start gap-1 rounded-none border-b border-border bg-transparent p-0 text-muted-foreground",
+      "inline-flex h-auto min-h-10 w-full flex-wrap items-center justify-start gap-2 bg-transparent p-0 text-muted-foreground",
       className,
     )}
     {...props}
@@ -28,7 +28,8 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none border-b-2 border-transparent px-3 py-1.5 text-sm font-medium ring-offset-background transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-clay data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none",
+      // Pestañas tipo botón (propuesta de diseño): gris muy claro y la activa en cobalto claro.
+      "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control bg-muted px-4 py-2 text-[15px] text-foreground/80 ring-offset-background transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-[var(--cifra-brand-soft)] data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none",
       className,
     )}
     {...props}

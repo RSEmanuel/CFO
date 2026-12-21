@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AppProviders } from "@/components/app-providers";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Titillium_Web } from "next/font/google";
 import type { ReactNode } from "react";
 import { TemaClaro } from "@/components/tema-claro";
 import { SCRIPT_TEMA_CLARO } from "@/lib/tema";
@@ -12,15 +12,15 @@ const cormorant = Cormorant_Garamond({
   weight: ["500"],
 });
 
-// Manrope para todo el portal, cifras incluidas (con tabular-nums): decisión del dueño, 2026-12-21.
-// Cormorant queda para los titulares editoriales de la landing.
-const manrope = Manrope({
+// Titillium Web para todo el portal, cifras incluidas (con tabular-nums): decisión del dueño,
+// 2026-12-21 (propuesta de diseño). No tiene peso 500. Cormorant queda para la landing.
+const titillium = Titillium_Web({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
 });
 
-const fontVars = `${cormorant.variable} ${manrope.variable}`;
+const fontVars = `${cormorant.variable} ${titillium.variable}`;
 
 export const metadata: Metadata = {
   title: "Cifra · CFO virtual",

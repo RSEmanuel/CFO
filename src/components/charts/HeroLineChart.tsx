@@ -1,8 +1,7 @@
 "use client";
 
-import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP, CHART_CLEAN } from "@/lib/chart-theme";
 import {
-  CartesianGrid,
   LabelList,
   Line,
   LineChart,
@@ -286,17 +285,18 @@ export function HeroLineChart({
         data={data}
         margin={{ top: 24, right: 24, left: 4, bottom: 8 }}
       >
-        <CartesianGrid vertical={false} stroke={CHART_AXIS.stroke} strokeDasharray="3 3" />
         <XAxis
           dataKey={xKey}
           interval="preserveStartEnd"
           minTickGap={narrow ? 16 : 5}
           tickFormatter={periodLabel}
           tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-          axisLine={{ stroke: CHART_AXIS.stroke }}
+          axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
           tickLine={false}
         />
+        {/* En pantallas anchas cada punto lleva su cifra: sin eje Y. En celular las cifras se ocultan y vuelve el eje. */}
         <YAxis
+          hide={!narrow}
           width={64}
           domain={[0, (dataMax: number) => (Number.isFinite(dataMax) ? dataMax * 1.22 : 0)]}
           tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}

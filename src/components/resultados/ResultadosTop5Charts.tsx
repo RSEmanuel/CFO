@@ -1,13 +1,14 @@
 "use client";
 
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
+import { ChartHeading } from "@/components/charts/ChartHeading";
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
 import { useLocale } from "@/context/LocaleContext";
 import { presentarNombre } from "@/services/textoPresentable";
 import { useResultadosTop5 } from "@/hooks/use-resultados-top5";
 import { useNombreCuenta } from "@/hooks/use-nombre-cuenta";
 import { useEtiquetaPeriodo } from "@/hooks/use-etiqueta-periodo";
-import { CHART, CHART_AXIS, TOP5_RESTO, TOP5_SERIES, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_CLEAN, TOP5_RESTO, TOP5_SERIES, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import { formatAxisTick, formatCompactAxis, formatMxn, type DisplayUnits } from "@/services/money";
 import {
@@ -22,12 +23,11 @@ import {
   type Top5LegendRow,
   type Top5StackedPoint,
 } from "@/services/resultadosTop5";
-import { Users } from "lucide-react";
+import { BarChart3, Users } from "lucide-react";
 import { useMemo } from "react";
 import {
   Bar,
   BarChart,
-  CartesianGrid,
   Cell,
   LabelList,
   ResponsiveContainer,
@@ -261,18 +261,16 @@ function Top5Card({
       {(toggle, expanded) => (
         <>
           <div className="mb-1 flex items-start justify-between gap-3 pr-10">
-            <div className="min-w-0">
-              <h3 className="font-sans text-lg font-semibold text-foreground">{title}</h3>
-            </div>
+            <ChartHeading as="h3" icon={BarChart3} title={title} />
             <div className="flex items-center gap-1">
               {favoriteId ? <FavoriteStarButton widgetId={favoriteId} label={title} /> : null}
-              <p className="financial-nums text-2xl font-medium tracking-tight">
+              <p className="financial-nums text-2xl font-bold tracking-tight">
                 {formatAxisTick(periodTotal || rankingTotal, units)}
               </p>
               {toggle}
             </div>
           </div>
-          <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+          <p className="mb-4 ml-10 text-[13px] text-muted-foreground">
             {t(variant === "ranking" ? "resultados.top5.pieWindow" : "resultados.top5.seriesWindow")} · {lastLabel} ·{" "}
             {formatMxn(periodTotal)}
           </p>
@@ -282,24 +280,17 @@ function Top5Card({
           ) : (
             <div className={cn("w-full min-w-0", expanded ? "min-h-[360px] flex-1" : "h-[360px]")}>
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={data} barCategoryGap="25%" margin={{ top: 36, right: 16, left: 8, bottom: 8 }}>
-                  <CartesianGrid stroke={CHART_AXIS.stroke} vertical={false} />
+                {/* Sin cuadrícula ni eje Y: el total del mes va escrito sobre cada barra. */}
+                <BarChart data={data} barCategoryGap="20%" margin={{ top: 36, right: 16, left: 8, bottom: 8 }}>
                   <XAxis
                     dataKey="mes"
                     interval={narrow ? "preserveStartEnd" : 0}
                     minTickGap={narrow ? 12 : 5}
                     tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-                    axisLine={{ stroke: CHART_AXIS.stroke }}
+                    axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                     tickLine={false}
                   />
-                  <YAxis
-                    width={64}
-                    domain={[0, yMax > 0 ? yMax * 1.3 : 1]}
-                    tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-                    axisLine={false}
-                    tickLine={false}
-                    tickFormatter={(value: number) => formatAxisTick(value, units)}
-                  />
+                  <YAxis hide domain={[0, yMax > 0 ? yMax * 1.3 : 1]} />
                   <Tooltip
                     cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }}
                     content={
@@ -321,7 +312,7 @@ function Top5Card({
                         name={key === OTROS_KEY ? restLabel : series.entidades.find((actor) => actor.key === key)?.label}
                         stackId={TOP5_STACK_ID}
                         fill={fill}
-                        radius={isLast ? [4, 4, 0, 0] : [0, 0, 0, 0]}
+                        radius={isLast ? CHART_CLEAN.barRadius : [0, 0, 0, 0]}
                         isAnimationActive={false}
                       >
                         {narrow ? null : (

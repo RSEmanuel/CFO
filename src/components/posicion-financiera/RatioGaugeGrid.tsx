@@ -4,7 +4,7 @@ import { FavoriteStarButton } from "@/components/favorites/favorite-star-button"
 import { InsightText } from "@/components/insight-text";
 import { useLocale } from "@/context/LocaleContext";
 import { usePosicionFinanciera } from "@/hooks/use-posicion-financiera";
-import { CHART_VARS } from "@/lib/chart-theme";
+import { CHART_VARS, CHART_CLEAN } from "@/lib/chart-theme";
 import {
   extractRatioGaugeValues,
   ratioGaugeBands,
@@ -125,7 +125,7 @@ function RatioBullet({
                 type="number"
                 domain={[0, scaleMax]}
                 tick={{ fill: CHART_VARS.mute, fontSize: 12 }}
-                axisLine={{ stroke: CHART_VARS.axis }}
+                axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                 tickLine={false}
                 className="financial-nums"
               />

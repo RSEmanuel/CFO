@@ -25,6 +25,6 @@ La app corre en `http://localhost:3000`. Para migrar la base de datos con datos 
 
 La identidad de marca (nombre, logo, color, tipografía y copy) está definida en `.cursor/rules/cifra-brand.mdc` y `AGENTS.md`. Los tokens viven en `tokens/cifra.tokens.css` y los assets del logo en `assets/` (servidos desde `public/assets/`).
 
-- Tipografía base: **Manrope**. Cifras: **Azeret Mono** con `tabular-nums`.
+- Tipografía: **Titillium Web** en todo el portal, cifras incluidas, con `tabular-nums`.
 - Color de marca: cobalto `--cifra-brand`. Fondo: papel `--cifra-paper`.
 - Usa siempre las variables `--cifra-*`, nunca hexadecimales en el código.

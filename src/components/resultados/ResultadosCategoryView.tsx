@@ -1,5 +1,6 @@
 "use client";
 
+import { ChartHeading } from "@/components/charts/ChartHeading";
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { HERO_CHART_COLORS, HeroBarChart } from "@/components/charts/HeroBarChart";
 import { HeroLineChart } from "@/components/charts/HeroLineChart";
@@ -37,10 +38,12 @@ function StackedCategoryChart({
   data,
   series,
   units,
+  selectedLabel,
 }: {
   data: Array<Record<string, string | number | null>>;
   series: string[];
   units: "k" | "m" | "b";
+  selectedLabel?: string;
 }) {
   const nombreCuenta = useNombreCuenta();
   return (
@@ -57,6 +60,9 @@ function StackedCategoryChart({
       }))}
       showValueLabels
       valueLabelFormatter={(value) => formatAxisTick(value, units)}
+      // Mes elegido en cobalto pleno, los demás más claros; cifras grandes sobre las barras.
+      selectedXValue={selectedLabel}
+      valueLabelSize={14}
     />
   );
 }
@@ -136,7 +142,6 @@ export function CategorySeriesCard({
   const showYearly = canToggleYear && chartView === "year";
   const categoryLabel = t(category === "Ingreso" ? "resultados.income" : "resultados.cost");
   const favoriteId = category === "Ingreso" ? RESULTADOS_FAVORITE.serieIngreso : RESULTADOS_FAVORITE.serieCosto;
-  const headlineValue = headlineTotal == null ? t("common.na") : formatAxisTick(headlineTotal, units);
   const comparableText =
     comparableLabel && comparableTotal != null
       ? `${comparable === "mom" ? "MoM" : "YoY"} ${periodLabel(comparableLabel)}: ${formatAxisTick(comparableTotal, units)}`
@@ -144,12 +149,7 @@ export function CategorySeriesCard({
 
   const titleBlock = (
     <div className="flex items-center gap-2">
-      <span className="flex h-9 w-9 items-center justify-center rounded-control bg-secondary text-clay">
-        <LineChartIcon className="h-4 w-4" />
-      </span>
-      <div className="min-w-0 flex-1">
-        <h2 className="font-sans text-xl font-semibold text-foreground">{categoryLabel}</h2>
-      </div>
+      <ChartHeading icon={LineChartIcon} title={categoryLabel} className="flex-1" />
       <FavoriteStarButton widgetId={favoriteId} label={categoryLabel} />
     </div>
   );
@@ -195,7 +195,7 @@ export function CategorySeriesCard({
                 {titleBlock}
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-sans text-lg text-muted-foreground">{periodLabel(headlineLabel)}</span>
-                  <span className="financial-nums text-4xl font-medium tracking-tight">{headlineValue}</span>
+                  {/* Sin el monto del mes en grande: la cifra ya va sobre la barra del mes elegido. */}
                   {comparableText ? <span className="text-xs text-muted-foreground">{comparableText}</span> : null}
                 </div>
               </div>
@@ -228,33 +228,35 @@ export function CategorySeriesCard({
     );
   }
 
+  // Costo (y las demás categorías): mismo acomodo que Ingreso, encabezado en un renglón y la gráfica
+  // a todo el ancho. Antes la cifra ocupaba una columna del 30% que dejaba un hueco debajo.
   return (
-    <ExpandableShell className="flex flex-col gap-6 p-6 lg:flex-row">
+    <ExpandableShell className="flex flex-col gap-4 p-6">
       {(toggle, expanded) => (
         <>
-          <div className="flex w-full flex-col lg:w-[30%]">
-            <div className="mb-4 pr-10 lg:pr-0">{titleBlock}</div>
-
-            <p className="font-sans text-lg text-muted-foreground">{periodLabel(headlineLabel)}</p>
-            <p className="financial-nums mt-1 text-4xl font-medium tracking-tight">{headlineValue}</p>
-            {comparableText ? <p className="mt-2 text-xs text-muted-foreground">{comparableText}</p> : null}
-          </div>
-
-          <div className={cn("flex w-full min-w-0 flex-col lg:w-[70%]", expanded && "min-h-0 flex-1")}>
-            <div className="flex items-center justify-end gap-1 lg:pr-10">
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pr-10">
+            <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
+              {titleBlock}
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-sans text-lg text-muted-foreground">{periodLabel(headlineLabel)}</span>
+                {/* Sin el monto del mes en grande: la cifra ya va sobre la barra del mes elegido. */}
+                {comparableText ? <span className="text-xs text-muted-foreground">{comparableText}</span> : null}
+              </div>
+            </div>
+            <div className="ml-auto flex items-center gap-1">
               {viewToggle}
               {toggle}
             </div>
-            <div
-              className={cn(
-                expanded ? "min-h-0 flex-1" : "h-[380px] lg:h-[420px]",
-                "w-full min-w-0 overflow-visible",
-              )}
-            >
-              <StackedCategoryChart data={chartData} series={seriesKeys} units={units} />
-            </div>
-            {yearsNote}
           </div>
+          <div
+            className={cn(
+              expanded ? "min-h-0 flex-1" : "h-[400px] lg:h-[460px]",
+              "w-full min-w-0 overflow-visible",
+            )}
+          >
+            <StackedCategoryChart data={chartData} series={seriesKeys} units={units} selectedLabel={headlineLabel} />
+          </div>
+          {yearsNote}
         </>
       )}
     </ExpandableShell>

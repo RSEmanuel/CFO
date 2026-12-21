@@ -5,7 +5,7 @@ import { FavoriteStarButton } from "@/components/favorites/favorite-star-button"
 import { useLocale } from "@/context/LocaleContext";
 import { cn } from "@/lib/utils";
 import { RESULTADOS_FAVORITE } from "@/services/favoritesRegistry";
-import { CHART_VARS, WATERFALL_TONE, waterfallFigureColor } from "@/lib/chart-theme";
+import { CHART_VARS, WATERFALL_TONE, waterfallFigureColor, CHART_CLEAN } from "@/lib/chart-theme";
 import {
   buildErWaterfall,
   extractErWaterfallInput,
@@ -100,19 +100,22 @@ type LabelGeom = {
   x?: number | string;
   y?: number | string;
   width?: number | string;
+  height?: number | string;
   index?: number;
 };
 
 /** Cifra sobre cada barra con su signo; roja cuando es negativa. */
-function WaterfallValueLabel({ x, y, width, index, rows }: LabelGeom & { rows: ChartRow[] }) {
+function WaterfallValueLabel({ x, y, width, height, index, rows }: LabelGeom & { rows: ChartRow[] }) {
   const row = index == null ? undefined : rows[index];
   if (!row) {
     return null;
   }
+  // Sin eje Y la cifra es la única lectura: siempre sobre el borde superior, también en barras negativas.
+  const top = Math.min(Number(y ?? 0), Number(y ?? 0) + Number(height ?? 0));
   return (
     <text
       x={Number(x ?? 0) + Number(width ?? 0) / 2}
-      y={Number(y ?? 0) - 6}
+      y={top - 6}
       textAnchor="middle"
       fill={waterfallFigureColor(row.value, CHART_VARS.text)}
       fontSize={12}
@@ -193,23 +196,17 @@ export function ErWaterfallChart({ nodes, yearKey, loading, empty }: ErWaterfall
                         interval={0}
                         height={angled ? 124 : 48}
                         tick={(props) => <WaterfallXTick {...props} angled={angled} />}
-                        axisLine={{ stroke: CHART_VARS.axis }}
+                        axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                         tickLine={false}
                       />
-                      <YAxis
-                        width={64}
-                        tick={{ fill: CHART_VARS.mute, fontSize: 12, fontWeight: 500 }}
-                        axisLine={false}
-                        tickLine={false}
-                        tickFormatter={(value: number) => formatCompactAxis(value)}
-                        className="financial-nums"
-                      />
+                      {/* Sin eje Y: cada paso de la cascada lleva su cifra. */}
+                      <YAxis hide />
                       <Tooltip
                         cursor={{ fill: "hsl(var(--muted))" }}
                         content={<WaterfallTooltip />}
                       />
                       <Bar dataKey="base" stackId="wf" fill="transparent" legendType="none" tooltipType="none" maxBarSize={64} />
-                      <Bar dataKey="amount" stackId="wf" radius={[4, 4, 0, 0]} maxBarSize={64}>
+                      <Bar dataKey="amount" stackId="wf" radius={CHART_CLEAN.barRadius} maxBarSize={64}>
                         {data.map((row) => (
                           <Cell key={row.id} fill={WATERFALL_TONE[row.tone]} />
                         ))}

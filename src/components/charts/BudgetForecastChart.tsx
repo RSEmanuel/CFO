@@ -1,12 +1,11 @@
 "use client";
 
-import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP, CHART_CLEAN } from "@/lib/chart-theme";
 import { useLocale } from "@/context/LocaleContext";
 import { useEtiquetaPeriodo } from "@/hooks/use-etiqueta-periodo";
 import type { PresupuestoChartPoint } from "@/services/resultadosPresupuesto";
 import {
   Area,
-  CartesianGrid,
   ComposedChart,
   Legend,
   Line,
@@ -40,16 +39,11 @@ export function BudgetForecastChart({
         data={data}
         margin={{ top: 16, right: 12, bottom: 0, left: 8 }}
       >
-        <CartesianGrid
-          vertical={false}
-          stroke={CHART.beigeDeep}
-          strokeOpacity={0.6}
-        />
         <XAxis
           dataKey="label"
           tickFormatter={periodLabel}
           tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
-          axisLine={{ stroke: CHART_AXIS.stroke }}
+          axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
           tickLine={false}
           interval="preserveStartEnd"
         />

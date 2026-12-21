@@ -1,34 +1,18 @@
+import { Droplet, Percent, PiggyBank, RefreshCw, ShieldCheck, Target, type LucideIcon } from "lucide-react";
 import type { CatalogMetric, MetricCategory } from "@/services/financialEngine";
 import type { TranslateFn } from "@/i18n/translate";
 
-export const CATEGORY_META: Record<
-  MetricCategory,
-  { badgeClass: string; cardClass: string }
-> = {
-  margenes: {
-    badgeClass: "bg-category-marginsFg/15 text-category-marginsFg",
-    cardClass: "border-category-marginsFg/20 bg-category-margins",
-  },
-  retorno: {
-    badgeClass: "bg-category-returnFg/15 text-category-returnFg",
-    cardClass: "border-category-returnFg/20 bg-category-return",
-  },
-  eficiencia: {
-    badgeClass: "bg-category-efficiencyFg/15 text-category-efficiencyInk",
-    cardClass: "border-category-efficiencyFg/20 bg-category-efficiency",
-  },
-  liquidez: {
-    badgeClass: "bg-category-marginsFg/15 text-category-marginsFg",
-    cardClass: "border-category-marginsFg/20 bg-category-margins",
-  },
-  solvencia: {
-    badgeClass: "bg-category-solvencyFg/15 text-category-solvencyFg",
-    cardClass: "border-category-solvencyFg/20 bg-category-solvency",
-  },
-  gestion: {
-    badgeClass: "bg-category-managementFg/15 text-category-managementFg",
-    cardClass: "border-category-managementFg/20 bg-category-management",
-  },
+/**
+ * Ícono de cada pestaña de Salud financiera. Sin color por categoría: verde, ámbar y rojo son solo
+ * para estado (AGENTS.md), así que todas las tarjetas van en blanco con detalle cobalto.
+ */
+export const CATEGORY_META: Record<MetricCategory, { icon: LucideIcon }> = {
+  margenes: { icon: Percent },
+  retorno: { icon: PiggyBank },
+  eficiencia: { icon: RefreshCw },
+  liquidez: { icon: Droplet },
+  solvencia: { icon: ShieldCheck },
+  gestion: { icon: Target },
 };
 
 export const HIGHLIGHT_KEYS = [

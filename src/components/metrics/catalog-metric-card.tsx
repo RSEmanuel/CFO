@@ -19,61 +19,62 @@ type CatalogMetricCardProps = {
 
 export function CatalogMetricCard({ metric, comparable }: CatalogMetricCardProps) {
   const { t } = useLocale();
-  const category = CATEGORY_META[metric.category];
+  const CategoryIcon = CATEGORY_META[metric.category].icon;
   const improved = isImprovement(metric);
   const deltaLabel = t(comparable === "yoy" ? "resultados.vsPreviousYear" : "resultados.vsPreviousMonth");
 
+  // Tarjeta horizontal: ícono de la pestaña a la izquierda; cifra, pregunta, nombre y píldoras a la derecha.
   return (
-    <article
-      className={cn(
-        "group relative flex min-h-[238px] flex-col rounded-card border p-5 shadow-[var(--shadow-card)] transition duration-200 hover:-translate-y-0.5",
-        category.cardClass,
-      )}
-    >
-      <div className="flex items-center justify-end gap-3 pr-10">
-        <div className="flex items-center gap-1">
-          <span className={cn("rounded-full px-2.5 py-1 text-[13px] font-medium", category.badgeClass)}>
-            {t(`metrics.categories.${metric.category}`)}
-          </span>
-          <FavoriteStar kind="metric" id={metric.key} label={t(`metrics.${metric.key}.name`)} />
-          <MetricInfoDialog metricKey={metric.key} />
-        </div>
+    <article className="group relative flex min-h-[150px] overflow-hidden rounded-card border bg-card shadow-[var(--shadow-card)] transition duration-200 hover:-translate-y-0.5">
+      <div className="cifra-metric-side flex w-20 shrink-0 items-center justify-center text-primary sm:w-[104px]">
+        <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-card shadow-[var(--shadow-card)] sm:h-14 sm:w-14">
+          <CategoryIcon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.8} aria-hidden />
+        </span>
       </div>
 
-      <h3 className="mt-5 min-h-12 font-sans text-lg font-semibold leading-snug text-foreground">
-        {t(`metrics.${metric.key}.question`)}
-      </h3>
+      <div className="flex min-w-0 flex-1 flex-col px-4 py-4 sm:px-5">
+        {/* La estrella se coloca sola en la esquina (absolute right-3 top-3); la info va a su izquierda. */}
+        <FavoriteStar kind="metric" id={metric.key} label={t(`metrics.${metric.key}.name`)} />
+        <div className="absolute right-12 top-3.5">
+          <MetricInfoDialog metricKey={metric.key} />
+        </div>
 
-      <div className="mt-auto pt-5">
-        <p className="financial-nums text-3xl font-medium tracking-tight text-foreground">
+        <p className="financial-nums cifra-num pr-16 text-3xl font-bold leading-tight text-foreground">
           {formatCatalogMetric(metric, t)}
         </p>
+        <h3 className="mt-1.5 pr-4 text-[15px] font-semibold leading-snug text-foreground">
+          {t(`metrics.${metric.key}.question`)}
+        </h3>
+        <p className="mt-0.5 text-xs text-muted-foreground">{t(`metrics.${metric.key}.name`)}</p>
 
-        <div className="mt-3">
+        <div className="mt-auto flex flex-wrap gap-1.5 pt-3">
+          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
+            {t(`metrics.categories.${metric.category}`)}
+          </span>
           {metric.value == null ? (
-            // Sin dato: el óvalo punteado de la marca y el motivo. Nunca un 0.
+            // Sin dato: el motivo. Nunca un 0.
             <span
               className={cn(
-                "inline-block rounded-2xl px-2.5 py-1 text-xs font-medium",
+                "inline-block rounded-2xl px-2.5 py-1 text-xs",
                 metric.nullReason === "negativeCapital"
                   ? "bg-desfavorable/10 text-desfavorable"
-                  : "bg-card/70 text-muted-foreground",
+                  : "bg-muted text-muted-foreground",
               )}
             >
               {t(`metrics.nullReasons.${metric.nullReason ?? "unknown"}`)}
             </span>
           ) : metric.deltaPct == null ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-card/70 px-2.5 py-1 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">
               <Minus className="h-3.5 w-3.5" />
               {t("metrics.noComparable")}
             </span>
           ) : (
             <span
               className={cn(
-                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
-                improved === true && "bg-card/80 text-favorable",
-                improved === false && "bg-card/80 text-desfavorable",
-                improved == null && "bg-card/70 text-muted-foreground",
+                "cifra-num inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
+                improved === true && "bg-favorable/10 text-favorable",
+                improved === false && "bg-desfavorable/10 text-desfavorable",
+                improved == null && "bg-muted text-muted-foreground",
               )}
             >
               {metric.deltaPct > 0 ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
@@ -82,8 +83,6 @@ export function CatalogMetricCard({ metric, comparable }: CatalogMetricCardProps
             </span>
           )}
         </div>
-
-        <p className="mt-3 text-xs font-medium text-muted-foreground">{t(`metrics.${metric.key}.name`)}</p>
       </div>
     </article>
   );

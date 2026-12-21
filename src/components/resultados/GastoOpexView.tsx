@@ -5,7 +5,7 @@ import { useGastoOpex } from "@/hooks/use-gasto-opex";
 import { useNombreCuenta } from "@/hooks/use-nombre-cuenta";
 import { cleanOpexCuentaNombre } from "@/services/gastoOpexTreemap";
 import { monthLabelKey } from "@/i18n/format";
-import { CHART, CHART_AXIS, TOP5_RESTO, TOP5_SERIES, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, TOP5_RESTO, TOP5_SERIES, CHART_TOOLTIP, CHART_CLEAN } from "@/lib/chart-theme";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
 import type { BudgetProjectionPayload } from "@/services/budgetProjectionService";
 import type { MonthlyFinancials } from "@/services/financialDataTransformer";
@@ -21,7 +21,6 @@ import { cn } from "@/lib/utils";
 import { Receipt } from "lucide-react";
 import { useMemo } from "react";
 import {
-  CartesianGrid,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -321,11 +320,10 @@ export function GastoOpexView({ periodo, units, comparable, budgetPayload, rows,
             >
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 8, right: 12, bottom: 4, left: 4 }}>
-                  <CartesianGrid stroke={CHART_AXIS.stroke} vertical={false} />
                   <XAxis
                     dataKey="month"
                     tick={<OpexXTick units={units} totalsByMonth={totalsByMonth} chartData={chartData} />}
-                    axisLine={{ stroke: CHART.mute, opacity: 0.3 }}
+                    axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
                     tickLine={false}
                     interval={0}
                     height={72}
