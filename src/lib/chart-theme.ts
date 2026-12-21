@@ -19,10 +19,11 @@ export const CHART_SERIES = [CHART.clay, CHART.clayHover, CHART.sand, CHART.oliv
  */
 export const TOP5_SERIES = [
   "var(--cifra-brand)",
-  "var(--cifra-ink)",
-  "color-mix(in srgb, var(--cifra-brand) 50%, var(--cifra-paper))",
+  // Segunda serie en cobalto claro (propuesta de diseño): antes tinta, que pesaba demasiado.
+  "color-mix(in srgb, var(--cifra-brand) 42%, var(--cifra-surface))",
   "color-mix(in srgb, var(--cifra-brand) 55%, var(--cifra-ink))",
   "var(--cifra-ink-3)",
+  "var(--cifra-ink)",
 ] as const;
 
 export const TOP5_RESTO = "color-mix(in srgb, var(--cifra-ink-3) 45%, var(--cifra-paper))";
@@ -63,6 +64,22 @@ export function waterfallFigureColor(value: number, fallback: string): string {
 export const CHART_AXIS = {
   stroke: CHART.beigeDeep,
   tick: CHART.mute,
+} as const;
+
+/**
+ * Estilo limpio (propuesta de diseño, 2026-12-21): sin eje Y ni cuadrícula, el valor escrito sobre
+ * cada barra o punto, barras con esquinas redondeadas y solo la línea base.
+ */
+export const CHART_CLEAN = {
+  barRadius: [5, 5, 0, 0] as [number, number, number, number],
+  /** Año pasado en cobalto claro; este año en cobalto medio; el periodo elegido en cobalto pleno. */
+  lastYear: "var(--cifra-brand-soft)",
+  thisYear: "color-mix(in srgb, var(--cifra-brand) 70%, var(--cifra-surface))",
+  selected: "var(--cifra-brand)",
+  /** Línea base del eje X, en tinta. */
+  baseline: "var(--cifra-ink)",
+  label: "var(--cifra-ink-2)",
+  labelSize: 11,
 } as const;
 
 /** Tamaño mínimo legible para ejes y etiquetas de dato en las gráficas (px). */

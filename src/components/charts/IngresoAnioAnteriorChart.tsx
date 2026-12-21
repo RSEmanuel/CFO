@@ -2,17 +2,17 @@
 
 import { useLocale } from "@/context/LocaleContext";
 import { useEtiquetaPeriodo } from "@/hooks/use-etiqueta-periodo";
-import { CHART_AXIS, CHART_FONT, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART_AXIS, CHART_CLEAN, CHART_FONT, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { periodLabel, type MonthlyFinancials } from "@/services/financialDataTransformer";
 import { ingresoContraAnioAnterior } from "@/services/ingresoComparativo";
 import { formatAxisTick, formatMxn, type DisplayUnits } from "@/services/money";
 import { useMemo } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-/** Este año en cobalto (el mes elegido sólido), el año pasado en línea: se comparan sin leer números. */
-const ACTUAL = "color-mix(in srgb, var(--cifra-brand) 55%, var(--cifra-surface))";
-const ACTUAL_SELECCIONADO = "var(--cifra-brand)";
-const ANTERIOR = "var(--cifra-line)";
+/** Este año en cobalto (el mes elegido pleno), el año pasado en cobalto claro. */
+const ACTUAL = CHART_CLEAN.thisYear;
+const ACTUAL_SELECCIONADO = CHART_CLEAN.selected;
+const ANTERIOR = CHART_CLEAN.lastYear;
 
 type Dato = {
   periodo: string;
@@ -94,28 +94,22 @@ export function IngresoAnioAnteriorChart({
       </ul>
       <div className="min-h-0 w-full flex-1">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 28, right: 8, left: 8, bottom: 4 }} barGap={3} barCategoryGap="22%">
-            <CartesianGrid vertical={false} stroke={CHART_AXIS.stroke} strokeDasharray="3 3" />
+          {/* Sin eje Y ni cuadrícula: el valor va sobre cada barra de este año. */}
+          <BarChart data={data} margin={{ top: 28, right: 8, left: 8, bottom: 4 }} barGap={4} barCategoryGap="18%">
             <XAxis
               dataKey="label"
               tick={{ fill: CHART_AXIS.tick, fontSize: CHART_FONT }}
-              axisLine={{ stroke: CHART_AXIS.stroke }}
+              axisLine={{ stroke: CHART_CLEAN.baseline, strokeWidth: 1.2 }}
               tickLine={false}
               interval="preserveStartEnd"
               minTickGap={6}
             />
-            <YAxis
-              width={64}
-              tick={{ fill: CHART_AXIS.tick, fontSize: CHART_FONT }}
-              axisLine={false}
-              tickLine={false}
-              tickFormatter={(value: number) => formatAxisTick(value, units)}
-            />
+            <YAxis hide />
             <Tooltip cursor={{ fill: "color-mix(in srgb, var(--cifra-ink) 4%, transparent)" }} content={<ComparadoTooltip />} />
             {hayAnterior ? (
-              <Bar dataKey="anterior" fill={ANTERIOR} radius={[3, 3, 0, 0]} isAnimationActive={false} />
+              <Bar dataKey="anterior" fill={ANTERIOR} radius={CHART_CLEAN.barRadius} isAnimationActive={false} />
             ) : null}
-            <Bar dataKey="actual" radius={[3, 3, 0, 0]} isAnimationActive={false}>
+            <Bar dataKey="actual" radius={CHART_CLEAN.barRadius} isAnimationActive={false}>
               {data.map((dato) => (
                 <Cell key={dato.periodo} fill={dato.periodo === periodo ? ACTUAL_SELECCIONADO : ACTUAL} />
               ))}
@@ -124,18 +118,20 @@ export function IngresoAnioAnteriorChart({
                 content={({ x, y, width, value, index }) => {
                   const dato = index == null ? undefined : data[index];
                   const numero = typeof value === "number" ? value : Number(value);
-                  if (!dato || dato.periodo !== periodo || x == null || y == null || !Number.isFinite(numero)) {
+                  if (!dato || x == null || y == null || !Number.isFinite(numero)) {
                     return null;
                   }
+                  const elegido = dato.periodo === periodo;
                   return (
                     <text
                       x={Number(x) + Number(width ?? 0) / 2}
-                      y={Number(y) - 8}
+                      y={Number(y) - 7}
                       textAnchor="middle"
-                      fill="var(--cifra-ink)"
-                      fontSize={13}
-                      fontWeight={500}
+                      fill={elegido ? "var(--cifra-ink)" : CHART_CLEAN.label}
+                      fontSize={elegido ? 13 : CHART_CLEAN.labelSize}
+                      fontWeight={elegido ? 700 : 400}
                       fontFamily="var(--cifra-font-mono)"
+                      style={{ fontVariantNumeric: "tabular-nums" }}
                     >
                       {formatAxisTick(numero, units)}
                     </text>

@@ -6,7 +6,7 @@
 
 @layer base {
   :root {
-    /* Las cifras usan la misma Manrope que el texto, con dígitos tabulares (.cifra-num). */
+    /* Las cifras usan la misma Titillium Web que el texto, con dígitos tabulares (.cifra-num). */
     --font-mono: var(--font-sans);
     /* Cifra brand tokens mapped to shadcn/ui HSL variables */
     --background: 226 65% 96%; /* --cifra-paper #F1F3FB */
@@ -90,11 +90,11 @@
     @apply bg-background font-sans text-foreground antialiased tracking-[-0.01em];
   }
 
-  /* Manrope trae 400–700: el énfasis de texto se queda en 500 para no gritar. */
+  /* Titillium Web no tiene 500: el énfasis de texto va en 600. */
   b,
   strong,
   th {
-    font-weight: 500;
+    font-weight: 600;
   }
 }
 
@@ -154,34 +154,18 @@
 }
 
 @layer components {
-  /* ---- Shell del portal: terminal financiera clara ----
-     Riel de navegación en tinta (como las plataformas de inversión), lienzo en papel y
-     tarjetas blancas. Solo tokens: el riel reasigna las variables HSL de Tailwind a los
-     valores oscuros de cifra.tokens.css para que sus hijos (selector de cliente, botones)
-     se pinten solos sin clases nuevas. */
+  /* Riel del menú lateral: cobalto muy claro (propuesta de diseño, 2026-12-21). Solo tokens. */
   .cifra-rail {
-    --background: 229 40% 10%; /* --cifra-ink */
-    --chrome: 229 40% 10%;
-    --card: 229 41% 15%; /* tinta un paso más clara: hover y elemento activo */
-    --card-foreground: 229 38% 94%;
-    --foreground: 229 38% 94%; /* --cifra-ink dark #E8EBF7 */
-    --muted: 229 41% 15%;
-    --muted-foreground: 229 23% 72%; /* --cifra-ink-2 dark #AEB5D0 */
-    --secondary: 229 41% 15%;
-    --secondary-foreground: 229 38% 94%;
-    --accent: 229 41% 15%;
-    --accent-foreground: 229 38% 94%;
-    --border: 229 29% 22%; /* --cifra-line dark */
-    --input: 229 29% 22%;
-    --primary: 229 100% 75%; /* --cifra-brand dark #7E97FF */
-    --brand-clay: 229 100% 75%;
-    --ring: 229 100% 75%;
-    background: var(--cifra-ink);
+    background: color-mix(in srgb, var(--cifra-brand-soft) 60%, var(--cifra-surface));
     color: hsl(var(--foreground));
-    color-scheme: dark;
   }
 
-  /* Título de cada módulo: Manrope seminegrita, en tinta. */
+  /* Franja del ícono en las tarjetas de Salud financiera: cobalto claro. */
+  .cifra-metric-side {
+    background: color-mix(in srgb, var(--cifra-brand-soft) 70%, var(--cifra-surface));
+  }
+
+  /* Título de cada módulo: Titillium Web seminegrita, en tinta. */
   .cifra-page-title {
     font-family: var(--cifra-font-sans);
     font-size: 2.25rem;
@@ -206,35 +190,16 @@
     font-family: var(--cifra-font-mono);
     font-variant-numeric: tabular-nums lining-nums;
     font-size: clamp(1.5rem, 1.85vw, 2rem);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.03em;
     color: var(--cifra-ink);
   }
 
-  /* Pestañas de sección: subrayado cobalto, sin cápsulas. */
+  /* Pestañas de sección: botones (propuesta de diseño). La forma la da TabsTrigger; aquí solo el ritmo. */
   .cifra-section-tabs {
-    border-bottom: 1px solid var(--cifra-line);
+    padding-bottom: 0.25rem;
   }
-
-  .cifra-section-tabs .cifra-section-tab {
-    margin-bottom: -1px;
-    padding: 0.75rem 0;
-    font-size: var(--cifra-nav-size);
-    font-weight: 500;
-    color: var(--cifra-ink-3);
-    border-bottom-width: 3px;
-  }
-
-  .cifra-section-tabs .cifra-section-tab:hover {
-    color: var(--cifra-ink);
-  }
-
-  .cifra-section-tabs .cifra-section-tab[data-state="active"] {
-    color: var(--cifra-ink);
-    border-bottom-color: var(--cifra-brand);
-  }
-
 
   .metrics-page {
     margin-inline: auto;
@@ -301,7 +266,7 @@
 
 .recharts-default-tooltip .recharts-tooltip-label {
   color: var(--cifra-ink-3);
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 0.25rem;
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { ChartHeading } from "@/components/charts/ChartHeading";
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { HERO_CHART_COLORS, HeroBarChart } from "@/components/charts/HeroBarChart";
 import { HeroLineChart } from "@/components/charts/HeroLineChart";
@@ -144,12 +145,7 @@ export function CategorySeriesCard({
 
   const titleBlock = (
     <div className="flex items-center gap-2">
-      <span className="flex h-9 w-9 items-center justify-center rounded-control bg-secondary text-clay">
-        <LineChartIcon className="h-4 w-4" />
-      </span>
-      <div className="min-w-0 flex-1">
-        <h2 className="font-sans text-xl font-semibold text-foreground">{categoryLabel}</h2>
-      </div>
+      <ChartHeading icon={LineChartIcon} title={categoryLabel} className="flex-1" />
       <FavoriteStarButton widgetId={favoriteId} label={categoryLabel} />
     </div>
   );
@@ -195,7 +191,7 @@ export function CategorySeriesCard({
                 {titleBlock}
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-sans text-lg text-muted-foreground">{periodLabel(headlineLabel)}</span>
-                  <span className="financial-nums text-4xl font-medium tracking-tight">{headlineValue}</span>
+                  <span className="financial-nums text-4xl font-bold tracking-tight">{headlineValue}</span>
                   {comparableText ? <span className="text-xs text-muted-foreground">{comparableText}</span> : null}
                 </div>
               </div>

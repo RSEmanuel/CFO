@@ -5,7 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useLocale } from "@/context/LocaleContext";
 import { useSession } from "@/context/SessionContext";
-import { ACCOUNT_NAV, isNavActive, PRIMARY_NAV, visibleNav, type AppNavItem } from "@/lib/nav";
+import { ACCOUNT_NAV, isNavActive, NAV_GROUPS, PRIMARY_NAV, visibleNav, type AppNavItem } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { ChevronsLeft, ChevronsRight, LogOut } from "lucide-react";
 import Link from "next/link";
@@ -37,14 +37,17 @@ function NavItemLink({
       onClick={onNavigate}
       onMouseEnter={() => router.prefetch(item.href)}
       className={cn(
-        "flex items-center gap-2.5 rounded-control border-l-2 py-2.5 text-[15px] font-medium transition-colors",
+        "group flex items-center gap-2.5 rounded-control border-l-[3px] py-2 text-[15px] transition-colors",
         collapsed ? "justify-center px-0" : "px-3",
         active
-          ? "border-clay bg-card text-foreground"
-          : "border-transparent text-muted-foreground hover:bg-card/70 hover:text-foreground",
+          ? "border-primary bg-card font-semibold text-foreground shadow-[var(--shadow-card)]"
+          : "border-transparent text-foreground/80 hover:bg-card/70 hover:text-foreground",
       )}
     >
-      <Icon className="h-4 w-4 shrink-0" />
+      <Icon
+        className={cn("h-[18px] w-[18px] shrink-0", active ? "text-primary" : "text-muted-foreground group-hover:text-foreground")}
+        strokeWidth={1.8}
+      />
       {!collapsed ? <span className="truncate">{label}</span> : <span className="sr-only">{label}</span>}
     </Link>
   );
@@ -78,8 +81,12 @@ export function Sidebar() {
     });
   }
 
-  const primary = visibleNav(PRIMARY_NAV, effectiveRole);
-  const account = visibleNav(ACCOUNT_NAV, effectiveRole);
+  // Un solo menú agrupado (Tableros · Centro de datos · Administración); un grupo sin opciones visibles no se muestra.
+  const visible = [...visibleNav(PRIMARY_NAV, effectiveRole), ...visibleNav(ACCOUNT_NAV, effectiveRole)];
+  const groups = NAV_GROUPS.map((group) => ({
+    ...group,
+    items: visible.filter((item) => item.group === group.id),
+  })).filter((group) => group.items.length > 0);
 
   return (
     <TooltipProvider delayDuration={200}>
@@ -101,9 +108,9 @@ export function Sidebar() {
             </Tooltip>
           ) : (
             <div className="min-w-0">
-              {/* El riel siempre es tinta: lleva el lockup para modo oscuro. */}
+              {/* Riel en cobalto claro (el portal siempre se pinta en claro): lockup claro. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/cifra-lockup-dark.svg" alt={t("common.appName")} className="h-7 w-auto" />
+              <img src="/assets/cifra-lockup.svg" alt={t("common.appName")} className="h-7 w-auto" />
               <p className="mt-1 truncate text-xs text-muted-foreground">{t("common.executivePortal")}</p>
             </div>
           )}
@@ -123,17 +130,23 @@ export function Sidebar() {
           <TenantSwitcher collapsed={collapsed} />
         </div>
 
-        <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
-          {primary.map((item) => (
-            <NavItemLink key={item.href} item={item} collapsed={collapsed} />
+        <nav className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+          {groups.map((group, index) => (
+            <div key={group.id} className={cn("flex flex-col gap-0.5", index > 0 && "mt-4")}>
+              {collapsed ? (
+                index > 0 ? <Separator className="mb-3" /> : null
+              ) : (
+                <p className="px-3 pb-1.5 text-xs text-muted-foreground">{t(group.labelKey)}</p>
+              )}
+              {group.items.map((item) => (
+                <NavItemLink key={item.href} item={item} collapsed={collapsed} />
+              ))}
+            </div>
           ))}
         </nav>
 
         <Separator className="my-3" />
         <div className="flex flex-col gap-1">
-          {account.map((item) => (
-            <NavItemLink key={item.href} item={item} collapsed={collapsed} />
-          ))}
           {collapsed ? (
             <Tooltip>
               <TooltipTrigger asChild>
