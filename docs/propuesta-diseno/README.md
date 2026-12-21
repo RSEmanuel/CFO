@@ -3,6 +3,8 @@
 Estado: **maqueta para aprobación. No está programada.**
 
 - `propuesta-graficos.png`: la maqueta renderizada.
+- `propuesta-graficos-titillium.png`: la misma maqueta con Titillium Web en todo el portal (abrir `maqueta.html#titillium`).
+  Sus dígitos miden lo mismo de ancho, así que las cifras se alinean igual que con Manrope.
 - `maqueta.html`: su fuente, ECharts y Manrope, con rutas locales de la sesión que la creó.
 - `referencia-monthly/`: capturas de Monthly que compartió el dueño como referencia, incluida la fuente.
 
