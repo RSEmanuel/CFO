@@ -584,8 +584,7 @@
     "tendencia": "Gráfico de tendencia (ingresos vs costos)",
     "top5": "Top 5 clientes y líneas",
     "cogs": "Desglose COGS",
-    "trendTitle": "Ingresos vs costos",
-    "trendGap": "Ventas menos costo"
+    "trendTitle": "Ingresos vs costos"
   },
   "posicionFinanciera": {
     "tabBs": "Estado de posición",
@@ -606,7 +605,6 @@
     "trialHint": "Movimientos del periodo seleccionado. Los totales de cargos y abonos se muestran aunque no cuadren.",
     "emptyTable": "No hay balanza para este periodo. Carga datos en Ingesta.",
     "information": "Información",
-    "source": "Fuente: Estados Financieros",
     "refresh": "Actualizar datos",
     "collapseAll": "Contraer todo",
     "expandAll": "Expandir todo",
@@ -651,7 +649,6 @@
       "cogs": "Costo de ventas"
     },
     "waterfall": {
-      "eyebrow": "Cascada",
       "title": "De ingresos a utilidad neta",
       "empty": "No hay cifras de resultados para armar la cascada.",
       "amount": "Monto",
@@ -673,7 +670,6 @@
       }
     },
     "gauges": {
-      "eyebrow": "Objetivo",
       "title": "Razones clave",
       "empty": "No hay razones para este periodo.",
       "na": "N/D",
@@ -1013,8 +1009,6 @@
       "dsoTitle": "Días promedio de cobro",
       "dpoTitle": "Antigüedad Prom. Cuentas por Pagar",
       "brechaTitle": "Brecha de financiamiento comercial",
-      "plazoSubtitle": "según tu balanza: saldo de clientes ÷ ventas del mes",
-      "brechaSubtitle": "DSO − DPO",
       "brechaDeficit": "Déficit de plazo comercial: financias a clientes {days} días más de lo que tus proveedores te financian",
       "brechaSuperavit": "Superávit de plazo comercial: tus proveedores financian tu operación",
       "tablaCxc": "Cartera por cliente",

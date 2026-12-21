@@ -78,7 +78,7 @@ function ControlBody({
         if (category === "METRICAS") {
           return hasCatalogFavorites(favorites) ? (
             <section key={category} className="space-y-4">
-              <h2 className="font-sans text-xl font-medium text-foreground">
+              <h2 className="font-sans text-xl font-semibold text-foreground">
                 {t(FAVORITES_CATEGORY_LABEL_KEYS[category])}
               </h2>
               <CatalogFavoritesSection filters={filters} />
@@ -92,7 +92,7 @@ function ControlBody({
         }
         return (
           <section key={category} className="space-y-4">
-            <h2 className="font-sans text-xl font-medium text-foreground">
+            <h2 className="font-sans text-xl font-semibold text-foreground">
               {t(FAVORITES_CATEGORY_LABEL_KEYS[category])}
             </h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">

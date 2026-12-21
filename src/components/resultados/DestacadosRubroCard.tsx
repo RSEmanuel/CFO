@@ -52,7 +52,7 @@ export function DestacadosRubroCard({
   return (
     <article className="relative rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
       <div className="flex items-start justify-between gap-3 pr-10">
-        <p className="font-sans text-lg font-medium text-foreground">{title}</p>
+        <p className="font-sans text-lg font-semibold text-foreground">{title}</p>
         <div className="flex items-center gap-1">
           <FavoriteStarButton widgetId={`destacados:${rubro.key}`} label={title} />
           <Icon className="h-4 w-4 text-muted-foreground" aria-hidden />

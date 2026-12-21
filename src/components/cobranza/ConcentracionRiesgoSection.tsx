@@ -115,7 +115,7 @@ function KpiCard({
 }) {
   return (
     <article className="rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-      <p className="font-sans text-lg font-medium text-foreground">{label}</p>
+      <p className="font-sans text-lg font-semibold text-foreground">{label}</p>
       <p className="text-xs text-muted-foreground">{help}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <p className="financial-nums text-3xl font-medium tracking-tight text-foreground">{value}</p>
@@ -139,7 +139,7 @@ function ParetoChartCard({ chartData, moneda }: { chartData: ParetoPoint[]; mone
       <>
       <div className="flex flex-wrap items-start justify-between gap-3 pr-10">
         <div>
-          <h2 className="font-sans text-lg font-medium text-foreground">
+          <h2 className="font-sans text-lg font-semibold text-foreground">
             {t("cobranza.concentracion.chartTitle")}
           </h2>
         </div>
@@ -396,7 +396,7 @@ function ConcentracionTabla({
     <>
       <section className="relative rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 pr-10">
-          <h2 className="font-sans text-lg font-medium text-foreground">
+          <h2 className="font-sans text-lg font-semibold text-foreground">
             {t("cobranza.concentracion.tablaTitle")}
           </h2>
           <div className="flex items-center gap-3">

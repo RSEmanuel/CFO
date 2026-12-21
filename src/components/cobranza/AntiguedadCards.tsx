@@ -184,7 +184,7 @@ export function AntiguedadCard() {
           <FavoriteStarButton widgetId="table-cobranza-antiguedad" label={t("cobranza.agingSchedule")} />
           <div className="flex flex-wrap items-start justify-between gap-3 pr-10">
             <div>
-              <h2 className="font-sans text-lg font-medium text-foreground">{t("cobranza.agingSchedule")}</h2>
+              <h2 className="font-sans text-lg font-semibold text-foreground">{t("cobranza.agingSchedule")}</h2>
             </div>
             <div className="flex items-center gap-2">
               <div className="flex rounded-control border border-border bg-secondary p-0.5">
@@ -283,7 +283,7 @@ export function SaldosPorClienteCard() {
     <section className="relative rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]">
       <FavoriteStarButton widgetId="table-cobranza-saldos" label={t("cobranza.balancesByClient")} />
       <div className="mb-4 flex items-center justify-between gap-3 pr-10">
-        <h2 className="font-sans text-lg font-medium text-foreground">{t("cobranza.balancesByClient")}</h2>
+        <h2 className="font-sans text-lg font-semibold text-foreground">{t("cobranza.balancesByClient")}</h2>
         <ExportMenu onDownload={exportar} />
       </div>
       <TableScroll>

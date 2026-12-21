@@ -69,7 +69,7 @@ function ActividadCard({ family, periodo, units }: { family: FlujoActividadFamil
       {(toggle, expanded) => (
         <>
           <div className="flex items-start justify-between gap-3">
-            <h3 className="font-sans text-lg font-medium text-foreground">{familyTitle}</h3>
+            <h3 className="font-sans text-lg font-semibold text-foreground">{familyTitle}</h3>
             {toggle}
           </div>
           <div className={cn("mt-4 flex flex-col gap-6 lg:flex-row", expanded && "flex-1")}>
@@ -107,7 +107,7 @@ function ActividadCard({ family, periodo, units }: { family: FlujoActividadFamil
             </div>
 
             <aside className="min-w-0 lg:w-[35%]">
-              <h3 className="font-sans text-base font-medium text-foreground">{t("flujo.explanation")}</h3>
+              <h3 className="font-sans text-base font-semibold text-foreground">{t("flujo.explanation")}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{family.descriptionKey ? t(family.descriptionKey) : family.description}</p>
               <dl className="mt-4 space-y-2">
                 <div className="flex items-center justify-between gap-3 text-sm">

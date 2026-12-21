@@ -135,7 +135,7 @@ export function ResultadosPresupuestoView({
             <div className="flex flex-wrap items-start justify-between gap-4 pr-10">
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-sans text-xl font-medium text-foreground">
+                  <h3 className="font-sans text-xl font-semibold text-foreground">
                     {t("resultados.budgetProjection")}
                   </h3>
                   <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.presupuesto} label={t("resultados.budgetProjection")} />
@@ -263,7 +263,7 @@ export function ResultadosPresupuestoView({
             ) : (
               <>
                 <div className="mt-6">
-                  <h4 className="font-sans text-base font-medium">{t("resultados.incomeHistoryProjection")}</h4>
+                  <h4 className="font-sans text-base font-semibold">{t("resultados.incomeHistoryProjection")}</h4>
                   <div className={cn("mt-2 min-w-0", expanded ? "h-[calc(100vh-14rem)] min-h-[340px]" : "h-[340px]")}>
                     <BudgetForecastChart
                       data={model.chart}
@@ -330,7 +330,7 @@ export function ResultadosPresupuestoView({
             {model.unavailable ? null : (
               <div className="mt-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h4 className="font-sans text-base font-medium">{t("resultados.projectedPl")}</h4>
+                  <h4 className="font-sans text-base font-semibold">{t("resultados.projectedPl")}</h4>
                   <div className="inline-flex h-9 rounded-control border border-input p-0.5">
                     {GROUPINGS.map((item) => (
                       <button
@@ -397,7 +397,7 @@ export function ResultadosPresupuestoView({
             </p>
 
             <div className="mt-5 border-t border-beige-deep pt-4">
-              <h4 className="font-sans text-base font-medium">{t("resultados.projectionAssumptions")}</h4>
+              <h4 className="font-sans text-base font-semibold">{t("resultados.projectionAssumptions")}</h4>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-muted-foreground">
                 {model.assumptions.map((assumption) => (
                   <li key={assumption.messageKey}>{t(assumption.messageKey, assumption.values)}</li>

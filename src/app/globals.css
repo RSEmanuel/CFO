@@ -195,7 +195,7 @@
   .cifra-kpi-label {
     font-family: var(--cifra-eyebrow-font);
     font-size: 0.8125rem;
-    font-weight: var(--cifra-eyebrow-weight);
+    font-weight: 600;
     line-height: 1.3;
     letter-spacing: 0.06em;
     text-transform: var(--cifra-eyebrow-transform);

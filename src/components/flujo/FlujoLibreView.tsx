@@ -150,7 +150,7 @@ export function FlujoLibreView({ periodo, units }: { periodo: string; units: Dis
         <>
           <FavoriteStarButton widgetId="chart-flujo-libre" label={t("flujo.libre.title")} />
           <div className="mb-1 flex items-start justify-between gap-3 pr-10">
-            <h3 className="font-sans text-lg font-medium text-foreground">{t("flujo.libre.title")}</h3>
+            <h3 className="font-sans text-lg font-semibold text-foreground">{t("flujo.libre.title")}</h3>
             {toggle}
           </div>
 

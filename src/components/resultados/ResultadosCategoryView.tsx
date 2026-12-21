@@ -134,12 +134,6 @@ export function CategorySeriesCard({
   const [chartView, setChartView] = useState<"month" | "year">("month");
   const canToggleYear = category === "Ingreso" && temporalidad === "month" && Boolean(yearlyChartData?.length);
   const showYearly = canToggleYear && chartView === "year";
-  const tempoLabel =
-    temporalidad === "year" || showYearly
-      ? t("resultados.annual")
-      : temporalidad === "quarter"
-        ? t("resultados.quarterly")
-        : t("resultados.monthly");
   const categoryLabel = t(category === "Ingreso" ? "resultados.income" : "resultados.cost");
   const favoriteId = category === "Ingreso" ? RESULTADOS_FAVORITE.serieIngreso : RESULTADOS_FAVORITE.serieCosto;
   const headlineValue = headlineTotal == null ? t("common.na") : formatAxisTick(headlineTotal, units);
@@ -154,10 +148,7 @@ export function CategorySeriesCard({
         <LineChartIcon className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">
-        <h2 className="font-sans text-xl font-medium text-foreground">{categoryLabel}</h2>
-        <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-          {tempoLabel} | {units.toUpperCase()} | MXN
-        </p>
+        <h2 className="font-sans text-xl font-semibold text-foreground">{categoryLabel}</h2>
       </div>
       <FavoriteStarButton widgetId={favoriteId} label={categoryLabel} />
     </div>
@@ -314,7 +305,7 @@ export function IncomeBreakdownCard({
               <BarChartHorizontal className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 className="font-sans text-xl font-medium text-foreground">{t("resultados.incomeBreakdown")}</h2>
+              <h2 className="font-sans text-xl font-semibold text-foreground">{t("resultados.incomeBreakdown")}</h2>
               <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                 {periodLabel(headlineLabel)} | {t("resultados.pctOfRevenue")}
               </p>
