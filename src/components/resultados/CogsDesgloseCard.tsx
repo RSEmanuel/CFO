@@ -46,7 +46,7 @@ export function CogsDesgloseCard({ periodo, units }: CogsDesgloseCardProps) {
             <PackageSearch className="h-4 w-4" />
           </span>
           <div>
-            <h3 className="font-sans text-lg font-medium text-foreground">{t("resultados.cogs.title")}</h3>
+            <h3 className="font-sans text-lg font-semibold text-foreground">{t("resultados.cogs.title")}</h3>
             <p className="text-sm text-muted-foreground">
               {error ?? (data?.hasBalanza ? t("resultados.cogs.empty") : t("resultados.incomeMixEmpty"))}
             </p>
@@ -75,7 +75,7 @@ export function CogsDesgloseCard({ periodo, units }: CogsDesgloseCardProps) {
         <>
           <div className="mb-1 flex flex-wrap items-start justify-between gap-3 pr-10">
             <div>
-              <h3 className="font-sans text-lg font-medium text-foreground">{t("resultados.cogs.title")}</h3>
+              <h3 className="font-sans text-lg font-semibold text-foreground">{t("resultados.cogs.title")}</h3>
             </div>
             <div className="flex items-center gap-1">
               <FavoriteStarButton widgetId="chart-cogs-desglose" label={t("resultados.cogs.title")} />

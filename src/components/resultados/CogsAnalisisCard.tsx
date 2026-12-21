@@ -134,7 +134,7 @@ export function CogsAnalisisCard({ periodo }: CogsAnalisisCardProps) {
             <PackageSearch className="h-4 w-4" />
           </span>
           <div>
-            <h3 className="font-sans text-lg font-medium text-foreground">{t("resultados.cogs.analisisTitle")}</h3>
+            <h3 className="font-sans text-lg font-semibold text-foreground">{t("resultados.cogs.analisisTitle")}</h3>
             <p className="text-sm text-muted-foreground">{error ?? t("resultados.incomeMixEmpty")}</p>
           </div>
         </div>
@@ -155,7 +155,7 @@ export function CogsAnalisisCard({ periodo }: CogsAnalisisCardProps) {
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3 pr-10">
             <div className="flex items-start gap-2">
               <div>
-                <h3 className="font-sans text-xl font-medium text-foreground">{t("resultados.cogs.analisisTitle")}</h3>
+                <h3 className="font-sans text-xl font-semibold text-foreground">{t("resultados.cogs.analisisTitle")}</h3>
               </div>
               <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.cogsAnalisis} label={t("resultados.cogs.analisisTitle")} />
             </div>

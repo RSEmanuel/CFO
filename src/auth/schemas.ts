@@ -1,10 +1,6 @@
 import { z } from "zod";
 import { UserRole } from "@/generated/prisma/enums";
 
-export const refreshSchema = z.object({
-  refreshToken: z.string().min(1, "Falta el refresh token."),
-});
-
 export const loginSchema = z.object({
   email: z.string().email("El correo no es válido."),
   password: z.string().min(1, "La contraseña es obligatoria."),

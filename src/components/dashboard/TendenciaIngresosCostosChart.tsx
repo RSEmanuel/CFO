@@ -3,7 +3,7 @@
 import { ExpandableShell } from "@/components/charts/ExpandableChartCard";
 import { FavoriteStarButton } from "@/components/favorites/favorite-star-button";
 import { useLocale } from "@/context/LocaleContext";
-import { CHART_AXIS, CHART_FONT, CHART_TOOLTIP } from "@/lib/chart-theme";
+import { CHART, CHART_AXIS, CHART_TOOLTIP } from "@/lib/chart-theme";
 import { cn } from "@/lib/utils";
 import {
   periodLabel,
@@ -12,13 +12,12 @@ import {
   type MonthlyFinancials,
 } from "@/services/financialDataTransformer";
 import { formatAxisTick, formatCompactAxis, formatMxn, type DisplayUnits } from "@/services/money";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Area,
   CartesianGrid,
-  ComposedChart,
   LabelList,
   Line,
+  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -26,7 +25,6 @@ import {
 } from "recharts";
 import { useNarrowScreen } from "@/hooks/use-narrow-screen";
 import { useEtiquetaPeriodo } from "@/hooks/use-etiqueta-periodo";
-import { brechaPct, trendScale } from "@/lib/tendenciaEscala";
 
 type TendenciaIngresosCostosChartProps = {
   rows: MonthlyFinancials[];
@@ -36,250 +34,377 @@ type TendenciaIngresosCostosChartProps = {
 
 type TrendDatum = {
   label: string;
-  ingreso: number | null;
-  costo: number | null;
-  /** [costo, ingreso]: la franja de lo que queda después del costo. */
-  brecha: [number, number] | null;
+  ingreso: number;
+  costo: number;
 };
 
-/**
- * Series en tinta y grafito: el rojo y el verde quedan para decir si algo va bien o mal,
- * no para distinguir líneas. La franja cobalto es lo que queda de cada venta después del costo.
- */
-const INGRESO_LINE = "var(--cifra-ink)";
-const COSTO_LINE = "var(--cifra-ink-3)";
-const BRECHA_FILL = "color-mix(in srgb, var(--cifra-brand) 14%, transparent)";
-const BRECHA_SWATCH = "color-mix(in srgb, var(--cifra-brand) 28%, transparent)";
+const TOOLTIP_STYLE = CHART_TOOLTIP;
 
-const CHART_MARGIN = { top: 28, right: 24, left: 8, bottom: 8 } as const;
+/** Paleta local ingreso/costo (no usa CHART.clay/coral: esos alimentan HeroLine y otros). */
+const INGRESO_LINE = "var(--cifra-good)";
+const INGRESO_LABEL = "var(--cifra-good)";
+const COSTO_LINE = "var(--cifra-bad)";
+const COSTO_LABEL = "var(--cifra-bad)";
 
-function finite(value: number | null | undefined): value is number {
+function seriesNumbers(data: TrendDatum[], key: "ingreso" | "costo"): Array<number | null> {
+  return data.map((datum) => {
+    const value = datum[key];
+    return typeof value === "number" && Number.isFinite(value) ? value : null;
+  });
+}
+
+function neighbor(values: Array<number | null>, index: number, delta: number): number | null {
+  const next = index + delta;
+  if (next < 0 || next >= values.length) {
+    return null;
+  }
+  return values[next] ?? null;
+}
+
+function isLocalPeak(values: Array<number | null>, index: number): boolean {
+  const value = values[index];
+  if (value == null) {
+    return false;
+  }
+  const prev = neighbor(values, index, -1);
+  const next = neighbor(values, index, 1);
+  if (prev == null && next == null) {
+    return false;
+  }
+  if (prev == null) {
+    return next != null && value > next;
+  }
+  if (next == null) {
+    return value > prev;
+  }
+  return value >= prev && value >= next && value > Math.min(prev, next);
+}
+
+function isLocalValley(values: Array<number | null>, index: number): boolean {
+  const value = values[index];
+  if (value == null) {
+    return false;
+  }
+  const prev = neighbor(values, index, -1);
+  const next = neighbor(values, index, 1);
+  if (prev == null && next == null) {
+    return false;
+  }
+  if (prev == null) {
+    return next != null && value < next;
+  }
+  if (next == null) {
+    return value < prev;
+  }
+  return value <= prev && value <= next && value < Math.max(prev, next);
+}
+
+const CHART_HEIGHT = 340;
+const CHART_MARGIN = { top: 32, right: 36, left: 8, bottom: 28 } as const;
+const SERIES_CLOSE_RATIO = 0.18;
+const SERIES_VERY_CLOSE_RATIO = 0.08;
+
+type PointLabelLayout = {
+  side: "top" | "bottom";
+  dx: number;
+  dy: number;
+};
+
+function isFiniteValue(value: number | null | undefined): value is number {
   return typeof value === "number" && Number.isFinite(value);
 }
 
-function LastPointLabel({
+/**
+ * Densidad de etiquetas: TTM (≤12) marca todos los puntos finitos. Más allá,
+ * ingreso va cada 2 meses + extremos/picos; costo replica esos puntos y suma
+ * picos/valles propios (no se oculta para “hacer hueco”).
+ */
+function incomeLabelMask(values: Array<number | null>): boolean[] {
+  const length = values.length;
+  if (length <= 12) {
+    return values.map((value) => isFiniteValue(value));
+  }
+  return values.map((value, index) => {
+    if (!isFiniteValue(value)) {
+      return false;
+    }
+    if (index === 0 || index === length - 1 || index % 2 === 0) {
+      return true;
+    }
+    return isLocalPeak(values, index);
+  });
+}
+
+function costLabelMask(values: Array<number | null>, incomeVisible: boolean[]): boolean[] {
+  const length = values.length;
+  if (length <= 12) {
+    return values.map((value) => isFiniteValue(value));
+  }
+  return values.map((value, index) => {
+    if (!isFiniteValue(value)) {
+      return false;
+    }
+    if (incomeVisible[index]) {
+      return true;
+    }
+    return isLocalPeak(values, index) || isLocalValley(values, index);
+  });
+}
+
+function seriesGapRatio(ingreso: number, costo: number): number {
+  const mag = Math.max(Math.abs(ingreso), Math.abs(costo), 1);
+  return Math.abs(ingreso - costo) / mag;
+}
+
+function buildTrendLabelLayouts(
+  data: TrendDatum[],
+  incomeVisible: boolean[],
+  costVisible: boolean[],
+): { ingreso: PointLabelLayout[]; costo: PointLabelLayout[] } {
+  const last = data.length - 1;
+  const ingreso: PointLabelLayout[] = [];
+  const costo: PointLabelLayout[] = [];
+
+  for (let index = 0; index < data.length; index++) {
+    const both = Boolean(incomeVisible[index] && costVisible[index]);
+    const gap =
+      both && isFiniteValue(data[index].ingreso) && isFiniteValue(data[index].costo)
+        ? seriesGapRatio(data[index].ingreso, data[index].costo)
+        : 1;
+    const close = both && gap < SERIES_CLOSE_RATIO;
+    const veryClose = both && gap < SERIES_VERY_CLOSE_RATIO;
+    const interior = index !== 0 && index !== last;
+    const staggerX = both && interior && (close || veryClose);
+    const even = index % 2 === 0;
+
+    ingreso.push({
+      side: "top",
+      dy: close ? -18 : -10,
+      dx: staggerX ? (even ? -10 : 10) : 0,
+    });
+    costo.push({
+      side: "bottom",
+      dy: close ? 22 : 16,
+      dx: staggerX ? (even ? 10 : -10) : 0,
+    });
+  }
+
+  return { ingreso, costo };
+}
+
+function TrendPointLabel({
   x,
   y,
-  index,
   value,
-  lastIndex,
-  below,
+  index,
+  color,
+  visible,
+  layouts,
+  plotBottom,
 }: {
   x?: number | string;
   y?: number | string;
-  index?: number;
   value?: number | string | null;
-  lastIndex: number;
-  below?: boolean;
+  index?: number;
+  color: string;
+  visible: boolean[];
+  layouts: PointLabelLayout[];
+  /** Borde inferior del área de trazo, en px; cambia con la tarjeta ampliada. */
+  plotBottom: number;
 }) {
-  const numeric = typeof value === "number" ? value : Number(value);
-  if (index !== lastIndex || x == null || y == null || !Number.isFinite(numeric)) {
+  if (x == null || y == null || index == null || !visible[index]) {
     return null;
   }
+  const layout = layouts[index];
+  if (!layout) {
+    return null;
+  }
+  const numeric = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(numeric)) {
+    return null;
+  }
+  const last = visible.length - 1;
+  const textAnchor = index === 0 ? "start" : index === last ? "end" : "middle";
+  let { side, dx, dy } = layout;
+  const px = Number(x);
+  const py = Number(y);
+
+  if (side === "bottom" && py + dy > plotBottom - 6) {
+    const room = plotBottom - 8 - py;
+    if (room >= 10) {
+      dy = room;
+    } else {
+      side = "top";
+      dy = -10;
+      if (dx === 0 && index !== 0 && index !== last) {
+        dx = index % 2 === 0 ? 10 : -10;
+      }
+    }
+  }
+  if (side === "top" && py + dy < 8) {
+    dy = Math.min(-6, 8 - py);
+  }
+
   return (
     <text
-      x={Number(x) - 8}
-      y={Number(y) + (below ? 20 : -12)}
-      textAnchor="end"
-      fill="var(--cifra-ink)"
-      fontSize={13}
+      x={px + dx}
+      y={py + dy}
+      textAnchor={textAnchor}
+      fill={color}
+      fontSize={12}
       fontWeight={500}
-      fontFamily="var(--cifra-font-mono)"
       stroke="var(--cifra-surface)"
-      strokeWidth={4}
+      strokeWidth={3}
       paintOrder="stroke fill"
-      style={{ pointerEvents: "none", fontVariantNumeric: "tabular-nums" }}
+      style={{ pointerEvents: "none" }}
     >
       {formatCompactAxis(numeric)}
     </text>
   );
 }
 
-function lastDot(lastIndex: number, color: string) {
-  // Solo el último mes lleva punto: el resto se lee al pasar el cursor.
-  function LastDot(props: { cx?: number; cy?: number; index?: number }) {
-    const { cx, cy, index } = props;
-    if (index !== lastIndex || cx == null || cy == null) {
-      return <g key={`dot-${index}`} />;
-    }
-    return (
-      <circle key={`dot-${index}`} cx={cx} cy={cy} r={4.5} fill="var(--cifra-surface)" stroke={color} strokeWidth={2} />
-    );
-  }
-  return LastDot;
-}
-
-function TrendTooltip({
-  active,
-  payload,
-  label,
-}: {
-  active?: boolean;
-  payload?: Array<{ payload?: TrendDatum }>;
-  label?: string;
-}) {
-  const { t } = useLocale();
-  const datum = payload?.[0]?.payload;
-  if (!active || !datum) {
-    return null;
-  }
-  const pct = brechaPct(datum.ingreso, datum.costo);
-  const gap = finite(datum.ingreso) && finite(datum.costo) ? datum.ingreso - datum.costo : null;
-  const rows: Array<[string, string, string]> = [
-    [t("resultados.income"), finite(datum.ingreso) ? formatMxn(datum.ingreso) : t("common.na"), INGRESO_LINE],
-    [t("resultados.cost"), finite(datum.costo) ? formatMxn(datum.costo) : t("common.na"), COSTO_LINE],
-    [
-      t("widgets.trendGap"),
-      gap == null ? t("common.na") : `${formatMxn(gap)}${pct == null ? "" : ` · ${pct.toFixed(0)}%`}`,
-      BRECHA_SWATCH,
-    ],
-  ];
-  return (
-    <div style={CHART_TOOLTIP}>
-      <p className="mb-1 text-[13px] font-medium text-muted-foreground">{label}</p>
-      {rows.map(([name, value, color]) => (
-        <p key={name} className="flex items-center justify-between gap-6 text-sm">
-          <span className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-sm" style={{ background: color }} aria-hidden />
-            {name}
-          </span>
-          <span className="cifra-num">{value}</span>
-        </p>
-      ))}
-    </div>
-  );
-}
-
-export function TendenciaIngresosCostosChart({ rows, units, endPeriod }: TendenciaIngresosCostosChartProps) {
+export function TendenciaIngresosCostosChart({
+  rows,
+  units,
+  endPeriod,
+}: TendenciaIngresosCostosChartProps) {
   const { t } = useLocale();
   const narrow = useNarrowScreen();
   const etiquetaPeriodo = useEtiquetaPeriodo();
-  const data = useMemo<TrendDatum[]>(
+  const data = useMemo(
     () =>
-      trailingMonthlyRows(rows, endPeriod, TREND_WINDOW_MONTHS).map((row) => {
-        const ingreso = finite(row.ingreso_total) ? row.ingreso_total : null;
-        const costo = finite(row.costo_total) ? row.costo_total : null;
-        return {
-          label: etiquetaPeriodo(periodLabel(row.periodo)),
-          ingreso,
-          costo,
-          brecha: ingreso != null && costo != null ? [costo, ingreso] : null,
-        };
-      }),
+      trailingMonthlyRows(rows, endPeriod, TREND_WINDOW_MONTHS).map((row) => ({
+        label: etiquetaPeriodo(periodLabel(row.periodo)),
+        ingreso: row.ingreso_total,
+        costo: row.costo_total,
+      })),
     [rows, endPeriod, etiquetaPeriodo],
   );
-  const scale = useMemo(() => trendScale(data), [data]);
+  const incomeVisible = useMemo(() => incomeLabelMask(seriesNumbers(data, "ingreso")), [data]);
+  const costVisible = useMemo(
+    () => costLabelMask(seriesNumbers(data, "costo"), incomeVisible),
+    [data, incomeVisible],
+  );
+  const labelLayouts = useMemo(
+    () => buildTrendLabelLayouts(data, incomeVisible, costVisible),
+    [data, incomeVisible, costVisible],
+  );
+
+  // Alto real del contenedor: 340 px normal, más con la tarjeta ampliada.
+  const chartBoxRef = useRef<HTMLDivElement>(null);
+  const [chartHeight, setChartHeight] = useState(CHART_HEIGHT);
+  const hasData = data.length > 0;
+  useEffect(() => {
+    const node = chartBoxRef.current;
+    if (!node || typeof ResizeObserver === "undefined") {
+      return;
+    }
+    const observer = new ResizeObserver(([entry]) => {
+      setChartHeight(entry.contentRect.height || CHART_HEIGHT);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasData]);
+  const plotBottom = chartHeight - CHART_MARGIN.bottom;
 
   if (data.length === 0) {
     return null;
   }
 
-  const lastIndex = data.length - 1;
-  const last = data[lastIndex];
-  const lastGap = finite(last.ingreso) && finite(last.costo) ? last.ingreso - last.costo : null;
-  const lastPct = brechaPct(last.ingreso, last.costo);
-  const kpis: Array<[string, string]> = [
-    [`${t("resultados.income")} · ${last.label}`, finite(last.ingreso) ? formatAxisTick(last.ingreso, units) : t("common.na")],
-    [`${t("resultados.cost")} · ${last.label}`, finite(last.costo) ? formatAxisTick(last.costo, units) : t("common.na")],
-    [
-      t("widgets.trendGap"),
-      lastGap == null ? t("common.na") : `${formatAxisTick(lastGap, units)}${lastPct == null ? "" : ` · ${lastPct.toFixed(0)}%`}`,
-    ],
-  ];
-
   return (
     <ExpandableShell className="p-6">
       {(toggle, expanded) => (
-        <>
-          <div className="mb-2 flex flex-wrap items-start justify-between gap-3 pr-10">
-            <h2 className="font-sans text-xl font-medium text-foreground">{t("widgets.trendTitle")}</h2>
-            <div className="flex items-center gap-2">
-              <FavoriteStarButton widgetId="chart-ingresos-costos" label={t("widgets.trendTitle")} />
-              {toggle}
-            </div>
-          </div>
-          <dl className="mb-3 flex flex-wrap gap-x-10 gap-y-3">
-            {kpis.map(([label, value]) => (
-              <div key={label}>
-                <dt className="cifra-kpi-label">{label}</dt>
-                <dd className="cifra-num mt-1 text-[1.75rem] font-medium leading-tight tracking-tight text-foreground">
-                  {value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <ul className="mb-2 flex flex-wrap items-center gap-5 text-[13px] text-muted-foreground">
+      <>
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-3 pr-10">
+        <div>
+          <h2 className="font-sans text-xl font-semibold text-foreground">{t("widgets.trendTitle")}</h2>
+        </div>
+        <div className="flex items-center gap-2">
+          <FavoriteStarButton widgetId="chart-ingresos-costos" label={t("widgets.trendTitle")} />
+          <ul className="flex items-center gap-4 text-xs text-muted-foreground">
             <li className="flex items-center gap-1.5">
-              <span className="h-[3px] w-4 rounded-full" style={{ backgroundColor: INGRESO_LINE }} aria-hidden />
+              <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: INGRESO_LINE }} />
               {t("resultados.income")}
             </li>
             <li className="flex items-center gap-1.5">
-              <span className="h-[3px] w-4 rounded-full" style={{ backgroundColor: COSTO_LINE }} aria-hidden />
+              <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: COSTO_LINE }} />
               {t("resultados.cost")}
             </li>
-            <li className="flex items-center gap-1.5">
-              <span className="h-2.5 w-4 rounded-sm" style={{ backgroundColor: BRECHA_SWATCH }} aria-hidden />
-              {t("widgets.trendGap")}
-            </li>
           </ul>
-          <div className={cn("w-full min-w-0", expanded ? "min-h-0 flex-1" : "h-[320px]")}>
-            <ResponsiveContainer width="100%" height="100%">
-              <ComposedChart data={data} margin={CHART_MARGIN}>
-                <CartesianGrid vertical={false} stroke={CHART_AXIS.stroke} strokeDasharray="3 3" />
-                <XAxis
-                  dataKey="label"
-                  interval={narrow ? "preserveStartEnd" : 0}
-                  minTickGap={narrow ? 12 : 5}
-                  tick={{ fill: CHART_AXIS.tick, fontSize: CHART_FONT }}
-                  axisLine={{ stroke: CHART_AXIS.stroke }}
-                  tickLine={false}
-                />
-                <YAxis
-                  width={64}
-                  domain={scale.domain}
-                  ticks={scale.ticks}
-                  tick={{ fill: CHART_AXIS.tick, fontSize: CHART_FONT }}
-                  axisLine={false}
-                  tickLine={false}
-                  tickFormatter={(value: number) => formatAxisTick(value, units)}
-                />
-                <Tooltip cursor={{ stroke: CHART_AXIS.stroke, strokeWidth: 1 }} content={<TrendTooltip />} />
-                <Area
-                  type="monotone"
-                  dataKey="brecha"
-                  stroke="none"
-                  fill={BRECHA_FILL}
-                  isAnimationActive={false}
-                  activeDot={false}
-                />
-                <Line
-                  type="monotone"
+          {toggle}
+        </div>
+      </div>
+      <div ref={chartBoxRef} className={cn("w-full min-w-0", expanded ? "min-h-0 flex-1" : "h-[340px]")}>
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={data} margin={CHART_MARGIN}>
+            <CartesianGrid vertical={false} stroke={CHART_AXIS.stroke} strokeDasharray="3 3" />
+            <XAxis
+              dataKey="label"
+              interval={narrow ? "preserveStartEnd" : 0}
+              minTickGap={narrow ? 12 : 5}
+              tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
+              axisLine={{ stroke: CHART_AXIS.stroke }}
+              tickLine={false}
+            />
+            <YAxis
+              width={64}
+              domain={[0, (dataMax: number) => (Number.isFinite(dataMax) ? dataMax * 1.18 : 0)]}
+              tick={{ fill: CHART_AXIS.tick, fontSize: 12 }}
+              axisLine={false}
+              tickLine={false}
+              tickFormatter={(value: number) => formatAxisTick(value, units)}
+            />
+            <Tooltip
+              cursor={{ stroke: CHART.beigeDeep, strokeWidth: 1 }}
+              contentStyle={TOOLTIP_STYLE}
+              formatter={(value, name) => [formatMxn(Number(value)), name]}
+            />
+            <Line
+              type="monotone"
+              dataKey="ingreso"
+              name={t("resultados.income")}
+              stroke={INGRESO_LINE}
+              strokeWidth={2.5}
+              dot={{ r: 3.5, fill: "var(--cifra-surface)", stroke: INGRESO_LINE, strokeWidth: 2 }}
+              activeDot={{ r: 6, fill: "var(--cifra-surface)", stroke: INGRESO_LINE, strokeWidth: 2 }}
+              isAnimationActive={false}
+            >
+              {narrow ? null : (
+                <LabelList
                   dataKey="ingreso"
-                  name={t("resultados.income")}
-                  stroke={INGRESO_LINE}
-                  strokeWidth={2.5}
-                  dot={lastDot(lastIndex, INGRESO_LINE)}
-                  activeDot={{ r: 5, fill: "var(--cifra-surface)", stroke: INGRESO_LINE, strokeWidth: 2 }}
-                  isAnimationActive={false}
-                >
-                  <LabelList dataKey="ingreso" content={<LastPointLabel lastIndex={lastIndex} />} />
-                </Line>
-                <Line
-                  type="monotone"
+                  position="top"
+                  offset={10}
+                  content={
+                    <TrendPointLabel color={INGRESO_LABEL} visible={incomeVisible} layouts={labelLayouts.ingreso} plotBottom={plotBottom} />
+                  }
+                />
+              )}
+            </Line>
+            <Line
+              type="monotone"
+              dataKey="costo"
+              name={t("resultados.cost")}
+              stroke={COSTO_LINE}
+              strokeWidth={2.5}
+              dot={{ r: 3.5, fill: "var(--cifra-surface)", stroke: COSTO_LINE, strokeWidth: 2 }}
+              activeDot={{ r: 6, fill: "var(--cifra-surface)", stroke: COSTO_LINE, strokeWidth: 2 }}
+              isAnimationActive={false}
+            >
+              {narrow ? null : (
+                <LabelList
                   dataKey="costo"
-                  name={t("resultados.cost")}
-                  stroke={COSTO_LINE}
-                  strokeWidth={2}
-                  dot={lastDot(lastIndex, COSTO_LINE)}
-                  activeDot={{ r: 5, fill: "var(--cifra-surface)", stroke: COSTO_LINE, strokeWidth: 2 }}
-                  isAnimationActive={false}
-                >
-                  <LabelList dataKey="costo" content={<LastPointLabel lastIndex={lastIndex} below />} />
-                </Line>
-              </ComposedChart>
-            </ResponsiveContainer>
-          </div>
-        </>
+                  position="bottom"
+                  offset={10}
+                  content={
+                    <TrendPointLabel color={COSTO_LABEL} visible={costVisible} layouts={labelLayouts.costo} plotBottom={plotBottom} />
+                  }
+                />
+              )}
+            </Line>
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+      </>
       )}
     </ExpandableShell>
   );

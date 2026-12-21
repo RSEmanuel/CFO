@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { ACCESS_TOKEN_KEY, ApiError, REFRESH_TOKEN_KEY, apiRequest } from "./api";
+import { ApiError, SESSION_HINT_KEY, apiRequest } from "./api";
 
-type Call = { url: string; auth: string | null };
+type Call = { url: string; auth: string | null; credentials: RequestCredentials | undefined };
 
 const store = new Map<string, string>();
 const memoryStorage = {
@@ -18,21 +18,24 @@ function json(status: number, body: unknown): Response {
 
 const unauthorized = () => json(401, { success: false, error: { code: "UNAUTHORIZED", message: "No autenticado" } });
 
-/** fetch falso: las llamadas a datos responden 401 hasta que llega con el token renovado. */
+/**
+ * fetch falso con la sesión en una cookie simulada: las llamadas a datos dan 401 hasta que la
+ * renovación «pone» la cookie nueva.
+ */
 function mockFetch(options: { refreshOk: boolean; acceptRenewed: boolean }): Call[] {
   const calls: Call[] = [];
+  let renewed = false;
   globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
-    const auth = new Headers(init?.headers).get("Authorization");
-    calls.push({ url, auth });
+    calls.push({ url, auth: new Headers(init?.headers).get("Authorization"), credentials: init?.credentials });
     if (url === "/api/auth/refresh") {
       // Respuesta lenta para que las llamadas en paralelo choquen con la renovación en curso.
       await new Promise((resolve) => setTimeout(resolve, 10));
-      return options.refreshOk
-        ? json(200, { success: true, data: { accessToken: "renewed" } })
-        : unauthorized();
+      if (!options.refreshOk) return unauthorized();
+      renewed = true;
+      return json(200, { success: true, data: { expiresIn: 3600 } });
     }
-    if (auth === "Bearer renewed" && options.acceptRenewed) {
+    if (renewed && options.acceptRenewed) {
       return json(200, { success: true, data: { ok: url } });
     }
     return unauthorized();
@@ -40,11 +43,17 @@ function mockFetch(options: { refreshOk: boolean; acceptRenewed: boolean }): Cal
   return calls;
 }
 
-describe("apiRequest con token vencido", () => {
+describe("apiRequest con sesión en cookies", () => {
   beforeEach(() => {
     store.clear();
-    store.set(ACCESS_TOKEN_KEY, "expired");
-    store.set(REFRESH_TOKEN_KEY, "refresh");
+    store.set(SESSION_HINT_KEY, "1");
+  });
+
+  it("nunca manda tokens en Authorization: viaja la cookie", async () => {
+    const calls = mockFetch({ refreshOk: true, acceptRenewed: true });
+    await apiRequest("/api/admin/users");
+    assert.ok(calls.every((call) => call.auth === null));
+    assert.ok(calls.every((call) => call.credentials === "same-origin"));
   });
 
   it("401 renueva y reintenta una sola vez", async () => {
@@ -52,12 +61,10 @@ describe("apiRequest con token vencido", () => {
     const data = await apiRequest<{ ok: string }>("/api/admin/users");
 
     assert.deepEqual(data, { ok: "/api/admin/users" });
-    assert.deepEqual(calls, [
-      { url: "/api/admin/users", auth: "Bearer expired" },
-      { url: "/api/auth/refresh", auth: "Bearer expired" },
-      { url: "/api/admin/users", auth: "Bearer renewed" },
-    ]);
-    assert.equal(store.get(ACCESS_TOKEN_KEY), "renewed");
+    assert.deepEqual(
+      calls.map((call) => call.url),
+      ["/api/admin/users", "/api/auth/refresh", "/api/admin/users"],
+    );
   });
 
   it("si el reintento vuelve a dar 401 no renueva otra vez", async () => {
@@ -75,11 +82,10 @@ describe("apiRequest con token vencido", () => {
     assert.equal(calls.filter((call) => call.url === "/api/auth/refresh").length, 1);
   });
 
-  it("si la renovación falla borra los dos tokens", async () => {
+  it("si la renovación falla borra la marca de sesión", async () => {
     mockFetch({ refreshOk: false, acceptRenewed: true });
     await assert.rejects(apiRequest("/api/admin/users"), ApiError);
 
-    assert.equal(store.has(ACCESS_TOKEN_KEY), false);
-    assert.equal(store.has(REFRESH_TOKEN_KEY), false);
+    assert.equal(store.has(SESSION_HINT_KEY), false);
   });
 });

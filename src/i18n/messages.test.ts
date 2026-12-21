@@ -69,7 +69,6 @@ describe("i18n catalogs", () => {
       "cobranza.cartera.dsoTitle",
       "cobranza.cartera.dpoTitle",
       "cobranza.cartera.brechaTitle",
-      "cobranza.cartera.plazoSubtitle",
       "cobranza.cartera.brechaSuperavit",
       "flujo.operativo.tab",
       "flujo.operativo.categories.cobranza",

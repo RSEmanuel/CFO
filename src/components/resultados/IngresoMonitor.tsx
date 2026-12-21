@@ -138,7 +138,7 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
               </span>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-sans text-xl font-medium text-foreground">
+                  <h2 className="font-sans text-xl font-semibold text-foreground">
                     {t("resultados.ingreso.calidadTitle")}
                   </h2>
                   <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.ingresoCalidad} label={t("resultados.ingreso.calidadTitle")} />
@@ -197,7 +197,7 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <h2 className="font-sans text-xl font-medium text-foreground">
+                <h2 className="font-sans text-xl font-semibold text-foreground">
                   {t("resultados.ingreso.pacingTitle")}
                 </h2>
                 <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.ingresoRitmo} label={t("resultados.ingreso.pacingTitle")} />
@@ -257,7 +257,7 @@ export function IngresoMonitor({ periodo, part }: IngresoMonitorProps) {
       <section className="relative rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
         <div className="flex items-start justify-between gap-3 pr-10">
           <div>
-            <h2 className="font-sans text-xl font-medium text-foreground">{t("resultados.ingreso.tablaTitle")}</h2>
+            <h2 className="font-sans text-xl font-semibold text-foreground">{t("resultados.ingreso.tablaTitle")}</h2>
           </div>
           <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.ingresoTabla} label={t("resultados.ingreso.tablaTitle")} />
         </div>

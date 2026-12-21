@@ -26,7 +26,7 @@ export function FlujoTendenciaChart({
         <>
           <div className="mb-4 flex items-start justify-between gap-3">
             <div className="flex flex-wrap items-baseline gap-2">
-              <h3 className="font-sans text-lg font-medium text-foreground">{t("flujo.netCashFlow")}</h3>
+              <h3 className="font-sans text-lg font-semibold text-foreground">{t("flujo.netCashFlow")}</h3>
               <span className="text-sm text-muted-foreground">{t("flujo.monthlyTrend")}</span>
             </div>
             <div className="flex shrink-0 items-center gap-1">
