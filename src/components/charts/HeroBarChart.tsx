@@ -11,6 +11,7 @@ import {
   Tooltip,
   XAxis,
   YAxis,
+  Cell,
 } from "recharts";
 
 export const HERO_CHART_COLORS = CHART_SERIES;
@@ -57,7 +58,16 @@ type HeroBarChartProps = {
   chartKey?: string;
   showValueLabels?: boolean;
   valueLabelFormatter?: (value: number, dataKey: string, payload: HeroBarDatum) => string;
+  /** Periodo elegido (valor de xKey): su barra va en el color pleno y las demás más claras. */
+  selectedXValue?: string;
+  /** Tamaño de la cifra sobre cada barra (px). */
+  valueLabelSize?: number;
 };
+
+/** Barra de un periodo no elegido: el mismo color, más claro. */
+function softFill(fill: string): string {
+  return `color-mix(in srgb, ${fill} 45%, var(--cifra-surface))`;
+}
 
 function segmentValue(payload: HeroBarDatum, dataKey: string): number {
   const raw = payload[dataKey];
@@ -75,13 +85,15 @@ export function HeroBarChart({
   chartKey,
   showValueLabels = false,
   valueLabelFormatter,
+  selectedXValue,
+  valueLabelSize = 12,
 }: HeroBarChartProps) {
   const lastStackedIndex = series.reduce((last, item, index) => (item.stackId ? index : last), -1);
   const periodLabel = useEtiquetaPeriodo();
 
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <BarChart key={chartKey} data={data} margin={{ top: showValueLabels ? 28 : 8, right: 8, left: 8, bottom: 0 }}>
+      <BarChart key={chartKey} data={data} margin={{ top: showValueLabels ? 32 : 8, right: 8, left: 8, bottom: 0 }}>
         <XAxis
           dataKey={xKey}
           tickFormatter={periodLabel}
@@ -128,11 +140,20 @@ export function HeroBarChart({
               radius={roundTop ? CHART_CLEAN.barRadius : [0, 0, 0, 0]}
               maxBarSize={80}
             >
+              {selectedXValue
+                ? data.map((datum, datumIndex) => (
+                    <Cell
+                      key={`${item.dataKey}-${datumIndex}`}
+                      fill={String(datum[xKey]) === selectedXValue ? item.fill : softFill(item.fill)}
+                    />
+                  ))
+                : null}
               {showValueLabels && !isStacked ? (
                 <LabelList
                   position="top"
-                  fill={CHART_AXIS.tick}
-                  fontSize={12}
+                  fill="var(--cifra-ink-2)"
+                  fontSize={valueLabelSize}
+                  style={{ fontFamily: "var(--cifra-font-mono)", fontVariantNumeric: "tabular-nums" }}
                   valueAccessor={(entry) => {
                     const payload = (entry.payload ?? {}) as HeroBarDatum;
                     const raw = payload[item.dataKey];
@@ -147,10 +168,10 @@ export function HeroBarChart({
               {showValueLabels && isStacked ? (
                 <LabelList
                   position="top"
-                  fill={CHART_AXIS.tick}
-                  fontSize={12}
+                  fill="var(--cifra-ink-2)"
+                  fontSize={valueLabelSize}
                   className="financial-nums"
-                  style={{ fontWeight: 500, fontFamily: "var(--cifra-font-mono)", fontVariantNumeric: "tabular-nums" }}
+                  style={{ fontWeight: 600, fontFamily: "var(--cifra-font-mono)", fontVariantNumeric: "tabular-nums" }}
                   valueAccessor={(entry) => {
                     const payload = (entry.payload ?? {}) as HeroBarDatum;
                     // Una sola cifra por pila: la lleva la serie más alta con valor en esa barra.

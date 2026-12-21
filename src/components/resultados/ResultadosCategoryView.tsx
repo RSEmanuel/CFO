@@ -38,10 +38,12 @@ function StackedCategoryChart({
   data,
   series,
   units,
+  selectedLabel,
 }: {
   data: Array<Record<string, string | number | null>>;
   series: string[];
   units: "k" | "m" | "b";
+  selectedLabel?: string;
 }) {
   const nombreCuenta = useNombreCuenta();
   return (
@@ -58,6 +60,9 @@ function StackedCategoryChart({
       }))}
       showValueLabels
       valueLabelFormatter={(value) => formatAxisTick(value, units)}
+      // Mes elegido en cobalto pleno, los demás más claros; cifras grandes sobre las barras.
+      selectedXValue={selectedLabel}
+      valueLabelSize={14}
     />
   );
 }
@@ -191,7 +196,7 @@ export function CategorySeriesCard({
                 {titleBlock}
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-sans text-lg text-muted-foreground">{periodLabel(headlineLabel)}</span>
-                  <span className="financial-nums text-4xl font-bold tracking-tight">{headlineValue}</span>
+                  <span className="financial-nums text-2xl font-semibold tracking-tight">{headlineValue}</span>
                   {comparableText ? <span className="text-xs text-muted-foreground">{comparableText}</span> : null}
                 </div>
               </div>
@@ -235,7 +240,7 @@ export function CategorySeriesCard({
               {titleBlock}
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="font-sans text-lg text-muted-foreground">{periodLabel(headlineLabel)}</span>
-                <span className="financial-nums text-4xl font-bold tracking-tight">{headlineValue}</span>
+                <span className="financial-nums text-2xl font-semibold tracking-tight">{headlineValue}</span>
                 {comparableText ? <span className="text-xs text-muted-foreground">{comparableText}</span> : null}
               </div>
             </div>
@@ -250,7 +255,7 @@ export function CategorySeriesCard({
               "w-full min-w-0 overflow-visible",
             )}
           >
-            <StackedCategoryChart data={chartData} series={seriesKeys} units={units} />
+            <StackedCategoryChart data={chartData} series={seriesKeys} units={units} selectedLabel={headlineLabel} />
           </div>
           {yearsNote}
         </>

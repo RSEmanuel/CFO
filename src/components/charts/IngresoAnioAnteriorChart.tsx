@@ -95,7 +95,7 @@ export function IngresoAnioAnteriorChart({
       <div className="min-h-0 w-full flex-1">
         <ResponsiveContainer width="100%" height="100%">
           {/* Sin eje Y ni cuadrícula: el valor va sobre cada barra de este año. */}
-          <BarChart data={data} margin={{ top: 28, right: 8, left: 8, bottom: 4 }} barGap={4} barCategoryGap="18%">
+          <BarChart data={data} margin={{ top: 32, right: 8, left: 8, bottom: 4 }} barGap={4} barCategoryGap="18%">
             <XAxis
               dataKey="label"
               tick={{ fill: CHART_AXIS.tick, fontSize: CHART_FONT }}
@@ -128,7 +128,7 @@ export function IngresoAnioAnteriorChart({
                       y={Number(y) - 7}
                       textAnchor="middle"
                       fill={elegido ? "var(--cifra-ink)" : CHART_CLEAN.label}
-                      fontSize={elegido ? 13 : CHART_CLEAN.labelSize}
+                      fontSize={elegido ? 15 : 14}
                       fontWeight={elegido ? 700 : 400}
                       fontFamily="var(--cifra-font-mono)"
                       style={{ fontVariantNumeric: "tabular-nums" }}
