@@ -8,7 +8,7 @@ import { resolveBatchPeriod } from "@/services/ingest/batchPolicy";
 import type { DetectResult, DocumentoLeido, MappingProfileShape } from "@/services/ingest/types";
 import { detectDocument } from "@/services/ingest/detectDocument";
 import { listEffectiveProfiles, loadProfileById } from "@/services/ingest/profileStore";
-import { getIngestLimits, validateFileCount, validateWorkbookContainer } from "@/services/ingest/limits";
+import { getIngestLimits, validateFileCount, validateIngestFile } from "@/services/ingest/limits";
 import { leerDocumento } from "@/services/ingest/loaders";
 import { ingestionRepository } from "@/services/ingest/ingestionRepository";
 import type { MasterWorkbook, QualityIssue } from "@/services/ingestionTypes";
@@ -286,7 +286,7 @@ export async function previewIngestFiles(
   const previews: DetectResult[] = [];
   try {
     for (const file of files) {
-      validateWorkbookContainer(file.buffer, file.filename, limits);
+      validateIngestFile(file.buffer, file.filename, limits);
       const documento = await leerDocumento(file.buffer, file.filename, limits);
       const result = await detectDocument(file.buffer, file.filename, profiles, documento);
       const profile = result.selectedProfileId
@@ -417,7 +417,7 @@ async function commitIngestFilesInternal(input: {
     profile: MappingProfileShape | null;
   }> = [];
   for (const file of input.files) {
-    validateWorkbookContainer(file.buffer, file.filename, limits);
+    validateIngestFile(file.buffer, file.filename, limits);
     // Cada archivo se lee una sola vez; detección y mapeo usan la misma lectura.
     const documento = await leerDocumento(file.buffer, file.filename, limits);
     let detected = await detectDocument(file.buffer, file.filename, profiles, documento);

@@ -33,7 +33,7 @@ export type Seccion = {
   combinadas?: RangoCombinado[];
 };
 
-export type FormatoDocumento = "xlsx";
+export type FormatoDocumento = "xlsx" | "csv" | "txt";
 
 /** Representación común de cualquier archivo subido: detección y mapeo
  * trabajan sobre esto, no sobre la librería de cada formato. */
