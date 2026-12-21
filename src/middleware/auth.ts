@@ -8,7 +8,8 @@ import { NextRequest } from "next/server";
 
 export type { AuthContext };
 
-type RouteContext = { params?: Promise<Record<string, string>> | Record<string, string> };
+/** Next.js 15 siempre pasa los parámetros de la ruta como promesa. */
+type RouteContext = { params: Promise<Record<string, string>> };
 
 export type AuthenticatedHandler = (
   request: NextRequest,
@@ -21,7 +22,7 @@ type WithAuthOptions = {
 };
 
 export function withAuth(handler: AuthenticatedHandler, options: WithAuthOptions = {}) {
-  return async (request: NextRequest, routeContext?: RouteContext): Promise<Response> => {
+  return async (request: NextRequest, routeContext: RouteContext): Promise<Response> => {
     let auth: AuthContext | null = null;
     try {
       const token = extractBearerToken(request.headers.get("authorization"));

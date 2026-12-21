@@ -63,24 +63,24 @@ export function CobranzaPage() {
       {model && asOf ? (
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         <article className="rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-          <p className="font-sans text-lg font-medium text-foreground">{t("cobranza.pendingInvoices")}</p>
+          <p className="font-sans text-lg font-semibold text-foreground">{t("cobranza.pendingInvoices")}</p>
           <p className="text-xs text-muted-foreground">{t("cobranza.outstanding")}</p>
           <p className="financial-nums mt-4 text-3xl font-medium tracking-tight text-foreground">
             {formatAxisTick(model.cxcAbierta, "m")}
           </p>
         </article>
         <article className="rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-          <p className="font-sans text-lg font-medium text-foreground">{t("cobranza.averageDays")}</p>
+          <p className="font-sans text-lg font-semibold text-foreground">{t("cobranza.averageDays")}</p>
           <p className="financial-nums mt-4 text-3xl font-medium tracking-tight text-foreground">{model.dso == null ? t("common.na") : t("cobranza.days", { value: model.dso })}</p>
         </article>
         <article className="rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-          <p className="font-sans text-lg font-medium text-foreground">{t("cobranza.over60")}</p>
+          <p className="font-sans text-lg font-semibold text-foreground">{t("cobranza.over60")}</p>
           <p className="financial-nums mt-4 text-3xl font-medium tracking-tight text-foreground">
             {model.pctMayor60.toFixed(1)}%
           </p>
         </article>
         <article className="rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-          <p className="font-sans text-lg font-medium text-foreground">{t("cobranza.topClient")}</p>
+          <p className="font-sans text-lg font-semibold text-foreground">{t("cobranza.topClient")}</p>
           <p className="mt-4 font-sans text-2xl font-medium tracking-tight text-foreground">
             {dato(model.topCliente.nombre)} · {model.topCliente.pct.toFixed(0)}%
           </p>

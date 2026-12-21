@@ -49,7 +49,7 @@ export function ClientesQueNoPaganSection({ variant, total, rows, topCount, topP
       <FavoriteStarButton widgetId="table-cobranza-no-pagan" label={t(`${prefix}.title`)} />
       <div className="flex flex-wrap items-start justify-between gap-3 pr-10">
         <div className="min-w-0">
-          <h2 className="font-sans text-lg font-medium text-foreground">{t(`${prefix}.title`)}</h2>
+          <h2 className="font-sans text-lg font-semibold text-foreground">{t(`${prefix}.title`)}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             <ConCifras>
               {vacio

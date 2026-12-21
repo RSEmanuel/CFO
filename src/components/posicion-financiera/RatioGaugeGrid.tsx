@@ -107,7 +107,7 @@ function RatioBullet({
       {/* pr-9 deja libre la esquina de la estrella. */}
       <div className="flex items-start justify-between gap-3 pr-9">
         <div className="min-w-0">
-          <h3 className="font-sans text-base font-medium tracking-tight text-foreground">{title}</h3>
+          <h3 className="font-sans text-base font-semibold tracking-tight text-foreground">{title}</h3>
           {/* Alto fijo de tres renglones: la gráfica empieza a la misma altura en todas las tarjetas. */}
           <div className="min-h-[4.5rem]">
             <InsightText text={t(`posicionFinanciera.gauges.insights.${id}`)} />
@@ -185,10 +185,7 @@ export function RatioGaugeGrid({ nodes, yearKey, loading, empty }: RatioGaugeGri
   return (
     <section className="space-y-3">
       <div>
-        <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-clay">
-          {t("posicionFinanciera.gauges.eyebrow")}
-        </p>
-        <h2 className="mt-1 font-sans text-xl font-medium tracking-tight text-foreground">
+        <h2 className="font-sans text-xl font-semibold tracking-tight text-foreground">
           {t("posicionFinanciera.gauges.title")}
         </h2>
       </div>

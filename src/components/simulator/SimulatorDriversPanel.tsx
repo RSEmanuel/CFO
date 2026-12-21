@@ -71,7 +71,7 @@ export function SimulatorDriversPanel({
     <section className="rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-sans text-lg font-medium text-foreground">{t("simulator.drivers.title")}</h2>
+          <h2 className="font-sans text-lg font-semibold text-foreground">{t("simulator.drivers.title")}</h2>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={onReset}>
@@ -92,7 +92,7 @@ export function SimulatorDriversPanel({
       <div className="space-y-4">
         {DRIVER_GROUPS.map((group) => (
           <div key={group.titleKey} className="rounded-card border border-border bg-secondary/40 p-4">
-            <h3 className="mb-4 font-sans text-base font-medium tracking-tight text-foreground">{t(group.titleKey)}</h3>
+            <h3 className="mb-4 font-sans text-base font-semibold tracking-tight text-foreground">{t(group.titleKey)}</h3>
             <div className="grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2">
               {group.keys.map((key) => {
                 const driver = driverDef(key);

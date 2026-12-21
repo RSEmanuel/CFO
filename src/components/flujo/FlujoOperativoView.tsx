@@ -188,7 +188,7 @@ export function FlujoOperativoTablero({
         <>
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3 pr-10">
             <div className="min-w-0">
-              <h3 className="font-sans text-lg font-medium text-foreground">
+              <h3 className="font-sans text-lg font-semibold text-foreground">
                 {t("flujo.operativo.saldoDiario.title")} · {formatPeriodoMesAnio(data.periodo, locale)}
               </h3>
             </div>

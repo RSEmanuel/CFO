@@ -40,7 +40,7 @@ export function CatalogMetricCard({ metric, comparable }: CatalogMetricCardProps
         </div>
       </div>
 
-      <h3 className="mt-5 min-h-12 font-sans text-lg font-medium leading-snug text-foreground">
+      <h3 className="mt-5 min-h-12 font-sans text-lg font-semibold leading-snug text-foreground">
         {t(`metrics.${metric.key}.question`)}
       </h3>
 

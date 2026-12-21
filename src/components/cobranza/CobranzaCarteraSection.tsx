@@ -72,7 +72,7 @@ function KpiCard({
       )}
     >
       <div className="flex items-start justify-between gap-2 pr-10">
-        <p className="font-sans text-lg font-medium text-foreground">{label}</p>
+        <p className="font-sans text-lg font-semibold text-foreground">{label}</p>
         {favoriteId ? <FavoriteStarButton widgetId={favoriteId} label={label} /> : null}
       </div>
       <p className="financial-nums mt-4 text-3xl font-medium tracking-tight text-foreground">
@@ -84,13 +84,11 @@ function KpiCard({
 
 function PlazoKpiCard({
   title,
-  subtitle,
   value,
   tone,
   favoriteId,
 }: {
   title: string;
-  subtitle: string;
   value: string;
   tone: "margins" | "solvency" | "efficiency";
   favoriteId?: string;
@@ -105,10 +103,9 @@ function PlazoKpiCard({
       )}
     >
       <div className="flex items-start justify-between gap-2 pr-10">
-        <p className="font-sans text-lg font-medium text-foreground">{title}</p>
+        <p className="font-sans text-lg font-semibold text-foreground">{title}</p>
         {favoriteId ? <FavoriteStarButton widgetId={favoriteId} label={title} /> : null}
       </div>
-      <p className="mt-1 text-xs uppercase tracking-[0.08em] text-muted-foreground">{subtitle}</p>
       <p className="financial-nums mt-4 text-3xl font-medium tracking-tight text-foreground">{value}</p>
     </article>
   );
@@ -131,21 +128,18 @@ function PlazosComercialesRow({ plazos }: { plazos: PlazosComerciales }) {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <PlazoKpiCard
           title={t("cobranza.cartera.dsoTitle")}
-          subtitle={t("cobranza.cartera.plazoSubtitle")}
           value={formatPlazoDias(plazos.dso, na)}
           tone="margins"
           favoriteId="kpi-cobranza-dso"
         />
         <PlazoKpiCard
           title={t("cobranza.cartera.dpoTitle")}
-          subtitle={t("cobranza.cartera.plazoSubtitle")}
           value={formatPlazoDias(plazos.dpo, na)}
           tone="solvency"
           favoriteId="kpi-cobranza-dpo"
         />
         <PlazoKpiCard
           title={t("cobranza.cartera.brechaTitle")}
-          subtitle={t("cobranza.cartera.brechaSubtitle")}
           value={formatPlazoDias(plazos.brecha, na)}
           tone={brechaTone}
           favoriteId="kpi-cobranza-brecha"
@@ -353,7 +347,7 @@ function CarteraTable({
   return (
     <div className="relative mt-4 rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]">
       <FavoriteStarButton widgetId={favoriteId} label={title} />
-      <h2 className="mb-3 pr-10 font-sans text-lg font-medium text-foreground">{title}</h2>
+      <h2 className="mb-3 pr-10 font-sans text-lg font-semibold text-foreground">{title}</h2>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="relative w-full max-w-sm">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -609,7 +603,6 @@ export function CobranzaCarteraKpiCard({ kpi }: { kpi: CobranzaCarteraKpiKey }) 
     return (
       <PlazoKpiCard
         title={t("cobranza.cartera.brechaTitle")}
-        subtitle={t("cobranza.cartera.brechaSubtitle")}
         value={formatPlazoDias(data.plazos.brecha, na)}
         tone={brechaKind(data.plazos.brecha) === "superavit" ? "margins" : "efficiency"}
         favoriteId="kpi-cobranza-brecha"
@@ -621,7 +614,6 @@ export function CobranzaCarteraKpiCard({ kpi }: { kpi: CobranzaCarteraKpiKey }) 
     return (
       <PlazoKpiCard
         title={t(isDso ? "cobranza.cartera.dsoTitle" : "cobranza.cartera.dpoTitle")}
-        subtitle={t("cobranza.cartera.plazoSubtitle")}
         value={formatPlazoDias(isDso ? data.plazos.dso : data.plazos.dpo, na)}
         tone={isDso ? "margins" : "solvency"}
         favoriteId={`kpi-cobranza-${kpi}`}

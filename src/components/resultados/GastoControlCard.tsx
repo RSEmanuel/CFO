@@ -58,7 +58,7 @@ function TitleRow({ title, widgetId, extra }: { title: string; widgetId: string;
   return (
     <div className="flex items-start justify-between gap-2 pr-10">
       <div className="flex min-w-0 items-center gap-1.5">
-        <p className="font-sans text-base font-medium text-foreground">{title}</p>
+        <p className="font-sans text-base font-semibold text-foreground">{title}</p>
         {extra}
       </div>
       <FavoriteStarButton widgetId={widgetId} label={title} />

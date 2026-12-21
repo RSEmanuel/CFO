@@ -206,7 +206,7 @@ function TarjetaPortada({ tarjeta, grande = false }: { tarjeta: Tarjeta; grande?
 }
 
 function Seccion({ titulo }: { titulo: string }) {
-  return <h3 className="mt-5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">{titulo}</h3>;
+  return <h3 className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{titulo}</h3>;
 }
 
 /**

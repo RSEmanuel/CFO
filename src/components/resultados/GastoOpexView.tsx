@@ -268,10 +268,7 @@ export function GastoOpexView({ periodo, units, comparable, budgetPayload, rows,
                   <Receipt className="h-4 w-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-sans text-xl font-medium text-foreground">{t("resultados.opex.title")}</h2>
-                  <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-                    {t("resultados.monthly")} | {units.toUpperCase()} | MXN
-                  </p>
+                  <h2 className="font-sans text-xl font-semibold text-foreground">{t("resultados.opex.title")}</h2>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
                   <FavoriteStarButton widgetId={RESULTADOS_FAVORITE.serieGasto} label={t("resultados.opex.title")} />
@@ -287,7 +284,7 @@ export function GastoOpexView({ periodo, units, comparable, budgetPayload, rows,
                 </p>
               ) : null}
 
-              <h3 className="mb-3 mt-6 font-sans text-lg font-medium text-foreground">
+              <h3 className="mb-3 mt-6 font-sans text-lg font-semibold text-foreground">
                 {t("resultados.opex.mainItems")}
               </h3>
               {actors.length === 0 ? (

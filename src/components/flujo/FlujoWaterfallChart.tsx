@@ -104,7 +104,7 @@ export function FlujoWaterfallChart({
       {(toggle, expanded) => (
         <>
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <h3 className="font-sans text-lg font-medium text-foreground">{t("flujo.historyTitle")}</h3>
+            <h3 className="font-sans text-lg font-semibold text-foreground">{t("flujo.historyTitle")}</h3>
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex h-10 items-center rounded-control border border-input bg-card p-0.5">
                 {WINDOW_OPTIONS.map((option) => (

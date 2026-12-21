@@ -1,8 +1,13 @@
 import { extractBearerToken, verifyAccessToken } from "@/auth/jwt";
 import { NextResponse, type NextRequest } from "next/server";
 
+/**
+ * Rutas sin access token válido. /api/auth/refresh entra aquí porque se llama justo cuando el
+ * access token ya venció; quien valida la sesión ahí es Cognito, con el refresh token.
+ */
 const PUBLIC_API_PATHS = new Set([
   "/api/auth/login",
+  "/api/auth/refresh",
   "/api/auth/forgot-password",
   "/api/auth/reset-password",
   "/api/health",

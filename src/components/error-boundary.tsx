@@ -45,7 +45,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return (
       <main className="flex min-h-screen items-center justify-center bg-background p-6">
         <div className="max-w-md rounded-card border border-border bg-card p-6 text-center shadow-[var(--shadow-card)]">
-          <p className="font-sans text-lg font-medium text-foreground">{t("errors.boundary.title")}</p>
+          <p className="font-sans text-lg font-semibold text-foreground">{t("errors.boundary.title")}</p>
           <p className="mt-2 text-sm text-muted-foreground">{t("errors.boundary.message")}</p>
           <button
             type="button"

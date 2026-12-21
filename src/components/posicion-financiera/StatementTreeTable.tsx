@@ -216,7 +216,7 @@ export function StatementTreeTable({
         <div className="flex flex-col gap-4 pr-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="font-sans text-xl font-medium text-foreground">{title}</h2>
+              <h2 className="font-sans text-xl font-semibold text-foreground">{title}</h2>
               {favoriteId ? <FavoriteStarButton widgetId={favoriteId} label={title} /> : null}
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -230,9 +230,6 @@ export function StatementTreeTable({
             {subtitle ? <p className="mt-1 max-w-2xl font-sans text-sm text-muted-foreground">{subtitle}</p> : null}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-border bg-secondary px-2.5 py-1 text-[13px] font-medium text-muted-foreground">
-              {t("posicionFinanciera.source")}
-            </span>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button type="button" variant="outline" size="sm" className="h-8 gap-1.5 text-xs">

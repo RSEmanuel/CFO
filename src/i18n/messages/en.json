@@ -584,8 +584,7 @@
     "tendencia": "Trend chart (sales vs costs)",
     "top5": "Top 5 clients and lines",
     "cogs": "COGS breakdown",
-    "trendTitle": "Sales vs costs",
-    "trendGap": "Sales minus cost"
+    "trendTitle": "Sales vs costs"
   },
   "posicionFinanciera": {
     "tabBs": "Statement of position",
@@ -606,7 +605,6 @@
     "trialHint": "Movements for the selected period. Total debits and credits appear even when they do not balance.",
     "emptyTable": "No trial balance exists for this period. Upload data in Ingest.",
     "information": "Information",
-    "source": "Source: Financial Statements",
     "refresh": "Refresh data",
     "collapseAll": "Collapse all",
     "expandAll": "Expand all",
@@ -651,7 +649,6 @@
       "cogs": "Cost of sales"
     },
     "waterfall": {
-      "eyebrow": "Waterfall",
       "title": "From sales to net income",
       "empty": "There are no income-statement figures to build the waterfall.",
       "amount": "Amount",
@@ -673,7 +670,6 @@
       }
     },
     "gauges": {
-      "eyebrow": "Target",
       "title": "Key ratios",
       "empty": "No ratios for this period.",
       "na": "N/A",
@@ -1013,8 +1009,6 @@
       "dsoTitle": "Average collection days",
       "dpoTitle": "Avg. Accounts Payable Aging",
       "brechaTitle": "Trade financing gap",
-      "plazoSubtitle": "per your trial balance: receivables ÷ monthly sales",
-      "brechaSubtitle": "DSO − DPO",
       "brechaDeficit": "Trade-term deficit: you finance customers {days} days longer than your suppliers finance you",
       "brechaSuperavit": "Trade-term surplus: your suppliers finance the operation",
       "tablaCxc": "Receivables by customer",
