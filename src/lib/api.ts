@@ -1,5 +1,33 @@
-export const ACCESS_TOKEN_KEY = "cfo.accessToken";
-export const REFRESH_TOKEN_KEY = "cfo.refreshToken";
+/**
+ * La sesión vive en cookies httpOnly que pone el servidor: el navegador las manda solo y el código
+ * de la página no las puede leer. Aquí solo queda una marca de que hay sesión (sin ningún token)
+ * para decidir a dónde mandar al usuario al abrir el portal.
+ */
+export const SESSION_HINT_KEY = "cifra.session";
+
+/** Claves viejas: los tokens vivían en localStorage. Se borran al entrar y al salir. */
+const LEGACY_TOKEN_KEYS = ["cfo.accessToken", "cfo.refreshToken"];
+
+export function hasSessionHint(): boolean {
+  try {
+    return typeof window !== "undefined" && localStorage.getItem(SESSION_HINT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function setSessionHint(active: boolean): void {
+  try {
+    for (const key of LEGACY_TOKEN_KEYS) localStorage.removeItem(key);
+    if (active) {
+      localStorage.setItem(SESSION_HINT_KEY, "1");
+    } else {
+      localStorage.removeItem(SESSION_HINT_KEY);
+    }
+  } catch {
+    // Sin almacenamiento la marca no persiste; la cookie sigue mandando.
+  }
+}
 
 export type ApiErrorBody = {
   success: false;
@@ -24,57 +52,30 @@ export class ApiError extends Error {
   }
 }
 
-function getToken(): string | null {
-  if (typeof window === "undefined") {
-    return null;
-  }
-  return localStorage.getItem(ACCESS_TOKEN_KEY);
-}
-
 // Rutas que no se reintentan: un 401 ahí no significa token vencido.
-const NO_REFRESH_PATHS = ["/api/auth/login", "/api/auth/refresh"];
+const NO_REFRESH_PATHS = ["/api/auth/login", "/api/auth/refresh", "/api/auth/logout"];
 
-let refreshInFlight: Promise<string | null> | null = null;
-
-function clearTokens(): void {
-  localStorage.removeItem(ACCESS_TOKEN_KEY);
-  localStorage.removeItem(REFRESH_TOKEN_KEY);
-}
+let refreshInFlight: Promise<boolean> | null = null;
 
 /**
- * Pide un access token nuevo con el refresh token. Varias llamadas con 401 a la vez comparten la
- * misma renovación. Si falla, borra los dos tokens y regresa null.
+ * Pide al servidor renovar el access token con el refresh token de la cookie. Varias llamadas con
+ * 401 a la vez comparten la misma renovación. Si falla, se borra la marca de sesión.
  */
-export function refreshAccessToken(): Promise<string | null> {
+export function refreshAccessToken(): Promise<boolean> {
   if (refreshInFlight) {
     return refreshInFlight;
   }
   refreshInFlight = (async () => {
-    const refreshToken = typeof window === "undefined" ? null : localStorage.getItem(REFRESH_TOKEN_KEY);
-    if (!refreshToken) {
-      return null;
-    }
-    const headers = new Headers({ "Content-Type": "application/json" });
-    const previous = getToken();
-    if (previous) {
-      headers.set("Authorization", `Bearer ${previous}`);
-    }
     try {
-      const response = await fetch("/api/auth/refresh", {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ refreshToken }),
-      });
-      const payload = (await response.json()) as { success: true; data: { accessToken: string } } | ApiErrorBody;
-      if (!response.ok || !payload.success || !payload.data.accessToken) {
-        clearTokens();
-        return null;
+      const response = await fetch("/api/auth/refresh", { method: "POST", credentials: "same-origin" });
+      if (!response.ok) {
+        setSessionHint(false);
+        return false;
       }
-      localStorage.setItem(ACCESS_TOKEN_KEY, payload.data.accessToken);
-      return payload.data.accessToken;
+      return true;
     } catch {
-      clearTokens();
-      return null;
+      setSessionHint(false);
+      return false;
     }
   })().finally(() => {
     refreshInFlight = null;
@@ -83,24 +84,19 @@ export function refreshAccessToken(): Promise<string | null> {
 }
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const send = (token: string | null) => {
+  const send = () => {
     const headers = new Headers(init.headers);
-    if (token) {
-      headers.set("Authorization", `Bearer ${token}`);
-    }
     if (!(init.body instanceof FormData) && !headers.has("Content-Type")) {
       headers.set("Content-Type", "application/json");
     }
-    return fetch(path, { ...init, headers });
+    return fetch(path, { ...init, headers, credentials: "same-origin" });
   };
 
-  const token = getToken();
-  let response = await send(token);
+  let response = await send();
   // Token vencido: se renueva una sola vez y se repite la llamada original.
-  if (response.status === 401 && token && !NO_REFRESH_PATHS.includes(path)) {
-    const renewed = await refreshAccessToken();
-    if (renewed) {
-      response = await send(renewed);
+  if (response.status === 401 && !NO_REFRESH_PATHS.includes(path)) {
+    if (await refreshAccessToken()) {
+      response = await send();
     }
   }
 
@@ -130,13 +126,10 @@ export async function uploadWithProgress(
   formData: FormData,
   onProgress: (pct: number) => void,
 ): Promise<unknown> {
-  const attempt = (token: string | null, retried: boolean): Promise<unknown> =>
+  const attempt = (retried: boolean): Promise<unknown> =>
     new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       xhr.open("POST", path);
-      if (token) {
-        xhr.setRequestHeader("Authorization", `Bearer ${token}`);
-      }
       xhr.upload.onprogress = (event) => {
         if (event.lengthComputable) {
           onProgress(Math.round((event.loaded / event.total) * 100));
@@ -144,9 +137,9 @@ export async function uploadWithProgress(
       };
       xhr.onload = () => {
         // Igual que apiRequest: con el token vencido se renueva una vez y se vuelve a subir.
-        if (xhr.status === 401 && token && !retried) {
+        if (xhr.status === 401 && !retried) {
           refreshAccessToken()
-            .then((renewed) => (renewed ? attempt(renewed, true) : Promise.reject(new ApiError("UNAUTHORIZED", "La sesión venció.", 401))))
+            .then((renewed) => (renewed ? attempt(true) : Promise.reject(new ApiError("UNAUTHORIZED", "La sesión venció.", 401))))
             .then(resolve, reject);
           return;
         }
@@ -168,5 +161,5 @@ export async function uploadWithProgress(
       xhr.send(formData);
     });
 
-  return attempt(getToken(), false);
+  return attempt(false);
 }

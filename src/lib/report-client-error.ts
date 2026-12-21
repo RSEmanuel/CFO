@@ -1,4 +1,4 @@
-import { ACCESS_TOKEN_KEY } from "@/lib/api";
+import { hasSessionHint } from "@/lib/api";
 
 let currentTenantId: string | null = null;
 
@@ -8,7 +8,8 @@ export function setErrorReportTenant(tenantId: string | null): void {
 }
 
 /**
- * Manda un error del navegador a /api/admin/errors. Sin sesión no se reporta (el API exige token).
+ * Manda un error del navegador a /api/admin/errors. Sin sesión no se reporta (el API exige sesión;
+ * la cookie httpOnly viaja sola).
  * Nunca lanza: si el reporte falla, no debe generar otro error que se intente reportar.
  */
 export function reportClientError(
@@ -18,8 +19,7 @@ export function reportClientError(
   if (typeof window === "undefined") {
     return;
   }
-  const token = window.localStorage.getItem(ACCESS_TOKEN_KEY);
-  if (!token) {
+  if (!hasSessionHint()) {
     return;
   }
   const err = error instanceof Error ? error : new Error(String(error));
@@ -30,7 +30,8 @@ export function reportClientError(
 
   void fetch("/api/admin/errors", {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    headers: { "Content-Type": "application/json" },
+    credentials: "same-origin",
     body: JSON.stringify({
       source: "client",
       severity: info?.severity ?? "error",

@@ -14,6 +14,9 @@ producción ni la configuración de Cognito.
 | 4 | Dependencias con parches disponibles sin cambio mayor (zod, prisma y otras internas). | Medio | `npm audit fix`. |
 | 5 | Cualquier usuario podía registrar en la bitácora errores marcados «del servidor». | Bajo | El navegador solo reporta `source: "client"`. |
 | 6 | `/api/auth/refresh` pedía un access token vigente, y se llama justo cuando ya venció: la sesión se cerraba en vez de renovarse. | Funcional | Ruta pública: la valida Cognito con el refresh token. |
+| 7 | Los tokens de sesión vivían en `localStorage`, al alcance de cualquier script de la página. | Alto | Cookies `httpOnly`, `Secure` en producción y `SameSite=Strict`: `cifra_at` solo viaja a `/api` y `cifra_rt` solo a `/api/auth`. El navegador ya no ve ningún token. Cerrar sesión las borra (`/api/auth/logout`). |
+| 8 | El `middleware.ts` estaba en la raíz y Next.js solo lo carga desde `src/`: nunca corría. No había exposición porque cada ruta valida con `withAuth`. | Medio | Movido a `src/middleware.ts`. Ahora rechaza antes de llegar a la ruta las llamadas sin sesión (401) y las que cambian datos desde otro dominio (403, protección CSRF). |
+| 9 | Una sesión abierta en una computadora compartida seguía viva indefinidamente. | Medio | Cierre automático tras 30 minutos sin actividad. |
 
 ## Revisado sin hallazgos
 
@@ -31,8 +34,11 @@ producción ni la configuración de Cognito.
 
 ## Riesgo residual (sin arreglo en código hoy)
 
-- **Tokens en `localStorage`.** Lo ideal es una cookie `httpOnly`. Es un cambio de arquitectura del inicio
-  de sesión; mientras tanto la CSP impide mandarlos a otro dominio.
+- **Sin segundo factor (MFA).** Una contraseña robada basta para entrar. Activarlo es un cambio en Cognito
+  y requiere tu «sí».
+- **Usuario de base con todos los permisos.** El portal se conecta con el mismo usuario que corre las
+  migraciones. Ver `docs/infraestructura-neon-vs-aws.md`; toca producción y requiere tu «sí».
+- **Sin revisión automática de dependencias.** Proponemos Dependabot y CodeQL en GitHub.
 - **Avisos de `npm audit` que no aplican aquí:**
   - `exceljs` (unzipper, archiver, uuid): solo lee y escribe en memoria, nunca extrae a disco.
   - `prisma` CLI: solo corre al construir.

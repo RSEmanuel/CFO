@@ -1,6 +1,6 @@
 "use client";
 
-import { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY, apiRequest } from "@/lib/api";
+import { apiRequest, hasSessionHint, setSessionHint } from "@/lib/api";
 import { DEV_PARTNER_EMAIL, isClientDevAuthBypass } from "@/lib/dev-flags";
 import { setErrorReportTenant } from "@/lib/report-client-error";
 import type { PeriodView, SessionUser, TenantOption } from "@/lib/session-types";
@@ -38,6 +38,9 @@ type SessionContextValue = {
 };
 
 const CLIENT_PREVIEW_KEY = "cifra.clientPreviewMode";
+
+/** 30 minutos sin tocar el portal cierran la sesión. */
+const IDLE_LOGOUT_MS = 30 * 60 * 1000;
 
 function readClientPreviewFlag(): boolean {
   try {
@@ -142,16 +145,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(
     async (email: string, password: string) => {
-      const data = await apiRequest<{
-        accessToken: string;
-        refreshToken: string;
+      // El servidor deja la sesión en cookies httpOnly; aquí no se guarda ningún token.
+      await apiRequest<{
         user: { id: string; email: string; role: SessionUser["role"]; tenantId: string };
       }>("/api/auth/login", {
         method: "POST",
         body: JSON.stringify({ email, password }),
       });
-      localStorage.setItem(ACCESS_TOKEN_KEY, data.accessToken);
-      localStorage.setItem(REFRESH_TOKEN_KEY, data.refreshToken);
+      setSessionHint(true);
       await refreshMe();
       router.push("/dashboard");
     },
@@ -162,19 +163,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
 
     async function boot(): Promise<void> {
-      const token = localStorage.getItem(ACCESS_TOKEN_KEY);
+      const hasSession = hasSessionHint();
       try {
-        if (!token && isClientDevAuthBypass) {
+        if (!hasSession && isClientDevAuthBypass) {
           await login(DEV_PARTNER_EMAIL, "DevMode123!");
           return;
         }
-        if (!token) {
+        if (!hasSession) {
+          setSessionHint(false); // limpia tokens viejos de localStorage, si quedaban
           return;
         }
         await refreshMe();
       } catch {
-        localStorage.removeItem(ACCESS_TOKEN_KEY);
-        localStorage.removeItem(REFRESH_TOKEN_KEY);
+        setSessionHint(false);
         if (!cancelled) {
           setUser(null);
         }
@@ -192,14 +193,37 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [login, refreshMe]);
 
   const logout = useCallback(() => {
-    localStorage.removeItem(ACCESS_TOKEN_KEY);
-    localStorage.removeItem(REFRESH_TOKEN_KEY);
+    setSessionHint(false);
+    // Borra las cookies de sesión en el servidor; si la red falla, vencen solas.
+    void fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => undefined);
     setUser(null);
     setTenants([]);
     setClientPreviewFlag(false);
     writeClientPreviewFlag(false);
     router.push("/login");
   }, [router]);
+
+  // Sin actividad durante IDLE_LOGOUT_MS se cierra la sesión: el portal tiene cifras de clientes.
+  useEffect(() => {
+    if (!user) {
+      return;
+    }
+    let lastActivity = Date.now();
+    const markActive = () => {
+      lastActivity = Date.now();
+    };
+    const events = ["pointerdown", "keydown", "wheel", "touchstart", "mousemove"] as const;
+    for (const name of events) window.addEventListener(name, markActive, { passive: true });
+    const timer = window.setInterval(() => {
+      if (Date.now() - lastActivity > IDLE_LOGOUT_MS) {
+        logout();
+      }
+    }, 60_000);
+    return () => {
+      for (const name of events) window.removeEventListener(name, markActive);
+      window.clearInterval(timer);
+    };
+  }, [user, logout]);
 
   const setCorte = useCallback((value: string) => {
     if (value === "ytd") {

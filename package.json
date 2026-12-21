@@ -27,7 +27,7 @@
     "test:i18n": "tsx --test src/i18n/messages.test.ts src/i18n/cuentaMayor.test.ts src/i18n/nombreVisible.test.ts src/i18n/ejemploIngles.test.ts src/services/textoPresentable.test.ts",
     "seed:example-company": "tsx scripts/seed-example-company.ts",
     "test:example": "tsx --test src/services/exampleCompanyGenerator.test.ts",
-    "test:api": "tsx --test src/lib/api.test.ts src/services/tableExport.test.ts",
+    "test:api": "tsx --test src/lib/api.test.ts src/services/tableExport.test.ts src/auth/sessionCookies.test.ts",
     "test:resultados": "tsx --test src/services/resultadosService.test.ts src/services/erWaterfall.test.ts src/services/ingresoComparativo.test.ts",
     "test:ingreso-mix": "tsx --test src/services/ingresoMix.test.ts",
     "test:top5-cogs": "tsx --test src/services/resultadosTop5.test.ts src/services/cogsDesglose.test.ts src/services/gastoOpex.test.ts",

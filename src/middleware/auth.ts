@@ -1,6 +1,7 @@
 import { UserRole } from "@/generated/prisma/enums";
 import { forbidden, unauthorized } from "@/auth/errors";
-import { extractBearerToken, verifyAccessToken } from "@/auth/jwt";
+import { verifyAccessToken } from "@/auth/jwt";
+import { readAccessToken } from "@/auth/sessionCookies";
 import { handleApiError } from "@/lib/api-error-handler";
 import { prisma } from "@/lib/prisma";
 import type { AuthContext } from "@/auth/rbac";
@@ -25,7 +26,10 @@ export function withAuth(handler: AuthenticatedHandler, options: WithAuthOptions
   return async (request: NextRequest, routeContext: RouteContext): Promise<Response> => {
     let auth: AuthContext | null = null;
     try {
-      const token = extractBearerToken(request.headers.get("authorization"));
+      const token = readAccessToken(request);
+      if (!token) {
+        throw unauthorized("No hay sesión. Inicia sesión.");
+      }
       const payload = await verifyAccessToken(token);
 
       const user = await prisma.user.findUnique({
